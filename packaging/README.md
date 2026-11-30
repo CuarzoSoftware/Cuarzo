@@ -50,6 +50,7 @@ from meson subprojects.
    <repository name="Debian_13">
      <path project="Debian:13" repository="standard"/>
      <arch>x86_64</arch>
+     <arch>aarch64</arch>
    </repository>
    <repository name="xUbuntu_24.04">
      <path project="Ubuntu:24.04" repository="universe"/>
@@ -62,6 +63,10 @@ from meson subprojects.
    ```
 
    Debian 12 is too old: cz-ream needs gbm >= 23.2.1 (Mesa 23.2), Debian 12 has Mesa 22.3.
+
+   `aarch64` on Debian 13 is for the Raspberry Pi 5: Raspberry Pi OS (Trixie, 64-bit) is Debian 13
+   plus Raspberry Pi's own repo, so it installs the `Debian_13` packages. Any other repository can
+   get an `<arch>aarch64</arch>` line too (not Arch: `Arch:Extra` is x86_64 only).
 
 3. In this GitHub repo (Settings > Secrets and variables > Actions): the `OBS_PROJECT` variable
    (e.g. `home:<user>:cuarzo`) and the `OBS_USER` and `OBS_PASSWORD` secrets.
