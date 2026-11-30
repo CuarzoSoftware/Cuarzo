@@ -20,7 +20,7 @@ Build-Depends: debhelper-compat (= 13),
  libwebp-dev,
  libjpeg-dev,
  libepoxy-dev,
- spirv-tools,
+ spirv-tools-dev | spirv-tools,
  libexpat1-dev
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Skia
@@ -40,6 +40,6 @@ Multi-Arch: same
 Depends: libcz-skia0 (= ${binary:Version}), ${misc:Depends},
  libgl-dev, libegl-dev, libgles-dev, libvulkan-dev, libharfbuzz-dev, libicu-dev,
  libfontconfig-dev, libfreetype-dev, zlib1g-dev, libpng-dev, libwebp-dev,
- libjpeg-dev, libepoxy-dev, spirv-tools, libexpat1-dev
+ libjpeg-dev, libepoxy-dev, spirv-tools-dev | spirv-tools, libexpat1-dev
 Description: Cuarzo's build of Skia (development files)
  Headers and pkg-config file for developing with libcz-skia.

@@ -46,15 +46,32 @@ from meson subprojects.
    <repository name="Fedora_42">
      <path project="Fedora:42" repository="standard"/>
      <arch>x86_64</arch>
+     <arch>aarch64</arch>
+   </repository>
+   <repository name="Fedora_43">
+     <path project="Fedora:43" repository="standard"/>
+     <arch>x86_64</arch>
+     <arch>aarch64</arch>
+   </repository>
+   <repository name="Fedora_44">
+     <path project="Fedora:44" repository="standard"/>
+     <arch>x86_64</arch>
+     <arch>aarch64</arch>
+   </repository>
+   <repository name="Fedora_45">
+     <path project="Fedora:45" repository="standard"/>
+     <arch>x86_64</arch>
+     <arch>aarch64</arch>
    </repository>
    <repository name="Debian_13">
      <path project="Debian:13" repository="standard"/>
      <arch>x86_64</arch>
      <arch>aarch64</arch>
    </repository>
-   <repository name="xUbuntu_24.04">
-     <path project="Ubuntu:24.04" repository="universe"/>
+   <repository name="xUbuntu_26.04">
+     <path project="Ubuntu:26.04" repository="universe"/>
      <arch>x86_64</arch>
+     <arch>aarch64</arch>
    </repository>
    <repository name="Arch">
      <path project="Arch:Extra" repository="standard"/>
@@ -64,9 +81,11 @@ from meson subprojects.
 
    Debian 12 is too old: cz-ream needs gbm >= 23.2.1 (Mesa 23.2), Debian 12 has Mesa 22.3.
 
-   `aarch64` on Debian 13 is for the Raspberry Pi 5: Raspberry Pi OS (Trixie, 64-bit) is Debian 13
-   plus Raspberry Pi's own repo, so it installs the `Debian_13` packages. Any other repository can
-   get an `<arch>aarch64</arch>` line too (not Arch: `Arch:Extra` is x86_64 only).
+   `aarch64` is also for the Raspberry Pi 5: Raspberry Pi OS (Trixie, 64-bit) is Debian 13 plus
+   Raspberry Pi's own repo, so it installs the `Debian_13` packages. `Arch:Extra` is x86_64 only.
+
+   Ubuntu 24.04 is too old: its PipeWire (1.0) headers don't compile as C++ (cz-portal), and its
+   Qt 6.4 lacks what cz-qtcuarzo uses.
 
 3. In this GitHub repo (Settings > Secrets and variables > Actions): the `OBS_PROJECT` variable
    (e.g. `home:<user>:cuarzo`) and the `OBS_USER` and `OBS_PASSWORD` secrets.
