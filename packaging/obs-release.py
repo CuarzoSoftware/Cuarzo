@@ -130,8 +130,10 @@ def make_debian(src, out, name, version, commit):
             if file.name == 'rules':
                 target.chmod(0o755)
 
-    # The binary packages and build dependencies, for the .dsc
+    # The binary packages, their architectures and the build dependencies, for the .dsc
     binaries = re.findall(r'^Package:\s*(\S+)', control, re.M)
+    archs = set(re.findall(r'^Architecture:\s*(\S+)', control, re.M))
+    architecture = 'all' if archs == {'all'} else 'any all' if 'all' in archs else 'any'
     build_depends = re.search(r'^Build-Depends:(.*(?:\n[ \t].*)*)', control, re.M)
     build_depends = ' '.join(build_depends.group(1).split()) if build_depends else ''
 
@@ -145,7 +147,7 @@ def make_debian(src, out, name, version, commit):
         'Format: 1.0\n'
         f'Source: {name}\n'
         f'Binary: {", ".join(binaries)}\n'
-        'Architecture: any\n'
+        f'Architecture: {architecture}\n'
         f'Version: {version}-1\n'
         f'Maintainer: {MAINTAINER}\n'
         f'Build-Depends: {build_depends}\n'

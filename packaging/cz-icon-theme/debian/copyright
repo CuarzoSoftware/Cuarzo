@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cz-icon-theme
+Source: https://github.com/CuarzoSoftware/IconTheme
+
+Files: *
+Copyright: Vince Liuice <vinceliuice@hotmail.com> (WhiteSur icon theme)
+ Cuarzo Software (packaging)
+License: GPL-3+
+ See /usr/share/common-licenses/GPL-3.

@@ -7,12 +7,14 @@ arch=(any)
 url="https://github.com/CuarzoSoftware/Cuarzo"
 license=(LGPL-2.1-only)
 # The session, the compositor, the shell, shared icons and the icon theme cache (in cz-asset-broker
-# and cz-xdgkit), the portals and the Qt platform theme
+# and cz-xdgkit), the portals, the Qt platform theme, the icon theme and emojis (Inter, the text
+# font, comes with cz-kay)
 depends=(cuarzo-session cz-crystals
          cz-firmament cz-shelf cz-desk cz-gazette cz-doorman cz-settings
          cz-asset-broker cz-xdgkit
          xdg-desktop-portal xdg-desktop-portal-cz xdg-desktop-portal-gtk
-         cz-qtcuarzo)
+         cz-qtcuarzo
+         cz-icon-theme noto-fonts-emoji)
 
 package() {
     :

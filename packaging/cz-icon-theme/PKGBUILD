@@ -1,0 +1,20 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-icon-theme
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="The Cuarzo desktop's icon theme (WhiteSur)"
+arch=(any)
+url="https://github.com/CuarzoSoftware/IconTheme"
+license=(GPL-3.0-or-later)
+makedepends=(meson)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+    install -Dm644 "$pkgname-$pkgver/COPYING" "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}

@@ -21,6 +21,7 @@ cz-gazette
 cz-doorman
 cz-portal
 cz-qtcuarzo
+cz-icon-theme
 
 # Meta packages (no submodule: see obs-release.py), last
 cuarzo-desktop

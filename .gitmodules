@@ -61,3 +61,6 @@
 [submodule "subprojects/cz-yoga"]
 	path = subprojects/cz-yoga
 	url = https://github.com/CuarzoSoftware/Yoga.git
+[submodule "subprojects/cz-icon-theme"]
+	path = subprojects/cz-icon-theme
+	url = https://github.com/CuarzoSoftware/IconTheme.git

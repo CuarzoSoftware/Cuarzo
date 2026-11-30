@@ -13,8 +13,9 @@ Depends: ${misc:Depends},
  cz-firmament, cz-shelf, cz-desk, cz-gazette, cz-doorman, cz-settings,
  cz-asset-broker, cz-xdgkit-tools,
  xdg-desktop-portal, xdg-desktop-portal-cz, xdg-desktop-portal-gtk,
- cz-qtcuarzo
+ cz-qtcuarzo,
+ cz-icon-theme, fonts-noto-color-emoji
 Description: The Cuarzo desktop
  Installs the whole Cuarzo desktop: the session, the Crystals compositor, the
  shell (Firmament, Shelf, Desk, Gazette, Doorman), System Settings, the portals
- and the Qt platform theme.
+ the Qt platform theme, the icon theme (WhiteSur) and an emoji font.

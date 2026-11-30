@@ -1,0 +1,16 @@
+Source: cz-icon-theme
+Section: x11
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/IconTheme
+
+Package: cz-icon-theme
+Architecture: all
+Depends: ${misc:Depends}
+Description: The Cuarzo desktop's icon theme (WhiteSur)
+ The icon theme of the Cuarzo desktop: the WhiteSur icon theme by Vince
+ Liuice, in the two variants Cuarzo uses, WhiteSur and WhiteSur-light.

@@ -26,11 +26,15 @@ Requires:       xdg-desktop-portal-cz
 Requires:       xdg-desktop-portal-gtk
 # Qt apps (QT_QPA_PLATFORMTHEME=cuarzo, set by the session)
 Requires:       cz-qtcuarzo
+# The look: the icon theme (WhiteSur) and emojis (Inter, the text font, comes with cz-kay)
+Requires:       cz-icon-theme
+Requires:       google-noto-color-emoji-fonts
 
 %description
 Installs the whole Cuarzo desktop: the session, the Crystals compositor, the
-shell (Firmament, Shelf, Desk, Gazette, Doorman), System Settings, the portals
-and the Qt platform theme (packaging @COMMIT@).
+shell (Firmament, Shelf, Desk, Gazette, Doorman), System Settings, the portals,
+the Qt platform theme, the icon theme (WhiteSur) and an emoji font (packaging
+@COMMIT@).
 
 %prep
 

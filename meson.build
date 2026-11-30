@@ -30,6 +30,7 @@ srm_op          = get_option('with_srm') or louvre_op
 ream_op         = get_option('with_ream') or srm_op or kay_op or asset_broker_op
 core_op         = get_option('with_core') or ream_op or xdgkit_op or heaven_op or portal_op or services_op
 skia_op         = get_option('with_skia') or core_op
+icon_theme_op   = get_option('with_icon_theme')
 
 if skia_op
     cz_skia_proj     = subproject('cz-skia')
@@ -69,6 +70,10 @@ endif
 
 if yoga_op
     cz_yoga_proj     = subproject('cz-yoga')
+endif
+
+if icon_theme_op
+    cz_icon_theme_proj = subproject('cz-icon-theme')
 endif
 
 if kay_op

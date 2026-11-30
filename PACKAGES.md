@@ -1,0 +1,77 @@
+# Prebuilt packages
+
+Cuarzo is packaged for Fedora, Debian, Ubuntu and Arch Linux, built by the
+[Open Build Service](https://build.opensuse.org/project/show/home:ehopperdietzel:cuarzo). Add the
+repository of your distribution, then install `cuarzo-desktop`, which installs the whole desktop:
+the compositor, the menu bar, the dock, the desktop, notifications, the lock screen, Settings, the
+portals, the [icon theme](ICONS.md) and the fonts (Inter, Noto Color Emoji).
+
+| Distribution                                   | Repository      | Architectures   |
+| ---------------------------------------------- | --------------- | --------------- |
+| Fedora 42, 43, 44, 45                          | `Fedora_<N>`    | x86_64, aarch64 |
+| Debian 13 (trixie)                             | `Debian_13`     | x86_64, aarch64 |
+| Raspberry Pi OS 64-bit (trixie), Raspberry Pi 5 | `Debian_13`     | aarch64         |
+| Ubuntu 26.04                                   | `xUbuntu_26.04` | x86_64, aarch64 |
+| Arch Linux                                     | `Arch`          | x86_64          |
+
+Then log out and choose the **Cuarzo** session on the login screen.
+
+The packages are updated with every Cuarzo release, and your package manager updates them like any
+other package.
+
+## Fedora
+
+Replace `43` with your Fedora version:
+
+```bash
+$ sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Fedora_43/home:ehopperdietzel:cuarzo.repo
+$ sudo dnf install cuarzo-desktop
+```
+
+## Debian, Raspberry Pi OS
+
+```bash
+$ curl -fsSL https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Debian_13/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/cuarzo.gpg
+$ echo 'deb [signed-by=/etc/apt/keyrings/cuarzo.gpg] https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Debian_13/ /' | sudo tee /etc/apt/sources.list.d/cuarzo.list
+$ sudo apt update
+$ sudo apt install cuarzo-desktop
+```
+
+## Ubuntu
+
+```bash
+$ curl -fsSL https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/xUbuntu_26.04/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/cuarzo.gpg
+$ echo 'deb [signed-by=/etc/apt/keyrings/cuarzo.gpg] https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/xUbuntu_26.04/ /' | sudo tee /etc/apt/sources.list.d/cuarzo.list
+$ sudo apt update
+$ sudo apt install cuarzo-desktop
+```
+
+## Arch Linux
+
+Import the repository's signing key, add the repository to `/etc/pacman.conf`, then install:
+
+```bash
+$ key=$(curl -fsSL https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Arch/x86_64/home_ehopperdietzel_cuarzo_Arch.key)
+$ fingerprint=$(gpg --quiet --with-colons --import-options show-only --import --fingerprint <<< "$key" | awk -F: '$1 == "fpr" { print $10 }')
+$ sudo pacman-key --init
+$ sudo pacman-key --add - <<< "$key"
+$ sudo pacman-key --lsign-key "$fingerprint"
+$ printf '\n[home_ehopperdietzel_cuarzo_Arch]\nServer = https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Arch/$arch\n' | sudo tee -a /etc/pacman.conf
+$ sudo pacman -Sy cuarzo-desktop
+```
+
+## For developers
+
+Each library also has a development package with its headers and pkg-config file:
+`cz-<name>-devel` on Fedora (e.g. `cz-kay-devel`), `libcz-<name>-dev` on Debian and Ubuntu (e.g.
+`libcz-kay-dev`). On Arch they're part of the library's package.
+
+## Uninstall
+
+```bash
+$ sudo dnf remove cuarzo-desktop && sudo dnf autoremove   # Fedora
+$ sudo apt purge cuarzo-desktop && sudo apt autoremove    # Debian, Ubuntu
+$ sudo pacman -Rns cuarzo-desktop                         # Arch
+```
+
+To build Cuarzo yourself instead, see [Building from source](BUILD.md).
