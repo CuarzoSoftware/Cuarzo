@@ -87,6 +87,17 @@ from meson subprojects.
    Ubuntu 24.04 is too old: its PipeWire (1.0) headers don't compile as C++ (cz-portal), and its
    Qt 6.4 lacks what cz-qtcuarzo uses.
 
+   In the project's **Project Config** tab (`osc meta prjconf -e`), tell OBS which package to pick
+   where several provide the same dependency ("have choice for ..."):
+
+   ```
+   Prefer: libjpeg-dev
+   ```
+
+   (Debian and Ubuntu: `libjpeg-dev` is a real package and is also provided by
+   `libjpeg62-turbo-dev`/`libjpeg-turbo8-dev`.) Add other names to the same line if OBS reports more
+   choices.
+
 3. In this GitHub repo (Settings > Secrets and variables > Actions): the `OBS_PROJECT` variable
    (e.g. `home:<user>:cuarzo`) and the `OBS_USER` and `OBS_PASSWORD` secrets.
 
