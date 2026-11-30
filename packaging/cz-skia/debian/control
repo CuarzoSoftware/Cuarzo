@@ -1,0 +1,45 @@
+Source: cz-skia
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libgl-dev,
+ libegl-dev,
+ libgles-dev,
+ libvulkan-dev,
+ libharfbuzz-dev,
+ libicu-dev,
+ libfontconfig-dev,
+ libfreetype-dev,
+ zlib1g-dev,
+ libpng-dev,
+ libwebp-dev,
+ libjpeg-dev,
+ libepoxy-dev,
+ spirv-tools,
+ libexpat1-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Skia
+
+Package: libcz-skia0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Cuarzo's build of the Skia 2D graphics library
+ Google's Skia 2D graphics library (Ganesh with OpenGL and Vulkan,
+ SkParagraph, SkShaper, SVG) as a shared library, used by the Cuarzo desktop.
+
+Package: libcz-skia-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-skia0 (= ${binary:Version}), ${misc:Depends},
+ libgl-dev, libegl-dev, libgles-dev, libvulkan-dev, libharfbuzz-dev, libicu-dev,
+ libfontconfig-dev, libfreetype-dev, zlib1g-dev, libpng-dev, libwebp-dev,
+ libjpeg-dev, libepoxy-dev, spirv-tools, libexpat1-dev
+Description: Cuarzo's build of Skia (development files)
+ Headers and pkg-config file for developing with libcz-skia.

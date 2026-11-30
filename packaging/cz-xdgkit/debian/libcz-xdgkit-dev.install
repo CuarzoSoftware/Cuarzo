@@ -1,0 +1,3 @@
+usr/include/CZ/XDG
+usr/lib/*/libcz-xdgkit.so
+usr/lib/*/pkgconfig/cz-xdgkit.pc

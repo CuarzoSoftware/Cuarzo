@@ -1,0 +1,13 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cz-kay
+Source: https://github.com/CuarzoSoftware/Kay
+
+Files: *
+Copyright: Cuarzo Software
+License: LGPL-2.1
+ See /usr/share/common-licenses/LGPL-2.1.
+
+Files: assets/fonts/MaterialIconsRound-Regular.*
+Copyright: Google LLC
+License: Apache-2.0
+ See /usr/share/common-licenses/Apache-2.0.

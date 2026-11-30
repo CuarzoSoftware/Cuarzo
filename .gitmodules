@@ -58,3 +58,6 @@
 [submodule "subprojects/cz-services"]
 	path = subprojects/cz-services
 	url = https://github.com/CuarzoSoftware/Services.git
+[submodule "subprojects/cz-yoga"]
+	path = subprojects/cz-yoga
+	url = https://github.com/CuarzoSoftware/Yoga.git

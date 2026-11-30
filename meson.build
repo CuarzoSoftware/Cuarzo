@@ -22,6 +22,7 @@ services_op     = get_option('with_services') or firmament_op or settings_op or 
 marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op
 heaven_op       = get_option('with_heaven') or firmament_op or desk_op or qtcuarzo_op
 kay_op          = get_option('with_kay') or marco_op
+yoga_op         = get_option('with_yoga') or kay_op
 asset_broker_op = get_option('with_asset_broker') or shelf_op or desk_op or firmament_op or gazette_op or kay_op
 xdgkit_op       = get_option('with_xdgkit') or marco_op or doorman_op or asset_broker_op
 louvre_op       = get_option('with_louvre') or crystals_op
@@ -64,6 +65,10 @@ endif
 
 if louvre_op
     cz_louvre_proj   = subproject('cz-louvre')
+endif
+
+if yoga_op
+    cz_yoga_proj     = subproject('cz-yoga')
 endif
 
 if kay_op

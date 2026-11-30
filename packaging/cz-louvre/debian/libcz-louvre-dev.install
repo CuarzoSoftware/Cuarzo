@@ -1,0 +1,3 @@
+usr/include/CZ/Louvre
+usr/lib/*/libcz-louvre.so
+usr/lib/*/pkgconfig/cz-louvre.pc

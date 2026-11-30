@@ -1,0 +1,37 @@
+Source: cz-marco
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libcz-skia-dev,
+ libcz-ream-dev,
+ libcz-kay-dev,
+ libcz-yoga-dev,
+ libwayland-dev,
+ libxkbcommon-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Marco
+
+Package: libcz-marco0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Cuarzo C++ library for building Wayland applications
+ Marco puts Kay's GUI on Wayland: windows (toplevels, popups, layer surfaces,
+ subsurfaces), menus, dialogs, drag and drop and the Cuarzo desktop's
+ protocols, used by the Cuarzo apps and shell.
+
+Package: libcz-marco-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-marco0 (= ${binary:Version}), ${misc:Depends},
+ libcz-core-dev, libcz-skia-dev, libcz-ream-dev, libcz-kay-dev, libcz-yoga-dev,
+ libwayland-dev, libxkbcommon-dev
+Description: Cuarzo C++ library for building Wayland applications (development files)
+ Headers and pkg-config file for developing with libcz-marco.

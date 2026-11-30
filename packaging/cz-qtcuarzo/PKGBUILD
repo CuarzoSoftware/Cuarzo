@@ -1,0 +1,23 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-qtcuarzo
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Qt platform theme of the Cuarzo desktop"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/QtCuarzo"
+license=(GPL-3.0-only)
+depends=(cz-core cz-heaven qt6-base wayland)
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    # Built on Qt's private API: only for the Qt version it was built with
+    depends+=("qt6-base=$(pkg-config --modversion Qt6Core)")
+    meson install -C build --destdir "$pkgdir"
+}

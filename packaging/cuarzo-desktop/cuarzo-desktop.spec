@@ -1,0 +1,45 @@
+# @VERSION@, @COMMIT@ and @DATE@ are filled in by packaging/obs-release.py
+Name:           cuarzo-desktop
+Version:        @VERSION@
+Release:        1%{?dist}
+Summary:        The Cuarzo desktop
+License:        LGPL-2.1-only
+URL:            https://github.com/CuarzoSoftware/Cuarzo
+BuildArch:      noarch
+
+# The session (the "Cuarzo" entry of the display manager) and the compositor
+Requires:       cuarzo-session
+Requires:       cz-crystals
+# The shell
+Requires:       cz-firmament
+Requires:       cz-shelf
+Requires:       cz-desk
+Requires:       cz-gazette
+Requires:       cz-doorman
+Requires:       cz-settings
+# Shared icons, the icon theme cache
+Requires:       cz-asset-broker-service
+Requires:       cz-xdgkit-tools
+# Portals: screen casting, the file chooser (Desk), GTK's for the rest
+Requires:       xdg-desktop-portal
+Requires:       xdg-desktop-portal-cz
+Requires:       xdg-desktop-portal-gtk
+# Qt apps (QT_QPA_PLATFORMTHEME=cuarzo, set by the session)
+Requires:       cz-qtcuarzo
+
+%description
+Installs the whole Cuarzo desktop: the session, the Crystals compositor, the
+shell (Firmament, Shelf, Desk, Gazette, Doorman), System Settings, the portals
+and the Qt platform theme (packaging @COMMIT@).
+
+%prep
+
+%build
+
+%install
+
+%files
+
+%changelog
+* @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1
+- Packaging tree @COMMIT@.

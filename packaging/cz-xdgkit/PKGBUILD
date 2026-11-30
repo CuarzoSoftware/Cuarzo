@@ -1,0 +1,25 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-xdgkit
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Cuarzo C++ library for XDG specifications (icon themes, desktop entries, MIME)"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/XDGKit"
+license=(LGPL-2.1-only)
+depends=(cz-core)
+makedepends=(meson ninja)
+install=cz-xdgkit.install
+source=("$pkgname-$pkgver.tar.xz" cz-xdgkit-icon-themes.hook)
+sha256sums=(SKIP SKIP)
+
+build() {
+    # The examples aren't for users
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback -Dbuild_examples=false
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+    # The icon theme cache follows the icon themes (see the hook)
+    install -Dm644 cz-xdgkit-icon-themes.hook "$pkgdir/usr/share/libalpm/hooks/cz-xdgkit-icon-themes.hook"
+}

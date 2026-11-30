@@ -1,0 +1,7 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --buildsystem=meson
+
+override_dh_auto_configure:
+	dh_auto_configure -- --wrap-mode=nofallback -Dportal_data_dir=/usr/share/xdg-desktop-portal

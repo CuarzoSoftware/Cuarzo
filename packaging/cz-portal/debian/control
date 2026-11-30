@@ -1,0 +1,33 @@
+Source: cz-portal
+Section: x11
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libwayland-dev,
+ libpipewire-0.3-dev (>= 0.3.62),
+ libgbm-dev,
+ libdrm-dev,
+ libsystemd-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/xdg-desktop-portal-cz
+
+Package: xdg-desktop-portal-cz
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, xdg-desktop-portal, pipewire
+Description: xdg-desktop-portal backend of the Cuarzo desktop (screen casting)
+ Screen casting (org.freedesktop.impl.portal.ScreenCast) for the Cuarzo
+ desktop, through PipeWire: the screens and windows the compositor offers.
+
+Package: cuarzo-session
+Architecture: all
+Depends: ${misc:Depends}, cz-crystals, systemd, dbus-bin, bsdutils
+Recommends: xdg-desktop-portal, xdg-desktop-portal-cz, xdg-desktop-portal-gtk, cz-desk, rtkit
+Description: The Cuarzo desktop session
+ Starts the Cuarzo desktop (the Crystals compositor) from a display manager
+ (the "Cuarzo" session) or a TTY (cuarzo-session), with its environment and
+ portals (cuarzo-portals.conf).

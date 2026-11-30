@@ -1,0 +1,22 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-yoga
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Cuarzo build of Yoga, the flexbox layout engine"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Yoga"
+license=(MIT)
+depends=(gcc-libs)
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+    install -Dm644 "$pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

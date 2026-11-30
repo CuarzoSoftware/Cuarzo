@@ -1,0 +1,36 @@
+Source: cz-srm
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libcz-ream-dev,
+ libudev-dev (>= 249),
+ libdrm-dev (>= 2.4.113),
+ libgbm-dev (>= 23.2.1),
+ libdisplay-info-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/SRM
+
+Package: libcz-srm1
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Cuarzo C++ library for building DRM/KMS applications
+ SRM (Simple Rendering Manager) drives screens through DRM/KMS: GPUs,
+ connectors, modes, rendering on multiple GPUs and direct scanout, used by the
+ Cuarzo compositor.
+
+Package: libcz-srm-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-srm1 (= ${binary:Version}), ${misc:Depends},
+ libcz-core-dev, libcz-ream-dev, libudev-dev, libdrm-dev, libgbm-dev,
+ libdisplay-info-dev
+Description: Cuarzo C++ library for building DRM/KMS applications (development files)
+ Headers and pkg-config file for developing with libcz-srm.

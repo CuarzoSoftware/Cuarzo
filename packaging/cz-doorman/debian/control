@@ -1,0 +1,27 @@
+Source: cz-doorman
+Section: x11
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libpam0g-dev,
+ libcz-core-dev,
+ libcz-skia-dev,
+ libcz-ream-dev,
+ libcz-kay-dev,
+ libcz-marco-dev,
+ libcz-xdgkit-dev,
+ libcz-asset-broker-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Doorman
+
+Package: cz-doorman
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: The Cuarzo desktop's lock screen
+ Doorman is the lock screen of the Cuarzo desktop (cz-doorman-lock): it locks
+ the session (ext-session-lock-v1) until the user's password is typed, checked
+ through PAM.

@@ -1,0 +1,65 @@
+name: Packages
+
+# Run by hand from the Actions tab. Sends the projects whose pinned commit (submodule) changed since
+# they were last sent to the Open Build Service, which builds them for every distro of the OBS
+# project and publishes the repositories (see packaging/README.md).
+#
+# Needs the OBS_PROJECT variable (e.g. home:user:cuarzo) and the OBS_USER and OBS_PASSWORD secrets
+# (Settings > Secrets and variables > Actions).
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Projects to send even if unchanged (comma separated, or "all")'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Only show what would be sent (the files are attached to the run)'
+        type: boolean
+        default: false
+
+jobs:
+  release:
+    name: Send changed projects to OBS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install osc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y osc xz-utils
+
+      - name: Configure osc
+        env:
+          OBS_USER: ${{ secrets.OBS_USER }}
+          OBS_PASSWORD: ${{ secrets.OBS_PASSWORD }}
+        run: |
+          [ -n "$OBS_USER" ] || { echo "No OBS credentials: every project counts as changed"; exit 0; }
+          mkdir -p ~/.config/osc
+          umask 077
+          cat > ~/.config/osc/oscrc <<OSCRC
+          [general]
+          apiurl = https://api.opensuse.org
+
+          [https://api.opensuse.org]
+          user = $OBS_USER
+          pass = $OBS_PASSWORD
+          credentials_mgr_class = osc.credentials.PlaintextConfigFileCredentialsManager
+          OSCRC
+
+      - name: Send changed projects
+        env:
+          OBS_PROJECT: ${{ vars.OBS_PROJECT }}
+          FORCE: ${{ inputs.force }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python3 packaging/obs-release.py
+
+      - name: Attach the files (dry run)
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: packaging/out/

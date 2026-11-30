@@ -1,0 +1,32 @@
+Source: cz-services
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libsystemd-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Services
+
+Package: libcz-services0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: network-manager, upower, pulseaudio-utils, pipewire-bin, playerctl, curl
+Description: Cuarzo C++ clients of the system services a desktop needs
+ Clients of the system and session services the Cuarzo desktop needs: Wi-Fi
+ (NetworkManager), audio (PipeWire/PulseAudio), battery (UPower), media players
+ (MPRIS) and notifications.
+
+Package: libcz-services-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-services0 (= ${binary:Version}), ${misc:Depends},
+ libcz-core-dev, libsystemd-dev
+Description: Cuarzo system service clients (development files)
+ Headers and pkg-config file for developing with libcz-services.

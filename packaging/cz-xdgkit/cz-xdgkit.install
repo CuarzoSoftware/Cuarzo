@@ -1,0 +1,4 @@
+# The icon theme cache goes away with the package
+post_remove() {
+    rm -rf /var/cache/xdgkit
+}

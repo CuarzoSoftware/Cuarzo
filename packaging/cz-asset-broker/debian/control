@@ -1,0 +1,42 @@
+Source: cz-asset-broker
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libcz-ream-dev,
+ libcz-xdgkit-dev,
+ libdrm-dev (>= 2.4.113)
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/AssetBroker
+
+Package: libcz-asset-broker0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: cz-asset-broker
+Description: Cuarzo icon and asset loading, shared between apps
+ Loads icons and other assets for Cuarzo apps, optionally shared between them
+ as DMA-bufs through the cz-asset-broker service.
+
+Package: libcz-asset-broker-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-asset-broker0 (= ${binary:Version}), ${misc:Depends},
+ libcz-core-dev, libcz-ream-dev, libcz-xdgkit-dev, libdrm-dev
+Description: Cuarzo icon and asset loading (development files)
+ Headers and pkg-config file for developing with libcz-asset-broker.
+
+Package: cz-asset-broker
+Section: x11
+Architecture: any
+Depends: libcz-asset-broker0 (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
+Description: Cuarzo asset broker service
+ Renders icons and assets once for all the apps of a user session and shares
+ them as DMA-bufs. Started by systemd on the first connection (socket
+ activation).

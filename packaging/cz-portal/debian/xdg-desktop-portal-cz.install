@@ -1,0 +1,4 @@
+usr/libexec/xdg-desktop-portal-cz
+usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.cz.service
+usr/lib/systemd/user/xdg-desktop-portal-cz.service
+usr/share/xdg-desktop-portal/portals/cz.portal

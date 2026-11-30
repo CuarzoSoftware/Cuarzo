@@ -1,0 +1,44 @@
+Source: cz-kay
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libcz-skia-dev,
+ libcz-ream-dev,
+ libcz-asset-broker-dev,
+ libcz-yoga-dev,
+ libxkbcommon-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Kay
+
+Package: libcz-kay0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}, cz-kay-data (= ${source:Version}), fonts-inter
+Description: Cuarzo C++ GUI toolkit powered by Skia and Yoga
+ Kay is the GUI toolkit of the Cuarzo desktop: a scene of nodes laid out with
+ flexbox (Yoga) and drawn with Skia, with text, images, effects and controls.
+
+Package: libcz-kay-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-kay0 (= ${binary:Version}), ${misc:Depends},
+ libcz-core-dev, libcz-skia-dev, libcz-ream-dev, libcz-asset-broker-dev,
+ libcz-yoga-dev, libxkbcommon-dev
+Description: Cuarzo C++ GUI toolkit (development files)
+ Headers and pkg-config file for developing with libcz-kay.
+
+Package: cz-kay-data
+Section: fonts
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Fonts and images of the Cuarzo GUI toolkit
+ The icon font (Material Icons Round) and the images (e.g. window buttons) of
+ libcz-kay.

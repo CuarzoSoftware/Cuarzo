@@ -1,0 +1,31 @@
+Source: cz-firmament
+Section: x11
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libwayland-dev,
+ wayland-protocols,
+ libcz-core-dev,
+ libcz-xdgkit-dev,
+ libcz-skia-dev,
+ libcz-ream-dev,
+ libcz-kay-dev,
+ libcz-marco-dev,
+ libcz-heaven-dev,
+ libcz-asset-broker-dev,
+ libcz-services-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Firmament
+
+Package: cz-firmament
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: cz-settings, cz-doorman, gsettings-desktop-schemas, libglib2.0-bin
+Description: The Cuarzo desktop's top bar
+ Firmament is the top bar of the Cuarzo desktop: the global menu of the active
+ app, the status indicators (Wi-Fi, sound, battery), the control center and the
+ clock.

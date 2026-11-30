@@ -28,6 +28,11 @@ option('with_services',
        value : true,
        description : 'Enable building Services')
 
+option('with_yoga',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building cz-yoga (Yoga, used by Kay)')
+
 option('with_kay',
        type : 'boolean',
        value : true,

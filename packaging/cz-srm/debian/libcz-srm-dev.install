@@ -1,0 +1,3 @@
+usr/include/CZ/SRM
+usr/lib/*/libcz-srm.so
+usr/lib/*/pkgconfig/cz-srm.pc

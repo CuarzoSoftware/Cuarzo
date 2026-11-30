@@ -1,0 +1,26 @@
+Source: cz-settings
+Section: x11
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libcz-skia-dev,
+ libcz-ream-dev,
+ libcz-kay-dev,
+ libcz-marco-dev,
+ libcz-services-dev,
+ libsystemd-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Settings
+
+Package: cz-settings
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: xkb-data, sound-theme-freedesktop, gsettings-desktop-schemas, libglib2.0-bin
+Description: The Cuarzo desktop's System Settings
+ System Settings of the Cuarzo desktop: Wi-Fi, displays, sound, keyboard, mouse
+ and trackpad.

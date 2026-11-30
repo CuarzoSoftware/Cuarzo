@@ -1,0 +1,21 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-gazette
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="The Cuarzo desktop's notifications"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Gazette"
+license=(LGPL-2.1-only)
+depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-xdgkit cz-asset-broker cz-services)
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

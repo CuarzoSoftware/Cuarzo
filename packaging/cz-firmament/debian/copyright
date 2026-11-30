@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cz-firmament
+Source: https://github.com/CuarzoSoftware/Firmament
+
+Files: *
+Copyright: Cuarzo Software
+License: LGPL-2.1
+ See /usr/share/common-licenses/LGPL-2.1.

@@ -1,0 +1,26 @@
+Source: cz-shelf
+Section: x11
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libcz-skia-dev,
+ libcz-ream-dev,
+ libcz-kay-dev,
+ libcz-marco-dev,
+ libcz-xdgkit-dev,
+ libcz-asset-broker-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Shelf
+
+Package: cz-shelf
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: cz-desk, libglib2.0-bin
+Description: The Cuarzo desktop's dock
+ Shelf is the dock of the Cuarzo desktop: the apps kept in it and those open,
+ the Desk and the trash.

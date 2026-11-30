@@ -1,0 +1,24 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-desk
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="The Cuarzo desktop's desktop and file manager"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Desk"
+license=(LGPL-2.1-only)
+depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-xdgkit cz-asset-broker cz-heaven)
+optdepends=('xdg-utils: opening files with other apps'
+            'glib2: files of other disks to their trash (gio)'
+            'xdg-desktop-portal: the file chooser as the Open and Save dialogs of apps')
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback -Dportal_data_dir=/usr/share/xdg-desktop-portal
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

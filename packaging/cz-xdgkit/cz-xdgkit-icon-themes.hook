@@ -1,0 +1,19 @@
+# Indexes the icon themes again (the cache of cz-xdgkit) when they change, or when the indexer is
+# installed or updated
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Target = usr/share/icons/*
+
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Target = usr/bin/cz-xdgkit-icon-theme-indexer
+
+[Action]
+Description = Updating the XDGKit icon theme cache...
+When = PostTransaction
+Exec = /usr/bin/sh -c 'XDGKIT_DEBUG=0 /usr/bin/cz-xdgkit-icon-theme-indexer >/dev/null 2>&1 || true'

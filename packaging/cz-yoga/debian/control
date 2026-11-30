@@ -1,0 +1,28 @@
+Source: cz-yoga
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Yoga
+
+Package: libcz-yoga3
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Cuarzo build of Yoga, the flexbox layout engine
+ Meta's Yoga flexbox layout engine as a shared library, used by the Cuarzo
+ desktop.
+
+Package: libcz-yoga-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-yoga3 (= ${binary:Version}), ${misc:Depends}
+Description: Cuarzo build of Yoga (development files)
+ Headers (included as <yoga/Yoga.h>) and pkg-config file for developing with
+ libcz-yoga.

@@ -1,0 +1,26 @@
+Source: cz-qtcuarzo
+Section: x11
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ qt6-base-dev,
+ qt6-base-private-dev,
+ qt6-base-dev-tools,
+ qmake6,
+ libwayland-dev,
+ libcz-core-dev,
+ libcz-heaven-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/QtCuarzo
+
+Package: cz-qtcuarzo
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, ${qt6:PrivateAbi}
+Description: Qt platform theme of the Cuarzo desktop
+ The Qt 6 platform theme of the Cuarzo desktop (QT_QPA_PLATFORMTHEME=cuarzo):
+ Qt apps' menus in the global menu bar (Heaven), the desktop's double click
+ speed, and their Open/Save dialogs through the file chooser portal.

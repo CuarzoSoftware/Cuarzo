@@ -1,0 +1,40 @@
+Source: cz-ream
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ glslc,
+ libcz-core-dev,
+ libcz-skia-dev,
+ libwayland-dev,
+ wayland-protocols (>= 1.24),
+ libegl-dev,
+ libgles-dev,
+ libgbm-dev (>= 23.2.1),
+ libdrm-dev (>= 2.4.113),
+ libvulkan-dev,
+ libboost-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Ream
+
+Package: libcz-ream0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Cuarzo C++ graphics library
+ The graphics library of the Cuarzo desktop: buffers, images and a 2D painter
+ over OpenGL ES, Vulkan or software rendering, on DRM/KMS or Wayland.
+
+Package: libcz-ream-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-ream0 (= ${binary:Version}), ${misc:Depends},
+ libcz-core-dev, libcz-skia-dev, libwayland-dev, libegl-dev, libgles-dev,
+ libgbm-dev, libdrm-dev, libvulkan-dev, libboost-dev
+Description: Cuarzo C++ graphics library (development files)
+ Headers and pkg-config file for developing with libcz-ream.

@@ -1,0 +1,3 @@
+usr/include/CZ/Services
+usr/lib/*/libcz-services.so
+usr/lib/*/pkgconfig/cz-services.pc

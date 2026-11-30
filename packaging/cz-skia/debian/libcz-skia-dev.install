@@ -1,0 +1,3 @@
+usr/include/CZ/skia
+usr/lib/*/libcz-skia.so
+usr/lib/*/pkgconfig/cz-skia.pc

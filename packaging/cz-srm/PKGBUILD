@@ -1,0 +1,22 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-srm
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Cuarzo C++ library for building DRM/KMS applications"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/SRM"
+license=(LGPL-2.1-only)
+depends=(cz-core cz-ream systemd-libs libdrm mesa libdisplay-info)
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    # The examples aren't for users
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback -Dbuild_examples=false
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

@@ -1,0 +1,54 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgbase=cz-portal
+pkgname=(xdg-desktop-portal-cz cuarzo-session)
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="The Cuarzo desktop's session and portal backend"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/xdg-desktop-portal-cz"
+license=(LGPL-2.1-only)
+makedepends=(meson ninja cz-core wayland libpipewire mesa libdrm systemd)
+source=("$pkgbase-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgbase-$pkgver" build --wrap-mode=nofallback -Dportal_data_dir=/usr/share/xdg-desktop-portal
+    meson compile -C build
+}
+
+# Everything installed once, then each package takes its files
+_staging() {
+    [ -d "$srcdir/staging" ] || meson install -C build --destdir "$srcdir/staging"
+}
+
+_take() {
+    for path in "$@"; do
+        install -d "$pkgdir/$(dirname "$path")"
+        cp -a "$srcdir/staging/$path" "$pkgdir/$path"
+    done
+}
+
+package_xdg-desktop-portal-cz() {
+    pkgdesc="xdg-desktop-portal backend of the Cuarzo desktop (screen casting)"
+    depends=(cz-core wayland libpipewire mesa libdrm systemd-libs xdg-desktop-portal pipewire)
+    _staging
+    _take usr/lib/xdg-desktop-portal-cz \
+          usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.cz.service \
+          usr/lib/systemd/user/xdg-desktop-portal-cz.service \
+          usr/share/xdg-desktop-portal/portals/cz.portal
+}
+
+package_cuarzo-session() {
+    pkgdesc="The Cuarzo desktop session"
+    arch=(any)
+    depends=(cz-crystals systemd dbus util-linux)
+    optdepends=('xdg-desktop-portal: portals'
+                'xdg-desktop-portal-cz: screen casting'
+                'xdg-desktop-portal-gtk: the other portals'
+                'cz-desk: the file chooser'
+                'rtkit: a high CPU priority for the desktop when the user may not renice')
+    _staging
+    _take usr/bin/cuarzo-session \
+          usr/share/wayland-sessions/cuarzo.desktop \
+          usr/share/xdg-desktop-portal/cuarzo-portals.conf
+}

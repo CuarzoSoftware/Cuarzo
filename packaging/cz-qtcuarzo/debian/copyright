@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cz-qtcuarzo
+Source: https://github.com/CuarzoSoftware/QtCuarzo
+
+Files: *
+Copyright: Cuarzo Software
+License: GPL-3
+ See /usr/share/common-licenses/GPL-3.

@@ -1,0 +1,22 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-heaven
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Cuarzo global menu libraries (bar, client and compositor)"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Heaven"
+license=(LGPL-2.1-only)
+depends=(cz-core systemd-libs libxkbcommon)
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    # The examples aren't for users
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback -Dbuild_examples=false
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

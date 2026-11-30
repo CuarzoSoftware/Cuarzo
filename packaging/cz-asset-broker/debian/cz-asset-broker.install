@@ -1,0 +1,3 @@
+usr/bin/cz-asset-broker
+usr/lib/systemd/user/cz-asset-broker.service
+usr/lib/systemd/user/cz-asset-broker.socket

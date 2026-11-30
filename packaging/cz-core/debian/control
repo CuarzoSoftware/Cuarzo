@@ -1,0 +1,31 @@
+Source: cz-core
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-skia-dev,
+ libxkbcommon-dev,
+ libsystemd-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Core
+
+Package: libcz-core0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Cuarzo core C++ library
+ The core library of the Cuarzo desktop: event loop, timers, signals, events,
+ D-Bus helpers, keymaps and the shared desktop settings.
+
+Package: libcz-core-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-core0 (= ${binary:Version}), ${misc:Depends},
+ libcz-skia-dev, libxkbcommon-dev, libsystemd-dev
+Description: Cuarzo core C++ library (development files)
+ Headers and pkg-config file for developing with libcz-core.

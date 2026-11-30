@@ -1,0 +1,22 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-skia
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Cuarzo's build of the Skia 2D graphics library"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Skia"
+license=(BSD-3-Clause)
+depends=(libglvnd vulkan-icd-loader harfbuzz icu fontconfig freetype2 zlib libpng libwebp libjpeg-turbo libepoxy spirv-tools expat)
+makedepends=(meson ninja vulkan-headers)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+    install -Dm644 "$pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

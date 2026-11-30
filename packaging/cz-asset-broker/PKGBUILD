@@ -1,0 +1,24 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-asset-broker
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Cuarzo icon and asset loading, shared between apps"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/AssetBroker"
+license=(LGPL-2.1-only)
+depends=(cz-core cz-ream cz-xdgkit libdrm)
+makedepends=(meson ninja)
+install=cz-asset-broker.install
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    # The examples aren't for users
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback -Dbuild_examples=false \
+        -Dsystemd_user_unit_dir=/usr/lib/systemd/user
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

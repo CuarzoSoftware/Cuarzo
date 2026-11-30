@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+
+# Built on Qt's private API: only for the Qt version it was built with
+QT6_VERSION := $(shell pkg-config --modversion Qt6Core)
+
+%:
+	dh $@ --buildsystem=meson
+
+override_dh_auto_configure:
+	dh_auto_configure -- --wrap-mode=nofallback
+
+override_dh_gencontrol:
+	dh_gencontrol -- "-Vqt6:PrivateAbi=qt6-base-private-abi (= $(QT6_VERSION))"

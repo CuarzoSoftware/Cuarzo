@@ -1,0 +1,28 @@
+Source: cz-desk
+Section: x11
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libcz-skia-dev,
+ libcz-ream-dev,
+ libcz-kay-dev,
+ libcz-marco-dev,
+ libcz-xdgkit-dev,
+ libcz-asset-broker-dev,
+ libcz-heaven-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Desk
+
+Package: cz-desk
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: xdg-utils, libglib2.0-bin, xdg-desktop-portal
+Description: The Cuarzo desktop's desktop and file manager
+ Desk is the desktop of the Cuarzo desktop (its picture and icons) and its file
+ manager: folder windows, the trash, Get Info, and the apps' Open and Save
+ dialogs (the file chooser portal).

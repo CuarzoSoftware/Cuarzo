@@ -1,0 +1,3 @@
+usr/include/CZ/Core
+usr/lib/*/libcz-core.so
+usr/lib/*/pkgconfig/cz-core.pc

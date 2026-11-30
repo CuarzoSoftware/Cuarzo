@@ -1,0 +1,25 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-firmament
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="The Cuarzo desktop's top bar"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Firmament"
+license=(LGPL-2.1-only)
+depends=(cz-core cz-xdgkit cz-skia cz-ream cz-kay cz-marco cz-heaven cz-asset-broker cz-services wayland)
+optdepends=('cz-settings: System Settings'
+            'cz-doorman: the lock screen'
+            'gsettings-desktop-schemas: Dark Mode'
+            'glib2: Dark Mode (gsettings)')
+makedepends=(meson ninja wayland-protocols)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

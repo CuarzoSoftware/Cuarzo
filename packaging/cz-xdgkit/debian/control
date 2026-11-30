@@ -1,0 +1,38 @@
+Source: cz-xdgkit
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/XDGKit
+
+Package: libcz-xdgkit2
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: cz-xdgkit-tools
+Description: Cuarzo C++ library for XDG specifications
+ XDG specifications for the Cuarzo desktop: icon themes, desktop entries, the
+ MIME database, user directories and the trash.
+
+Package: libcz-xdgkit-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-xdgkit2 (= ${binary:Version}), ${misc:Depends}, libcz-core-dev
+Description: Cuarzo C++ library for XDG specifications (development files)
+ Headers and pkg-config file for developing with libcz-xdgkit.
+
+Package: cz-xdgkit-tools
+Section: utils
+Architecture: any
+Depends: libcz-xdgkit2 (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
+Description: Icon theme cache of libcz-xdgkit
+ cz-xdgkit-icon-theme-indexer caches the icon themes in /var/cache/xdgkit, so
+ apps using libcz-xdgkit find icons faster. It's run when this package is
+ installed and whenever icon themes change.

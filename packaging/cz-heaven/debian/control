@@ -1,0 +1,33 @@
+Source: cz-heaven
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libsystemd-dev,
+ libxkbcommon-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Heaven
+
+Package: libcz-heaven0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Cuarzo global menu libraries (bar, client and compositor)
+ Heaven is the global menu protocol of the Cuarzo desktop (over D-Bus): apps
+ publish their menus with the client library, the top bar shows them with the
+ bar library and the compositor tells them apart with the compositor library.
+
+Package: libcz-heaven-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-heaven0 (= ${binary:Version}), ${misc:Depends},
+ libcz-core-dev, libsystemd-dev, libxkbcommon-dev
+Description: Cuarzo global menu libraries (development files)
+ Headers and pkg-config files (cz-heaven-bar, cz-heaven-client,
+ cz-heaven-compositor) for developing with the Heaven libraries.

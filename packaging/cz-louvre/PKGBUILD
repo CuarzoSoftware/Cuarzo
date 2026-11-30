@@ -1,0 +1,22 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-louvre
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Cuarzo C++ library for building Wayland compositors"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Louvre"
+license=(LGPL-2.1-only)
+depends=(cz-core cz-skia cz-srm cz-ream wayland libglvnd systemd-libs libxcursor libxkbcommon libdrm libinput seatd)
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    # The example compositor isn't for users
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback -Dbuild_examples=false
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

@@ -1,0 +1,5 @@
+#!/usr/bin/make -f
+
+# Nothing to build: only dependencies
+%:
+	dh $@

@@ -1,0 +1,19 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cuarzo-desktop
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="The Cuarzo desktop"
+arch=(any)
+url="https://github.com/CuarzoSoftware/Cuarzo"
+license=(LGPL-2.1-only)
+# The session, the compositor, the shell, shared icons and the icon theme cache (in cz-asset-broker
+# and cz-xdgkit), the portals and the Qt platform theme
+depends=(cuarzo-session cz-crystals
+         cz-firmament cz-shelf cz-desk cz-gazette cz-doorman cz-settings
+         cz-asset-broker cz-xdgkit
+         xdg-desktop-portal xdg-desktop-portal-cz xdg-desktop-portal-gtk
+         cz-qtcuarzo)
+
+package() {
+    :
+}

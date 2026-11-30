@@ -1,0 +1,8 @@
+# The service starts on the first connection of an app (socket activation), for every user
+post_install() {
+    systemctl --global enable cz-asset-broker.socket >/dev/null 2>&1 || true
+}
+
+pre_remove() {
+    systemctl --global disable cz-asset-broker.socket >/dev/null 2>&1 || true
+}

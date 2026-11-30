@@ -1,0 +1,3 @@
+usr/include/CZ/AssetBroker
+usr/lib/*/libcz-asset-broker.so
+usr/lib/*/pkgconfig/cz-asset-broker.pc

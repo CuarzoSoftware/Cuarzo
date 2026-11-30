@@ -1,0 +1,22 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-ream
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Cuarzo C++ graphics library (OpenGL, Vulkan and software rendering)"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Ream"
+license=(LGPL-2.1-only)
+# boost: the headers use Boost.Container's flat_set (header-only)
+depends=(cz-core cz-skia wayland libglvnd mesa libdrm vulkan-icd-loader boost)
+makedepends=(meson ninja shaderc wayland-protocols vulkan-headers)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

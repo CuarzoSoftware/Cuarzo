@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+# Installed, or icon themes changed (see triggers): the icon theme cache is made again
+case "$1" in
+    configure|triggered)
+        XDGKIT_DEBUG=0 cz-xdgkit-icon-theme-indexer >/dev/null 2>&1 || true
+        ;;
+esac
+
+#DEBHELPER#

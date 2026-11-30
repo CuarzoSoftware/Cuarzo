@@ -1,0 +1,26 @@
+# The projects sent to OBS (see obs-release.py), dependencies first. Each one is a submodule
+# (subprojects/<name>) with its packaging files in packaging/<name>/.
+cz-skia
+cz-core
+cz-ream
+cz-srm
+cz-xdgkit
+cz-heaven
+cz-services
+cz-louvre
+cz-asset-broker
+cz-yoga
+cz-kay
+cz-marco
+cz-crystals
+cz-firmament
+cz-shelf
+cz-desk
+cz-settings
+cz-gazette
+cz-doorman
+cz-portal
+cz-qtcuarzo
+
+# Meta packages (no submodule: see obs-release.py), last
+cuarzo-desktop

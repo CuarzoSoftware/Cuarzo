@@ -1,0 +1,27 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-services
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Cuarzo C++ clients of the system services a desktop needs"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Services"
+license=(LGPL-2.1-only)
+depends=(cz-core systemd-libs)
+optdepends=('networkmanager: Wi-Fi'
+            'upower: battery'
+            'libpulse: audio (pactl, parec)'
+            'pipewire: audio (pw-play)'
+            'playerctl: media players'
+            'curl: artwork of media players')
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}
