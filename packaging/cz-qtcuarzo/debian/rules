@@ -11,3 +11,7 @@ override_dh_auto_configure:
 
 override_dh_gencontrol:
 	dh_gencontrol -- "-Vqt6:PrivateAbi=qt6-base-private-abi (= $(QT6_VERSION))"
+
+# A single package: dh would install straight into it, the .install file lists what goes in
+override_dh_auto_install:
+	dh_auto_install --destdir=debian/tmp
