@@ -16,6 +16,7 @@ BuildRequires:  pkgconfig(cz-ream)
 BuildRequires:  pkgconfig(cz-kay)
 BuildRequires:  pkgconfig(cz-marco)
 BuildRequires:  pkgconfig(cz-services)
+BuildRequires:  pkgconfig(cz-xdgkit)
 BuildRequires:  pkgconfig(libsystemd)
 
 # The keyboard layouts (evdev.xml), the alert sounds

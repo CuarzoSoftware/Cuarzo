@@ -151,7 +151,11 @@ def make_debian(src, out, name, version, commit):
         f'Version: {version}-1\n'
         f'Maintainer: {MAINTAINER}\n'
         f'Build-Depends: {build_depends}\n'
-        f'DEBTRANSFORM-TAR: {name}-{version}.tar.xz\n')
+        f'DEBTRANSFORM-TAR: {name}-{version}.tar.xz\n'
+        # OBS appends its build counter to the version (like the RPM Release): packages rebuilt for
+        # a changed dependency get a new version, otherwise apt sees different files under the same
+        # name ("Hash Sum mismatch", "Unexpected size")
+        'DEBTRANSFORM-RELEASE: 1\n')
 
 
 def make_files(name, path, commit, version, out):

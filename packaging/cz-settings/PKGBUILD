@@ -6,7 +6,7 @@ pkgdesc="The Cuarzo desktop's System Settings"
 arch=(x86_64 aarch64)
 url="https://github.com/CuarzoSoftware/Settings"
 license=(LGPL-2.1-only)
-depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-services systemd-libs)
+depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-services cz-xdgkit systemd-libs)
 optdepends=('xkeyboard-config: the keyboard layouts'
             'sound-theme-freedesktop: the alert sounds'
             'gsettings-desktop-schemas: the double click speed for GTK apps'

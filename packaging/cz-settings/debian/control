@@ -13,6 +13,7 @@ Build-Depends: debhelper-compat (= 13),
  libcz-kay-dev,
  libcz-marco-dev,
  libcz-services-dev,
+ libcz-xdgkit-dev,
  libsystemd-dev
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Settings
