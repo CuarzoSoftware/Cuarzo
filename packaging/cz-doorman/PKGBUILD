@@ -7,6 +7,7 @@ arch=(x86_64 aarch64)
 url="https://github.com/CuarzoSoftware/Doorman"
 license=(LGPL-2.1-only)
 depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-xdgkit cz-asset-broker pam)
+optdepends=('libpulse: mutes what plays while locked (pactl)')
 makedepends=(meson ninja)
 # The same authentication as login (the user may change it)
 backup=(etc/pam.d/cz-doorman)

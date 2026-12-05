@@ -26,6 +26,8 @@ Recommends:     cz-gazette
 # Its sounds (e.g. changing the volume) and what plays them
 Recommends:     sound-theme-freedesktop
 Recommends:     pipewire-utils
+# The volume keys (wpctl)
+Recommends:     wireplumber
 
 %description
 Crystals is the Wayland compositor of the Cuarzo desktop: windows, workspaces,

@@ -18,6 +18,9 @@ BuildRequires:  pkgconfig(cz-marco)
 BuildRequires:  pkgconfig(cz-xdgkit)
 BuildRequires:  pkgconfig(cz-asset-broker)
 
+# Mutes what's playing while locked (pactl)
+Recommends:     pulseaudio-utils
+
 %description
 Doorman is the lock screen of the Cuarzo desktop (cz-doorman-lock): it locks
 the session (ext-session-lock-v1) until the user's password is typed, checked

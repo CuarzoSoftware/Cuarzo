@@ -21,6 +21,7 @@ Homepage: https://github.com/CuarzoSoftware/Doorman
 Package: cz-doorman
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: pulseaudio-utils
 Description: The Cuarzo desktop's lock screen
  Doorman is the lock screen of the Cuarzo desktop (cz-doorman-lock): it locks
  the session (ext-session-lock-v1) until the user's password is typed, checked
