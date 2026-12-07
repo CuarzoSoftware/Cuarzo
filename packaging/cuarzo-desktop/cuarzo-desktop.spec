@@ -15,6 +15,7 @@ Requires:       cz-firmament
 Requires:       cz-shelf
 Requires:       cz-desk
 Requires:       cz-gazette
+Requires:       cz-launchpad
 Requires:       cz-doorman
 Requires:       cz-settings
 # Shared icons, the icon theme cache
@@ -32,7 +33,7 @@ Requires:       google-noto-color-emoji-fonts
 
 %description
 Installs the whole Cuarzo desktop: the session, the Crystals compositor, the
-shell (Firmament, Shelf, Desk, Gazette, Doorman), System Settings, the portals,
+shell (Firmament, Shelf, Desk, Gazette, Launchpad, Doorman), System Settings, the portals,
 the Qt platform theme, the icon theme (WhiteSur) and an emoji font (packaging
 @COMMIT@).
 

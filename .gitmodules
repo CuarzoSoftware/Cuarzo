@@ -64,3 +64,6 @@
 [submodule "subprojects/cz-icon-theme"]
 	path = subprojects/cz-icon-theme
 	url = https://github.com/CuarzoSoftware/IconTheme.git
+[submodule "subprojects/cz-launchpad"]
+	path = subprojects/cz-launchpad
+	url = https://github.com/CuarzoSoftware/Launchpad.git

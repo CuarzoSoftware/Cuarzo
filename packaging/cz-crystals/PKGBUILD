@@ -11,6 +11,7 @@ optdepends=('cz-firmament: the top bar (started by Crystals)'
             'cz-shelf: the dock (started by Crystals)'
             'cz-desk: the desktop (started by Crystals)'
             'cz-gazette: notifications (started by Crystals)'
+            'cz-launchpad: the app launcher (started by Crystals)'
             'sound-theme-freedesktop: sounds'
             'pipewire: playing sounds (pw-play)'
             'wireplumber: the volume keys (wpctl)')

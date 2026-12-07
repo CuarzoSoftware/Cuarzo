@@ -21,7 +21,7 @@ Homepage: https://github.com/CuarzoSoftware/Crystals
 Package: cz-crystals
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Recommends: cz-firmament, cz-shelf, cz-desk, cz-gazette, sound-theme-freedesktop, pipewire-bin, wireplumber
+Recommends: cz-firmament, cz-shelf, cz-desk, cz-gazette, cz-launchpad, sound-theme-freedesktop, pipewire-bin, wireplumber
 Description: The Cuarzo desktop's Wayland compositor
  Crystals is the Wayland compositor of the Cuarzo desktop: windows, workspaces,
  Exposé, the global menu and the desktop shell (top bar, dock, desktop and

@@ -103,6 +103,11 @@ option('with_gazette',
        value : true,
        description : 'Enable building Gazette (cz-gazette, the notifications daemon: banners and notification center)')
 
+option('with_launchpad',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Launchpad (cz-launchpad, the app launcher: every app in pages, over the blurred desktop picture)')
+
 option('with_icon_theme',
        type : 'boolean',
        value : true,

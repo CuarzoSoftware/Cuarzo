@@ -10,7 +10,7 @@ license=(LGPL-2.1-only)
 # and cz-xdgkit), the portals, the Qt platform theme, the icon theme and emojis (Inter, the text
 # font, comes with cz-kay)
 depends=(cuarzo-session cz-crystals
-         cz-firmament cz-shelf cz-desk cz-gazette cz-doorman cz-settings
+         cz-firmament cz-shelf cz-desk cz-gazette cz-launchpad cz-doorman cz-settings
          cz-asset-broker cz-xdgkit
          xdg-desktop-portal xdg-desktop-portal-cz xdg-desktop-portal-gtk
          cz-qtcuarzo
