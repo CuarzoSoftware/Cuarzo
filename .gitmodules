@@ -67,3 +67,6 @@
 [submodule "subprojects/cz-launchpad"]
 	path = subprojects/cz-launchpad
 	url = https://github.com/CuarzoSoftware/Launchpad.git
+[submodule "subprojects/cz-levels-pro"]
+	path = subprojects/cz-levels-pro
+	url = https://github.com/CuarzoSoftware/Levels-Pro.git

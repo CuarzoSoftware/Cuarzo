@@ -108,6 +108,11 @@ option('with_launchpad',
        value : true,
        description : 'Enable building Launchpad (cz-launchpad, the app launcher: every app in pages, over the blurred desktop picture)')
 
+option('with_levels_pro',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Levels Pro (cz-levels-pro, a digital audio workstation: audio and software instrument tracks, a mixer, CLAP plug-ins; needs PipeWire)')
+
 option('with_icon_theme',
        type : 'boolean',
        value : true,
