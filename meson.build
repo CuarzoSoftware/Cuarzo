@@ -20,10 +20,11 @@ settings_op     = get_option('with_settings')
 gazette_op      = get_option('with_gazette')
 launchpad_op    = get_option('with_launchpad')
 levels_pro_op   = get_option('with_levels_pro')
+audiobox_op     = get_option('with_audiobox')
 services_op     = get_option('with_services') or firmament_op or settings_op or gazette_op
 marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op or launchpad_op or levels_pro_op
 heaven_op       = get_option('with_heaven') or firmament_op or desk_op or qtcuarzo_op or levels_pro_op
-kay_op          = get_option('with_kay') or marco_op
+kay_op          = get_option('with_kay') or marco_op or audiobox_op
 yoga_op         = get_option('with_yoga') or kay_op
 asset_broker_op = get_option('with_asset_broker') or shelf_op or desk_op or firmament_op or gazette_op or launchpad_op or kay_op
 xdgkit_op       = get_option('with_xdgkit') or marco_op or doorman_op or asset_broker_op
@@ -128,6 +129,10 @@ endif
 
 if levels_pro_op
     cz_levels_pro_proj = subproject('cz-levels-pro')
+endif
+
+if audiobox_op
+    cz_audiobox_proj = subproject('cz-audiobox')
 endif
 
 # Documentation of every library (one site, each library a module): `meson compile docs`

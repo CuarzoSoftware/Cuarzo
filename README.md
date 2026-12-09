@@ -49,5 +49,6 @@ This repository brings every project together as submodules, pinned to versions 
 - 🚀 [Gazette](https://github.com/CuarzoSoftware/Gazette) (notifications: banners and notification center)
 - 🚀 [Launchpad](https://github.com/CuarzoSoftware/Launchpad) (app launcher: every app in pages, search and groups)
 - 🚀 [Levels Pro](https://github.com/CuarzoSoftware/Levels-Pro) (digital audio workstation: audio and software instrument tracks, a mixer, CLAP plug-ins)
+- 🔌 [AudioBox](https://github.com/CuarzoSoftware/AudioBox) (CLAP extension for plug-in user interfaces made with Kay, and its plug-ins: Gain)
 - 🚀 [xdg-desktop-portal-cz](https://github.com/CuarzoSoftware/xdg-desktop-portal-cz) (xdg-desktop-portal backend)
 - 🚀 [QtCuarzo](https://github.com/CuarzoSoftware/QtCuarzo) (Qt platform theme)
