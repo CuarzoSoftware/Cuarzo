@@ -14,7 +14,20 @@ Build-Depends: debhelper-compat (= 13),
  libcz-skia-dev,
  libcz-ream-dev,
  libcz-kay-dev,
- libcz-heaven-dev
+ libcz-heaven-dev,
+ libwayland-bin,
+ libgbm-dev,
+ libegl-dev,
+ libgles-dev,
+ libdrm-dev,
+ libavcodec-dev,
+ libavformat-dev,
+ libavfilter-dev,
+ libavdevice-dev,
+ libavutil-dev,
+ libswscale-dev,
+ libswresample-dev,
+ libffmpeg-nvenc-dev [amd64]
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Crystals
 

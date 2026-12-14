@@ -6,7 +6,7 @@ pkgdesc="The Cuarzo desktop's Wayland compositor"
 arch=(x86_64 aarch64)
 url="https://github.com/CuarzoSoftware/Crystals"
 license=(LGPL-2.1-only)
-depends=(cz-louvre cz-core cz-skia cz-ream cz-kay cz-heaven wayland libinput)
+depends=(cz-louvre cz-core cz-skia cz-ream cz-kay cz-heaven wayland libinput ffmpeg mesa libdrm)
 optdepends=('cz-firmament: the top bar (started by Crystals)'
             'cz-shelf: the dock (started by Crystals)'
             'cz-desk: the desktop (started by Crystals)'
@@ -15,7 +15,7 @@ optdepends=('cz-firmament: the top bar (started by Crystals)'
             'sound-theme-freedesktop: sounds'
             'pipewire: playing sounds (pw-play)'
             'wireplumber: the volume keys (wpctl)')
-makedepends=(meson ninja)
+makedepends=(meson ninja ffnvcodec-headers)
 source=("$pkgname-$pkgver.tar.xz")
 sha256sums=(SKIP)
 

@@ -17,6 +17,20 @@ BuildRequires:  pkgconfig(cz-skia)
 BuildRequires:  pkgconfig(cz-ream)
 BuildRequires:  pkgconfig(cz-kay)
 BuildRequires:  pkgconfig(cz-heaven-compositor)
+# cz-screenrecord (screen recordings)
+BuildRequires:  pkgconfig(wayland-client)
+BuildRequires:  pkgconfig(gbm)
+BuildRequires:  pkgconfig(egl)
+BuildRequires:  pkgconfig(glesv2)
+BuildRequires:  pkgconfig(libdrm)
+BuildRequires:  pkgconfig(libavcodec)
+BuildRequires:  pkgconfig(libavformat)
+BuildRequires:  pkgconfig(libavfilter)
+BuildRequires:  pkgconfig(libavdevice)
+BuildRequires:  pkgconfig(libavutil)
+BuildRequires:  pkgconfig(libswscale)
+BuildRequires:  pkgconfig(libswresample)
+BuildRequires:  pkgconfig(ffnvcodec)
 
 # The shell it starts (the cuarzo-desktop package requires them all)
 Recommends:     cz-firmament
@@ -50,6 +64,7 @@ notifications, which it starts) (commit @COMMIT@).
 %doc README.md
 %{_bindir}/cz-crystals
 %{_bindir}/cz-screencapture
+%{_bindir}/cz-screenrecord
 %{_datadir}/applications/org.cuarzo.Screenshot.desktop
 
 %changelog
