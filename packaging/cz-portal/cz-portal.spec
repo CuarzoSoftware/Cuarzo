@@ -81,6 +81,7 @@ portals (cuarzo-portals.conf).
 %{_bindir}/cuarzo-session
 %{_datadir}/wayland-sessions/cuarzo.desktop
 %{_datadir}/xdg-desktop-portal/cuarzo-portals.conf
+%{_userunitdir}/cuarzo-session.target
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1

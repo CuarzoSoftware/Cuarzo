@@ -1,3 +1,4 @@
 usr/bin/cuarzo-session
 usr/share/wayland-sessions/cuarzo.desktop
 usr/share/xdg-desktop-portal/cuarzo-portals.conf
+usr/lib/systemd/user/cuarzo-session.target
