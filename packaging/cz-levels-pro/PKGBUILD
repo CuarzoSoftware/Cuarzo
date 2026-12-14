@@ -1,0 +1,22 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-levels-pro
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="A digital audio workstation for the Cuarzo desktop"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Levels-Pro"
+license=(LGPL-2.1-only MIT)
+depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-heaven libpipewire pipewire systemd-libs wayland)
+optdepends=('cz-audiobox: the AudioBox plug-ins, with their own interfaces in Levels Pro')
+makedepends=(meson ninja wayland-protocols)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

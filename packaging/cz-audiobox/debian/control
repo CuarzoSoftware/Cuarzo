@@ -1,0 +1,33 @@
+Source: cz-audiobox
+Section: sound
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libcz-skia-dev,
+ libcz-ream-dev,
+ libcz-kay-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/AudioBox
+
+Package: cz-audiobox
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: curl
+Description: AudioBox CLAP plug-ins with user interfaces made with Kay
+ AudioBox is a CLAP extension (kay-ui) that lets plug-ins show user interfaces
+ made with Kay inside Cuarzo hosts such as Levels Pro, and its plug-ins: Gain,
+ EQ, Comp, Sat, Verb, Limit, Delay and Piano (the Salamander Grand Piano V3,
+ downloaded on first use).
+
+Package: libcz-audiobox-dev
+Section: libdevel
+Architecture: any
+Depends: ${misc:Depends}
+Description: AudioBox's kay-ui CLAP extension (development files)
+ The kay-ui CLAP extension's header and pkg-config file, for plug-ins and hosts
+ that show user interfaces made with Kay.

@@ -60,6 +60,22 @@ $ printf '\n[home_ehopperdietzel_cuarzo_Arch]\nServer = https://download.opensus
 $ sudo pacman -Sy cuarzo-desktop
 ```
 
+## Apps
+
+Not part of `cuarzo-desktop`, installed on their own (same repository):
+
+| Package         | What it is                                                                     |
+| --------------- | ------------------------------------------------------------------------------ |
+| `cz-levels-pro` | Levels Pro, a digital audio workstation (recommends `cz-audiobox`)             |
+| `cz-audiobox`   | The AudioBox CLAP plug-ins (Gain, EQ, Comp, Sat, Verb, Limit, Delay, Piano)    |
+
+```bash
+$ sudo dnf install cz-levels-pro   # Fedora (apt on Debian and Ubuntu, pacman -S on Arch)
+```
+
+On Debian and Ubuntu the AudioBox kay-ui extension's header is `libcz-audiobox-dev`, on Fedora
+`cz-audiobox-devel`.
+
 ## For developers
 
 Each library also has a development package with its headers and pkg-config file:

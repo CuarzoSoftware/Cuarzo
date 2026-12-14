@@ -1,0 +1,13 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cz-levels-pro
+Source: https://github.com/CuarzoSoftware/Levels-Pro
+
+Files: *
+Copyright: Cuarzo Software
+License: LGPL-2.1
+ See /usr/share/common-licenses/LGPL-2.1.
+
+Files: third_party/clap/*
+Copyright: 2021 Alexandre Bique
+License: MIT
+ See third_party/clap/LICENSE.

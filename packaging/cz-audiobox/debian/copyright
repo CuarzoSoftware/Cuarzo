@@ -1,0 +1,29 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cz-audiobox
+Source: https://github.com/CuarzoSoftware/AudioBox
+
+Files: *
+Copyright: Cuarzo Software
+License: LGPL-2.1
+ See /usr/share/common-licenses/LGPL-2.1.
+
+Files: third_party/clap/*
+Copyright: 2021 Alexandre Bique
+License: MIT
+ See third_party/clap/LICENSE.
+
+Files: third_party/pffft/*
+Copyright: 2004 the University Corporation for Atmospheric Research ("UCAR"),
+ 2013 Julien Pommier, 2019 Hayati Ayguen, 2020 Dario Mambro
+License: BSD-3-Clause
+ See third_party/pffft/LICENSE.txt.
+
+Files: third_party/hiir/*
+Copyright: Laurent de Soras
+License: WTFPL
+ See third_party/hiir/hiir/license.txt.
+
+Files: third_party/dr_libs/*
+Copyright: David Reid
+License: MIT-0
+ Public domain or MIT No Attribution: see the end of third_party/dr_libs/dr_flac.h.
