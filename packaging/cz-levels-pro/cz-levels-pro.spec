@@ -51,7 +51,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.cuarzo.LevelsPro.
 %{_bindir}/cz-levels-pro
 %{_datadir}/applications/org.cuarzo.LevelsPro.desktop
 %{_datadir}/mime/packages/org.cuarzo.LevelsPro.xml
-%{_datadir}/icons/hicolor/512x512/apps/org.cuarzo.LevelsPro.png
+%{_datadir}/icons/hicolor/scalable/apps/org.cuarzo.LevelsPro.svg
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1
