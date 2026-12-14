@@ -9,7 +9,8 @@ license=(LGPL-2.1-only)
 depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-xdgkit cz-asset-broker cz-heaven)
 optdepends=('xdg-utils: opening files with other apps'
             'glib2: files of other disks to their trash (gio)'
-            'xdg-desktop-portal: the file chooser as the Open and Save dialogs of apps')
+            'xdg-desktop-portal: the file chooser as the Open and Save dialogs of apps'
+            'ffmpegthumbnailer: previews of videos')
 makedepends=(meson ninja)
 source=("$pkgname-$pkgver.tar.xz")
 sha256sums=(SKIP)

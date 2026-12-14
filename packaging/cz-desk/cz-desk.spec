@@ -23,6 +23,8 @@ Recommends:     xdg-utils
 Recommends:     /usr/bin/gio
 # Its file chooser is the apps' Open/Save dialogs through the portal
 Recommends:     xdg-desktop-portal
+# Videos' first frames as their icons (any thumbnailer will do)
+Recommends:     ffmpegthumbnailer
 
 %description
 Desk is the desktop of the Cuarzo desktop (its picture and icons) and its file

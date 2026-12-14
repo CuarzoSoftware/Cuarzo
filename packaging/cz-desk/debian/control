@@ -21,7 +21,7 @@ Homepage: https://github.com/CuarzoSoftware/Desk
 Package: cz-desk
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Recommends: xdg-utils, libglib2.0-bin, xdg-desktop-portal
+Recommends: xdg-utils, libglib2.0-bin, xdg-desktop-portal, ffmpegthumbnailer | totem
 Description: The Cuarzo desktop's desktop and file manager
  Desk is the desktop of the Cuarzo desktop (its picture and icons) and its file
  manager: folder windows, the trash, Get Info, and the apps' Open and Save
