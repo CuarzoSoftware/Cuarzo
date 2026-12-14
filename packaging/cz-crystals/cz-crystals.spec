@@ -49,6 +49,8 @@ notifications, which it starts) (commit @COMMIT@).
 %license LICENSE
 %doc README.md
 %{_bindir}/cz-crystals
+%{_bindir}/cz-screencapture
+%{_datadir}/applications/org.cuarzo.Screenshot.desktop
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1
