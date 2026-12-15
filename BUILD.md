@@ -16,8 +16,12 @@ $ sudo dnf install git meson ninja-build gcc gcc-c++ pkgconf-pkg-config cmake gl
     harfbuzz-devel libicu-devel fontconfig-devel freetype-devel zlib-ng-compat-devel \
     libpng-devel libwebp-devel libjpeg-turbo-devel libepoxy-devel spirv-tools-devel expat-devel \
     pipewire-devel qt6-qtbase-devel qt6-qtbase-private-devel pam-devel \
-    poppler-glib-devel cairo-devel
+    poppler-glib-devel cairo-devel \
+    libavcodec-free-devel libavformat-free-devel libavfilter-free-devel libavdevice-free-devel \
+    libavutil-free-devel libswscale-free-devel libswresample-free-devel nv-codec-headers
 ```
+
+With RPM Fusion's FFmpeg, install `ffmpeg-devel` instead of the `-free-devel` libraries.
 
 ### Debian (trixie)
 
@@ -29,13 +33,17 @@ $ sudo apt install git meson ninja-build build-essential pkgconf cmake glslc \
     libharfbuzz-dev libicu-dev libfontconfig-dev libfreetype-dev zlib1g-dev \
     libpng-dev libwebp-dev libjpeg-dev libepoxy-dev spirv-tools libexpat1-dev \
     libpipewire-0.3-dev qt6-base-dev qt6-base-private-dev libpam0g-dev \
-    libpoppler-glib-dev libcairo2-dev
+    libpoppler-glib-dev libcairo2-dev \
+    libavcodec-dev libavformat-dev libavfilter-dev libavdevice-dev libavutil-dev \
+    libswscale-dev libswresample-dev libffmpeg-nvenc-dev
 ```
 
-On Ubuntu 26.04 and newer Debian releases, install `spirv-tools-dev` instead of `spirv-tools`.
+On Ubuntu 26.04 and newer Debian releases, install `spirv-tools-dev` instead of `spirv-tools`. On
+arm64 (e.g. a Raspberry Pi), leave out `libffmpeg-nvenc-dev` (NVIDIA encoding is x86_64 only).
 
-Screen casting in xdg-desktop-portal-cz (PipeWire), cz-doorman-lock (PAM) and PDF documents in Retina
-(poppler-glib, cairo) are only built if their dependencies are found. Subprojects can be disabled
+Screen casting in xdg-desktop-portal-cz (PipeWire), cz-doorman-lock (PAM), PDF documents in Retina
+(poppler-glib, cairo) and screen recordings (cz-screenrecord: FFmpeg's libraries, NVIDIA encoding with
+nv-codec-headers) are only built if their dependencies are found. Subprojects can be disabled
 with their `with_*` options (see `meson_options.txt`), e.g. `-Dwith_qtcuarzo=false` to build without Qt.
 
 ## Build and install
