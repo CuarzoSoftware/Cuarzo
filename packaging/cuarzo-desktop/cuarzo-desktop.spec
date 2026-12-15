@@ -27,6 +27,7 @@ Requires:       cz-xdgkit-tools
 Requires:       cz-retina
 Requires:       cz-calendar
 Requires:       cz-contacts
+Requires:       cz-reminders
 # Portals: screen casting, the file chooser (Desk), GTK's for the rest
 Requires:       xdg-desktop-portal
 Requires:       xdg-desktop-portal-cz

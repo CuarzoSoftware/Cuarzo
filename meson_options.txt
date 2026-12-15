@@ -138,6 +138,11 @@ option('with_contacts',
        value : true,
        description : 'Enable building Contacts (cz-contacts, the people you know, in lists, synced with the Internet accounts even while it is closed: its task for cz-taskd)')
 
+option('with_reminders',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Reminders (cz-reminders, what you have to do, in lists, with alerts, synced with the Internet accounts even while it is closed: its task for cz-taskd)')
+
 option('with_icon_theme',
        type : 'boolean',
        value : true,

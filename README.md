@@ -53,6 +53,7 @@ This repository brings every project together as submodules, pinned to versions 
 - 🚀 [Retina](https://github.com/CuarzoSoftware/Retina) (image and PDF viewer and editor: markup, crop, color adjustments, export)
 - 🚀 [Calendar](https://github.com/CuarzoSoftware/Calendar) (calendars and events in day, week, month and year views, with alerts even while it's closed)
 - 🚀 [Contacts](https://github.com/CuarzoSoftware/Contacts) (contacts, lists and smart lists, in sync with the Internet accounts over CardDAV)
+- 🚀 [Reminders](https://github.com/CuarzoSoftware/Reminders) (what you have to do, in lists, with alerts even while it's closed, in sync with the Internet accounts over CalDAV)
 - 🔌 [AudioBox](https://github.com/CuarzoSoftware/AudioBox) (CLAP extension for plug-in user interfaces made with Kay, and its plug-ins: Gain)
 - 🚀 [xdg-desktop-portal-cz](https://github.com/CuarzoSoftware/xdg-desktop-portal-cz) (xdg-desktop-portal backend)
 - 🚀 [QtCuarzo](https://github.com/CuarzoSoftware/QtCuarzo) (Qt platform theme)

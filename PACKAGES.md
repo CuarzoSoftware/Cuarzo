@@ -4,7 +4,7 @@ Cuarzo is packaged for Fedora, Debian, Ubuntu and Arch Linux, built by the
 [Open Build Service](https://build.opensuse.org/project/show/home:ehopperdietzel:cuarzo). Add the
 repository of your distribution, then install `cuarzo-desktop`, which installs the whole desktop:
 the compositor, the menu bar, the dock, the desktop, the app launcher, notifications, the lock
-screen, Settings, Retina (pictures and PDFs), Calendar, Contacts, the portals, the [icon theme](ICONS.md) and
+screen, Settings, Retina (pictures and PDFs), Calendar, Contacts, Reminders, the portals, the [icon theme](ICONS.md) and
 the fonts (Inter, Noto Color Emoji).
 
 | Distribution                                   | Repository      | Architectures   |

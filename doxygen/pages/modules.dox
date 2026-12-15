@@ -235,7 +235,7 @@ Like @ref CZ::CZCore "CZCore", each one is shared by the process: `GetOrMake()` 
 - @ref CZ::SVAccounts "SVAccounts": the Internet accounts added in System Settings
   (@ref CZ::SVAccount "SVAccount"), their passwords (in the keyring, the Secret Service) and which apps may use
   them: an app asks once with `requestAccess()`, and System Settings asks the user.
-- @ref CZ::SVCalDAV "SVCalDAV": a CalDAV client. It finds an account's server and calendars
+- @ref CZ::SVCalDAV "SVCalDAV": a CalDAV client. It finds an account's server, calendars and lists of reminders
   (@ref CZ::SVCalDAVCalendar "SVCalDAVCalendar") from an email address or a server address, and makes requests to it.
 - @ref CZ::SVCardDAV "SVCardDAV": a CardDAV client. It finds an account's address books
   (@ref CZ::SVCardDAVAddressBook "SVCardDAVAddressBook"), and reads and writes their contacts (vCards).

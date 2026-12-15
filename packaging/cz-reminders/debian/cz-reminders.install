@@ -1,0 +1,3 @@
+usr/bin/cz-reminders
+usr/share/applications/org.cuarzo.Reminders.desktop
+usr/lib/*/cz-taskd/tasks/cz-reminders-task.so

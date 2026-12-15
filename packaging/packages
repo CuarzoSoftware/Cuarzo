@@ -29,6 +29,7 @@ cz-levels-pro
 cz-retina
 cz-calendar
 cz-contacts
+cz-reminders
 
 # Meta packages (no submodule: see obs-release.py), last
 cuarzo-desktop

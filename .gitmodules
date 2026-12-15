@@ -85,3 +85,6 @@
 [submodule "subprojects/cz-contacts"]
 	path = subprojects/cz-contacts
 	url = https://github.com/CuarzoSoftware/Contacts.git
+[submodule "subprojects/cz-reminders"]
+	path = subprojects/cz-reminders
+	url = https://github.com/CuarzoSoftware/Reminders.git
