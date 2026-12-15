@@ -1,7 +1,11 @@
 #!/usr/bin/make -f
 
-# Built on Qt's private API: only for the Qt version it was built with
+# Built on Qt's private API, whose symbols are versioned per Qt minor release (Qt_6.8_PRIVATE_API):
+# any patch release of the Qt minor it was built with (6.8.x), not the next minor (rebuilt for it)
 QT6_VERSION := $(shell pkg-config --modversion Qt6Core)
+QT6_MAJOR := $(word 1,$(subst ., ,$(QT6_VERSION)))
+QT6_MINOR := $(word 2,$(subst ., ,$(QT6_VERSION)))
+QT6_NEXT_MINOR := $(shell echo $$(($(QT6_MINOR) + 1)))
 
 %:
 	dh $@ --buildsystem=meson
@@ -10,7 +14,7 @@ override_dh_auto_configure:
 	dh_auto_configure -- --wrap-mode=nofallback
 
 override_dh_gencontrol:
-	dh_gencontrol -- "-Vqt6:PrivateAbi=qt6-base-private-abi (= $(QT6_VERSION))"
+	dh_gencontrol -- "-Vqt6:PrivateAbi=qt6-base-private-abi (>= $(QT6_MAJOR).$(QT6_MINOR)), qt6-base-private-abi (<< $(QT6_MAJOR).$(QT6_NEXT_MINOR))"
 
 # A single package: dh would install straight into it, the .install file lists what goes in
 override_dh_auto_install:

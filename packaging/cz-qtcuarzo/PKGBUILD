@@ -17,7 +17,11 @@ build() {
 }
 
 package() {
-    # Built on Qt's private API: only for the Qt version it was built with
-    depends+=("qt6-base=$(pkg-config --modversion Qt6Core)")
+    # Built on Qt's private API, whose symbols are versioned per Qt minor release
+    # (Qt_6.11_PRIVATE_API): any patch release of the Qt minor it was built with, not the next one
+    local qt minor
+    qt="$(pkg-config --modversion Qt6Core)"
+    minor="${qt#*.}"; minor="${minor%%.*}"
+    depends+=("qt6-base>=${qt%%.*}.${minor}" "qt6-base<${qt%%.*}.$((minor + 1))")
     meson install -C build --destdir "$pkgdir"
 }
