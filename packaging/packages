@@ -25,6 +25,7 @@ cz-qtcuarzo
 cz-icon-theme
 cz-audiobox
 cz-levels-pro
+cz-retina
 
 # Meta packages (no submodule: see obs-release.py), last
 cuarzo-desktop

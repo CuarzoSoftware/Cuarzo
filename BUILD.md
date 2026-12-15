@@ -15,7 +15,8 @@ $ sudo dnf install git meson ninja-build gcc gcc-c++ pkgconf-pkg-config cmake gl
     libxkbcommon-devel libXcursor-devel libdisplay-info-devel \
     harfbuzz-devel libicu-devel fontconfig-devel freetype-devel zlib-ng-compat-devel \
     libpng-devel libwebp-devel libjpeg-turbo-devel libepoxy-devel spirv-tools-devel expat-devel \
-    pipewire-devel qt6-qtbase-devel qt6-qtbase-private-devel pam-devel
+    pipewire-devel qt6-qtbase-devel qt6-qtbase-private-devel pam-devel \
+    poppler-glib-devel cairo-devel
 ```
 
 ### Debian (trixie)
@@ -27,14 +28,15 @@ $ sudo apt install git meson ninja-build build-essential pkgconf cmake glslc \
     libxkbcommon-dev libxcursor-dev libdisplay-info-dev \
     libharfbuzz-dev libicu-dev libfontconfig-dev libfreetype-dev zlib1g-dev \
     libpng-dev libwebp-dev libjpeg-dev libepoxy-dev spirv-tools libexpat1-dev \
-    libpipewire-0.3-dev qt6-base-dev qt6-base-private-dev libpam0g-dev
+    libpipewire-0.3-dev qt6-base-dev qt6-base-private-dev libpam0g-dev \
+    libpoppler-glib-dev libcairo2-dev
 ```
 
 On Ubuntu 26.04 and newer Debian releases, install `spirv-tools-dev` instead of `spirv-tools`.
 
-Screen casting in xdg-desktop-portal-cz (PipeWire) and cz-doorman-lock (PAM) are only built if their
-dependencies are found. Subprojects can be disabled with their `with_*` options (see
-`meson_options.txt`), e.g. `-Dwith_qtcuarzo=false` to build without Qt.
+Screen casting in xdg-desktop-portal-cz (PipeWire), cz-doorman-lock (PAM) and PDF documents in Retina
+(poppler-glib, cairo) are only built if their dependencies are found. Subprojects can be disabled
+with their `with_*` options (see `meson_options.txt`), e.g. `-Dwith_qtcuarzo=false` to build without Qt.
 
 ## Build and install
 

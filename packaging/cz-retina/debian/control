@@ -1,0 +1,28 @@
+Source: cz-retina
+Section: graphics
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev,
+ libcz-skia-dev,
+ libcz-ream-dev,
+ libcz-kay-dev,
+ libcz-marco-dev,
+ libcz-heaven-dev,
+ libpoppler-glib-dev,
+ libcairo2-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Retina
+
+Package: cz-retina
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: An image and PDF viewer and editor for the Cuarzo desktop
+ Retina shows and edits pictures (PNG, JPEG, WebP, BMP, ICO, SVG) and PDF
+ documents, like Preview: thumbnails and a table of contents, zoom, rotation,
+ search and text selection in PDFs, highlights, notes, shapes, text and
+ sketches, crop, color adjustments and resizing, saving and exporting.

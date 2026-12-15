@@ -73,3 +73,6 @@
 [submodule "subprojects/cz-audiobox"]
 	path = subprojects/cz-audiobox
 	url = https://github.com/CuarzoSoftware/AudioBox.git
+[submodule "subprojects/cz-retina"]
+	path = subprojects/cz-retina
+	url = https://github.com/CuarzoSoftware/Retina.git

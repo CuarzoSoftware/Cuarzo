@@ -118,6 +118,11 @@ option('with_audiobox',
        value : true,
        description : 'Enable building AudioBox (cz-audiobox, a CLAP extension for plug-in user interfaces made with Kay, and its plug-ins: installed in <libdir>/clap)')
 
+option('with_retina',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Retina (cz-retina, a picture and PDF viewer: zoom, thumbnails, markup, crop, rotate, color and size adjustments, export; PDFs need poppler-glib)')
+
 option('with_icon_theme',
        type : 'boolean',
        value : true,

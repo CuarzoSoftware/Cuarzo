@@ -1,0 +1,21 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-retina
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="An image and PDF viewer and editor for the Cuarzo desktop"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Retina"
+license=(LGPL-2.1-only)
+depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-heaven poppler-glib cairo)
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback -Dpdf=enabled
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

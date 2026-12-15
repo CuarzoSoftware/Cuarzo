@@ -80,6 +80,7 @@ portals (cuarzo-portals.conf).
 %doc README.md
 %{_bindir}/cuarzo-session
 %{_datadir}/wayland-sessions/cuarzo.desktop
+%{_datadir}/applications/cuarzo-mimeapps.list
 %{_datadir}/xdg-desktop-portal/cuarzo-portals.conf
 %{_userunitdir}/cuarzo-session.target
 
