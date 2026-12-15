@@ -52,6 +52,7 @@ This repository brings every project together as submodules, pinned to versions 
 - 🚀 [Levels Pro](https://github.com/CuarzoSoftware/Levels-Pro) (digital audio workstation: audio and software instrument tracks, a mixer, CLAP plug-ins)
 - 🚀 [Retina](https://github.com/CuarzoSoftware/Retina) (image and PDF viewer and editor: markup, crop, color adjustments, export)
 - 🚀 [Calendar](https://github.com/CuarzoSoftware/Calendar) (calendars and events in day, week, month and year views, with alerts even while it's closed)
+- 🚀 [Contacts](https://github.com/CuarzoSoftware/Contacts) (contacts, lists and smart lists, in sync with the Internet accounts over CardDAV)
 - 🔌 [AudioBox](https://github.com/CuarzoSoftware/AudioBox) (CLAP extension for plug-in user interfaces made with Kay, and its plug-ins: Gain)
 - 🚀 [xdg-desktop-portal-cz](https://github.com/CuarzoSoftware/xdg-desktop-portal-cz) (xdg-desktop-portal backend)
 - 🚀 [QtCuarzo](https://github.com/CuarzoSoftware/QtCuarzo) (Qt platform theme)

@@ -1,0 +1,3 @@
+usr/bin/cz-contacts
+usr/share/applications/org.cuarzo.Contacts.desktop
+usr/lib/*/cz-taskd/tasks/cz-contacts-sync.so

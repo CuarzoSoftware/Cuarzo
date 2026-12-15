@@ -212,7 +212,7 @@ database and the trash.
 <tr><th>Header</th><td><tt>\#include <CZ/Services/SVWiFi.h></tt></td></tr>
 <tr><th>pkg-config</th><td><tt>cz-services</tt></td></tr>
 <tr><th>Meson</th><td><tt>dependency('cz-services')</tt></td></tr>
-<tr><th>Depends on</th><td>@ref module_core, libsystemd (sd-bus), libcurl and libxml2 (CalDAV)</td></tr>
+<tr><th>Depends on</th><td>@ref module_core, libsystemd (sd-bus), libcurl and libxml2 (CalDAV, CardDAV)</td></tr>
 </table>
 
 Each service is a class of its own, independent from the others: it talks to its service over
@@ -237,6 +237,9 @@ Like @ref CZ::CZCore "CZCore", each one is shared by the process: `GetOrMake()` 
   them: an app asks once with `requestAccess()`, and System Settings asks the user.
 - @ref CZ::SVCalDAV "SVCalDAV": a CalDAV client. It finds an account's server and calendars
   (@ref CZ::SVCalDAVCalendar "SVCalDAVCalendar") from an email address or a server address, and makes requests to it.
+- @ref CZ::SVCardDAV "SVCardDAV": a CardDAV client. It finds an account's address books
+  (@ref CZ::SVCardDAVAddressBook "SVCardDAVAddressBook"), and reads and writes their contacts (vCards).
+  Both are @ref CZ::SVDAV "SVDAV" clients: the requests and answers they share.
 */
 
 /**

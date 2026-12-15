@@ -133,6 +133,11 @@ option('with_calendar',
        value : true,
        description : 'Enable building Calendar (cz-calendar, calendars and events in day, week, month and year views, with alerts shown even while it is closed: its task for cz-taskd)')
 
+option('with_contacts',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Contacts (cz-contacts, the people you know, in lists, synced with the Internet accounts even while it is closed: its task for cz-taskd)')
+
 option('with_icon_theme',
        type : 'boolean',
        value : true,

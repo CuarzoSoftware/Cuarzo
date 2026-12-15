@@ -23,10 +23,11 @@ levels_pro_op   = get_option('with_levels_pro')
 audiobox_op     = get_option('with_audiobox')
 retina_op       = get_option('with_retina')
 calendar_op     = get_option('with_calendar')
-taskd_op        = get_option('with_taskd') or calendar_op
-services_op     = get_option('with_services') or firmament_op or settings_op or gazette_op or calendar_op
-marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op or launchpad_op or levels_pro_op or retina_op or calendar_op
-heaven_op       = get_option('with_heaven') or firmament_op or desk_op or qtcuarzo_op or levels_pro_op or retina_op or calendar_op
+contacts_op     = get_option('with_contacts')
+taskd_op        = get_option('with_taskd') or calendar_op or contacts_op
+services_op     = get_option('with_services') or firmament_op or settings_op or gazette_op or calendar_op or contacts_op
+marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op or launchpad_op or levels_pro_op or retina_op or calendar_op or contacts_op
+heaven_op       = get_option('with_heaven') or firmament_op or desk_op or qtcuarzo_op or levels_pro_op or retina_op or calendar_op or contacts_op
 kay_op          = get_option('with_kay') or marco_op or audiobox_op
 yoga_op         = get_option('with_yoga') or kay_op
 asset_broker_op = get_option('with_asset_broker') or shelf_op or desk_op or firmament_op or gazette_op or launchpad_op or kay_op
@@ -148,6 +149,10 @@ endif
 
 if calendar_op
     cz_calendar_proj = subproject('cz-calendar')
+endif
+
+if contacts_op
+    cz_contacts_proj = subproject('cz-contacts')
 endif
 
 # Documentation of every library (one site, each library a module): `meson compile docs`

@@ -82,3 +82,6 @@
 [submodule "subprojects/cz-calendar"]
 	path = subprojects/cz-calendar
 	url = https://github.com/CuarzoSoftware/Calendar.git
+[submodule "subprojects/cz-contacts"]
+	path = subprojects/cz-contacts
+	url = https://github.com/CuarzoSoftware/Contacts.git
