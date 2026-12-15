@@ -18,6 +18,9 @@ BuildRequires:  pkgconfig(cz-marco)
 BuildRequires:  pkgconfig(cz-heaven-client)
 BuildRequires:  pkgconfig(poppler-glib)
 BuildRequires:  pkgconfig(cairo)
+# Poppler's headers pull libcurl-devel, which needs pkgconfig(openssl): openssl-devel and
+# openssl3-devel both provide it, OBS won't pick one
+BuildRequires:  openssl-devel
 
 %description
 Retina shows and edits pictures (PNG, JPEG, WebP, BMP, ICO, SVG) and PDF

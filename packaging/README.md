@@ -91,12 +91,14 @@ from meson subprojects.
    where several provide the same dependency ("have choice for ..."):
 
    ```
-   Prefer: libjpeg-dev
+   Prefer: libjpeg-dev libavcodec62 libavformat62 libavfilter11 libavcodec61 libavformat61 libavfilter10
    ```
 
    (Debian and Ubuntu: `libjpeg-dev` is a real package and is also provided by
-   `libjpeg62-turbo-dev`/`libjpeg-turbo8-dev`.) Add other names to the same line if OBS reports more
-   choices.
+   `libjpeg62-turbo-dev`/`libjpeg-turbo8-dev`. FFmpeg's libraries come plain and as `-extra`, with
+   more codecs: the plain ones, Ubuntu 26.04's (62, 11) and Debian 13's (61, 10). Names a distro
+   doesn't have are ignored.) Add other names to the same line if OBS reports more choices. Fedora's
+   choices are settled in the specs themselves (e.g. `openssl-devel` in cz-retina's).
 
 3. In this GitHub repo (Settings > Secrets and variables > Actions): the `OBS_PROJECT` variable
    (e.g. `home:<user>:cuarzo`) and the `OBS_USER` and `OBS_PASSWORD` secrets.

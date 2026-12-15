@@ -30,7 +30,11 @@ BuildRequires:  pkgconfig(libavdevice)
 BuildRequires:  pkgconfig(libavutil)
 BuildRequires:  pkgconfig(libswscale)
 BuildRequires:  pkgconfig(libswresample)
-BuildRequires:  pkgconfig(ffnvcodec)
+# NVENC's headers: named, OBS won't pick between nv-codec-headers and a versioned one
+BuildRequires:  nv-codec-headers
+# Choices OBS won't make for FFmpeg's dependencies: JACK (libavdevice) and tmpfiles (samba-common)
+BuildRequires:  pipewire-jack-audio-connection-kit-libs
+BuildRequires:  systemd
 
 # The shell it starts (the cuarzo-desktop package requires them all)
 Recommends:     cz-firmament
