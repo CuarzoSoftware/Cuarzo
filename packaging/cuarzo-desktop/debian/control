@@ -10,7 +10,7 @@ Package: cuarzo-desktop
 Architecture: all
 Depends: ${misc:Depends},
  cuarzo-session, cz-crystals,
- cz-firmament, cz-shelf, cz-desk, cz-gazette, cz-launchpad, cz-doorman, cz-settings,
+ cz-firmament, cz-shelf, cz-desk, cz-gazette, cz-launchpad, cz-doorman, cz-settings, cz-taskd,
  cz-asset-broker, cz-xdgkit-tools,
  cz-retina, cz-calendar,
  xdg-desktop-portal, xdg-desktop-portal-cz, xdg-desktop-portal-gtk,

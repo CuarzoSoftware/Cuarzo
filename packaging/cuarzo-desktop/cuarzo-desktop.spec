@@ -18,6 +18,8 @@ Requires:       cz-gazette
 Requires:       cz-launchpad
 Requires:       cz-doorman
 Requires:       cz-settings
+# Background tasks of apps (e.g. Calendar's alerts), started with the session
+Requires:       cz-taskd-daemon
 # Shared icons, the icon theme cache
 Requires:       cz-asset-broker-service
 Requires:       cz-xdgkit-tools

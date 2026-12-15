@@ -32,7 +32,7 @@ $ sudo apt install git meson ninja-build build-essential pkgconf cmake glslc \
     libxkbcommon-dev libxcursor-dev libdisplay-info-dev \
     libharfbuzz-dev libicu-dev libfontconfig-dev libfreetype-dev zlib1g-dev \
     libpng-dev libwebp-dev libjpeg-dev libepoxy-dev spirv-tools libexpat1-dev \
-    libpipewire-0.3-dev qt6-base-dev qt6-base-private-dev libpam0g-dev \
+    libpipewire-0.3-dev qt6-base-dev qt6-base-private-dev qmake6 libpam0g-dev \
     libpoppler-glib-dev libcairo2-dev \
     libavcodec-dev libavformat-dev libavfilter-dev libavdevice-dev libavutil-dev \
     libswscale-dev libswresample-dev libffmpeg-nvenc-dev
@@ -55,6 +55,15 @@ $ meson setup builddir -Dbuildtype=release --wrap-mode=forcefallback
 $ cd builddir
 $ meson compile -j $(nproc)
 $ sudo meson install
+$ sudo ldconfig
+```
+
+`ldconfig` lets programs find the libraries just installed in `/usr/local` (Meson doesn't run it),
+also those started without your shell's environment, like the cz-taskd service. Fedora doesn't
+look in `/usr/local/lib64` by default: add it once, before `ldconfig`:
+
+```bash
+$ echo /usr/local/lib64 | sudo tee /etc/ld.so.conf.d/usr-local.conf
 ```
 
 This also installs the [icon theme](ICONS.md) and indexes it (`-Dwith_icon_theme=false` to skip it).
@@ -74,6 +83,7 @@ $ git pull --recurse-submodules
 $ cd builddir
 $ meson compile -j $(nproc)
 $ sudo meson install
+$ sudo ldconfig
 ```
 
 ## Documentation

@@ -325,4 +325,106 @@ e.g. to show the alerts of a calendar's events while the calendar isn't running.
 - @ref CZ::TDTask "TDTask" is a loaded task: its state directory and the data it keeps while loaded.
 - @ref CZ::TDAlarm "TDAlarm" calls back at a time of the wall clock; @ref CZ::TDFileMonitor "TDFileMonitor" tells when
   files changed.
+
+Tasks also use everything in @ref module_core (timers, event sources, D-Bus...) and other
+libraries that don't need a display, e.g. @ref module_services to show notifications.
+
+<h2 id="module_taskd_writing">Writing a Task</h2>
+
+A task is a shared library that defines CZ_TASKD_TASK() once: its name, a description, and the
+functions called once it's loaded and before it's unloaded. Both run in the daemon's event loop,
+shared with the other tasks, so they must never block it.
+
+@code{.cpp}
+#include <CZ/Taskd/TDTask.h>
+#include <CZ/Taskd/TDFileMonitor.h>
+
+using namespace CZ;
+
+// Everything the task runs, destroyed before its library is closed (see TDTask::setData())
+struct Watcher
+{
+    Watcher(TDTask &task) :
+        monitor { std::filesystem::path(getenv("HOME")) / ".config/my-app/events.conf",
+                  [&task](TDFileMonitor*){ task.log()(CZInfo, "The events changed"); } } {}
+
+    TDFileMonitor monitor;
+};
+
+static bool Load(TDTask &task)
+{
+    task.setData(std::make_shared<Watcher>(task));
+    return true; // false: it can't run, it's unloaded
+}
+
+static void Unload(TDTask &task)
+{
+    // Save what's pending: TDTask::data() is destroyed right after this
+}
+
+CZ_TASKD_TASK("org.example.MyApp", "Watches My App's events", Load, Unload);
+@endcode
+
+Before it's unloaded, a task must destroy everything that runs code of its library (timers, event
+sources, signal subscriptions, threads): keeping it all in the object given to
+@ref CZ::TDTask::setData() "TDTask::setData()" does that.
+
+<h2 id="module_taskd_building">Building and Installing</h2>
+
+Build it as a Meson `shared_module` installed in the `tasksdir` of `cz-taskd.pc`:
+
+@code
+taskd_dep = dependency('cz-taskd')
+
+shared_module('my-app-task', 'task.cpp',
+    dependencies : taskd_dep,
+    name_prefix : '',
+    cpp_args : meson.get_compiler('cpp').get_supported_arguments('-fno-gnu-unique'),
+    install : true,
+    install_dir : taskd_dep.get_variable(pkgconfig : 'tasksdir', internal : 'tasksdir'))
+@endcode
+
+`-fno-gnu-unique` lets the library really be unloaded. Without it the inline statics of templates
+are `STB_GNU_UNIQUE` symbols, which keep a library loaded until the process exits; the daemon then
+restarts itself to load a new version of it.
+
+A task is a `.so` file in one of these directories. A task in the user's directory hides one with
+the same file name installed with apps:
+
+| Directory | |
+|-----------|-|
+| `$XDG_DATA_HOME/cz-taskd/tasks` | The user's own (`~/.local/share/cz-taskd/tasks` by default) |
+| `<libdir>/cz-taskd/tasks` | Installed with apps (`tasksdir`) |
+
+`cz-taskd --tasks-dir DIR` (repeatable) or `CZ_TASKD_PATH` (`:` separated) use others instead,
+e.g. to try a task from its build directory; there the last directory wins a name clash.
+
+<h2 id="module_taskd_lifecycle">Lifecycle</h2>
+
+- When the session starts, the daemon loads every task in its directories, then watches them: a
+  library added is loaded, one removed is unloaded, and one replaced (e.g. by an update) is
+  unloaded and loaded again. SIGHUP (`systemctl --user reload cz-taskd`) looks at them again.
+- A task built for another version of the task interface (@ref CZ_TASKD_ABI) isn't loaded.
+- Each task gets a directory of its own for its state, @ref CZ::TDTask::stateDir() "TDTask::stateDir()",
+  kept across restarts.
+- When the session ends, every task is unloaded (its unload function is called) before the daemon
+  quits.
+
+<h2 id="module_taskd_crashes">Crashes</h2>
+
+The daemon runs as the systemd user service `cz-taskd.service`, which starts it again if it
+crashes. A crash is blamed on the task whose library holds the crashing code; that task isn't
+loaded again until its file changes (e.g. a fixed version is installed), so the other tasks keep
+running.
+
+<h2 id="module_taskd_debugging">Running and Debugging</h2>
+
+@code{.sh}
+systemctl --user status cz-taskd              # The service, started with the Cuarzo session
+journalctl --user -u cz-taskd                 # Its log (and the tasks' TDTask::log())
+CZ_TASKD_LOG_LEVEL=4 cz-taskd --tasks-dir .   # Another instance for tests, with info messages
+@endcode
+
+The log level (0-6) is set with `CZ_TASKD_LOG_LEVEL`; tasks log with
+@ref CZ::TDTask::log() "TDTask::log()", whose messages tell their name.
 */

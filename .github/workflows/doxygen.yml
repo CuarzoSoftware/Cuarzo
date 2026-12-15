@@ -35,7 +35,8 @@ jobs:
             subprojects/cz-xdgkit \
             subprojects/cz-services \
             subprojects/cz-heaven \
-            subprojects/cz-asset-broker
+            subprojects/cz-asset-broker \
+            subprojects/cz-taskd
 
       - name: Install doxygen and graphviz
         run: |
