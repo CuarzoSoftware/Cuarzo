@@ -6,13 +6,14 @@ pkgdesc="Cuarzo C++ clients of the system services a desktop needs"
 arch=(x86_64 aarch64)
 url="https://github.com/CuarzoSoftware/Services"
 license=(LGPL-2.1-only)
-depends=(cz-core systemd-libs)
+depends=(cz-core systemd-libs curl libxml2)
 optdepends=('networkmanager: Wi-Fi'
             'upower: battery'
             'libpulse: audio (pactl, parec)'
             'pipewire: audio (pw-play)'
             'playerctl: media players'
-            'curl: artwork of media players')
+            'curl: artwork of media players'
+            'gnome-keyring: Internet Accounts passwords (or another Secret Service)')
 makedepends=(meson ninja)
 source=("$pkgname-$pkgver.tar.xz")
 sha256sums=(SKIP)

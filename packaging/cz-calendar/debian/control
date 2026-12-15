@@ -21,9 +21,10 @@ Homepage: https://github.com/CuarzoSoftware/Calendar
 
 Package: cz-calendar
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, cz-taskd
-Recommends: cz-gazette
+Depends: ${shlibs:Depends}, ${misc:Depends}, cz-taskd, tzdata
+Recommends: cz-gazette, cz-settings
 Description: A calendar for the Cuarzo desktop, with alerts even while it's closed
  Calendar keeps your calendars and events in day, week, month and year views.
  Its alerts task, run by cz-taskd, shows the alerts of events as notifications
- even while the app is closed.
+ even while the app is closed, and keeps the calendars of Internet accounts
+ (CalDAV) in sync.

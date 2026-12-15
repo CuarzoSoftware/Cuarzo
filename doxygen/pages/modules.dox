@@ -206,13 +206,13 @@ database and the trash.
 
 /**
 @defgroup module_services Services
-@brief Clients of the system and session services a desktop shell needs: Wi-Fi, audio, status indicators, media players and notifications.
+@brief Clients of the system and session services a desktop shell needs: Wi-Fi, audio, status indicators, media players, notifications and Internet accounts.
 
 <table class="cz-module-info">
 <tr><th>Header</th><td><tt>\#include <CZ/Services/SVWiFi.h></tt></td></tr>
 <tr><th>pkg-config</th><td><tt>cz-services</tt></td></tr>
 <tr><th>Meson</th><td><tt>dependency('cz-services')</tt></td></tr>
-<tr><th>Depends on</th><td>@ref module_core, libsystemd (sd-bus)</td></tr>
+<tr><th>Depends on</th><td>@ref module_core, libsystemd (sd-bus), libcurl and libxml2 (CalDAV)</td></tr>
 </table>
 
 Each service is a class of its own, independent from the others: it talks to its service over
@@ -232,6 +232,11 @@ Like @ref CZ::CZCore "CZCore", each one is shared by the process: `GetOrMake()` 
 - @ref CZ::SVNowPlaying "SVNowPlaying": what MPRIS media players are playing, and controlling them.
 - @ref CZ::SVNotificationsClient "SVNotificationsClient" sends desktop notifications (@ref CZ::SVNotification "SVNotification") and controls
   Gazette; @ref CZ::SVNotificationsServer "SVNotificationsServer" is the protocol side of a notifications daemon.
+- @ref CZ::SVAccounts "SVAccounts": the Internet accounts added in System Settings
+  (@ref CZ::SVAccount "SVAccount"), their passwords (in the keyring, the Secret Service) and which apps may use
+  them: an app asks once with `requestAccess()`, and System Settings asks the user.
+- @ref CZ::SVCalDAV "SVCalDAV": a CalDAV client. It finds an account's server and calendars
+  (@ref CZ::SVCalDAVCalendar "SVCalDAVCalendar") from an email address or a server address, and makes requests to it.
 */
 
 /**

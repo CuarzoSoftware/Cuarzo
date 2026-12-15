@@ -13,6 +13,8 @@ BuildRequires:  meson
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig(cz-core)
 BuildRequires:  pkgconfig(libsystemd)
+BuildRequires:  pkgconfig(libcurl)
+BuildRequires:  pkgconfig(libxml-2.0)
 
 # What each service talks to (each one works without the others)
 Recommends:     NetworkManager
@@ -21,11 +23,13 @@ Recommends:     pulseaudio-utils
 Recommends:     pipewire-utils
 Recommends:     playerctl
 Recommends:     curl
+# Internet Accounts' passwords (any Secret Service; without one they're kept in a file)
+Recommends:     gnome-keyring
 
 %description
 Clients of the system and session services the Cuarzo desktop needs: Wi-Fi
 (NetworkManager), audio (PipeWire/PulseAudio), battery (UPower), media players
-(MPRIS) and notifications (commit @COMMIT@).
+(MPRIS), notifications and Internet accounts (CalDAV) (commit @COMMIT@).
 
 %package        devel
 Summary:        Development files for %{name}

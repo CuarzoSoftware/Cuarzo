@@ -16,7 +16,7 @@ $ sudo dnf install git meson ninja-build gcc gcc-c++ pkgconf-pkg-config cmake gl
     harfbuzz-devel libicu-devel fontconfig-devel freetype-devel zlib-ng-compat-devel \
     libpng-devel libwebp-devel libjpeg-turbo-devel libepoxy-devel spirv-tools-devel expat-devel \
     pipewire-devel qt6-qtbase-devel qt6-qtbase-private-devel pam-devel \
-    poppler-glib-devel cairo-devel \
+    poppler-glib-devel cairo-devel libcurl-devel libxml2-devel \
     libavcodec-free-devel libavformat-free-devel libavfilter-free-devel libavdevice-free-devel \
     libavutil-free-devel libswscale-free-devel libswresample-free-devel nv-codec-headers
 ```
@@ -33,7 +33,7 @@ $ sudo apt install git meson ninja-build build-essential pkgconf cmake glslc \
     libharfbuzz-dev libicu-dev libfontconfig-dev libfreetype-dev zlib1g-dev \
     libpng-dev libwebp-dev libjpeg-dev libepoxy-dev spirv-tools libexpat1-dev \
     libpipewire-0.3-dev qt6-base-dev qt6-base-private-dev qmake6 libpam0g-dev \
-    libpoppler-glib-dev libcairo2-dev \
+    libpoppler-glib-dev libcairo2-dev libcurl4-openssl-dev libxml2-dev \
     libavcodec-dev libavformat-dev libavfilter-dev libavdevice-dev libavutil-dev \
     libswscale-dev libswresample-dev libffmpeg-nvenc-dev
 ```

@@ -22,13 +22,18 @@ BuildRequires:  pkgconfig(libsystemd)
 
 # Its alerts task (cz-calendar-alerts) is loaded by the daemon
 Requires:       cz-taskd-daemon%{?_isa}
+# Time zones of Internet accounts' events
+Requires:       tzdata
+# Internet accounts are added in System Settings, and it asks before Calendar uses them
+Recommends:     cz-settings
 # Alerts as notifications with Snooze and Close buttons
 Recommends:     cz-gazette
 
 %description
 Calendar keeps your calendars and events in day, week, month and year views.
 Its alerts task, run by cz-taskd, shows the alerts of events as notifications
-even while the app is closed (commit @COMMIT@).
+even while the app is closed, and keeps the calendars of Internet accounts
+(CalDAV) in sync (commit @COMMIT@).
 
 %prep
 %autosetup -p1
