@@ -32,9 +32,11 @@ BuildRequires:  pkgconfig(libswscale)
 BuildRequires:  pkgconfig(libswresample)
 # NVENC's headers: named, OBS won't pick between nv-codec-headers and a versioned one
 BuildRequires:  nv-codec-headers
-# Choices OBS won't make for FFmpeg's dependencies: JACK (libavdevice) and tmpfiles (samba-common)
+# Choices OBS won't make for FFmpeg's dependencies: JACK (libavdevice), tmpfiles (samba-common)
+# and OpenCL (libavutil, libavfilter: Fedora's loader, not ocl-icd)
 BuildRequires:  pipewire-jack-audio-connection-kit-libs
 BuildRequires:  systemd
+BuildRequires:  OpenCL-ICD-Loader
 
 # The shell it starts (the cuarzo-desktop package requires them all)
 Recommends:     cz-firmament
