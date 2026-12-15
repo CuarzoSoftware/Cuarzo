@@ -7,6 +7,7 @@ cz-srm
 cz-xdgkit
 cz-heaven
 cz-services
+cz-taskd
 cz-louvre
 cz-asset-broker
 cz-yoga
@@ -26,6 +27,7 @@ cz-icon-theme
 cz-audiobox
 cz-levels-pro
 cz-retina
+cz-calendar
 
 # Meta packages (no submodule: see obs-release.py), last
 cuarzo-desktop

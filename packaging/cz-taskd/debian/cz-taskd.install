@@ -1,0 +1,4 @@
+usr/bin/cz-taskd
+usr/lib/*/cz-taskd
+usr/lib/systemd/user/cz-taskd.service
+usr/lib/systemd/user/cuarzo-session.target.wants/cz-taskd.service

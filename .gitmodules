@@ -76,3 +76,9 @@
 [submodule "subprojects/cz-retina"]
 	path = subprojects/cz-retina
 	url = https://github.com/CuarzoSoftware/Retina.git
+[submodule "subprojects/cz-taskd"]
+	path = subprojects/cz-taskd
+	url = https://github.com/CuarzoSoftware/Taskd.git
+[submodule "subprojects/cz-calendar"]
+	path = subprojects/cz-calendar
+	url = https://github.com/CuarzoSoftware/Calendar.git

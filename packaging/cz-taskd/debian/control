@@ -1,0 +1,40 @@
+Source: cz-taskd
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ g++,
+ libcz-core-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/Taskd
+
+Package: libcz-taskd0
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Cuarzo background tasks of apps: the library tasks use
+ The library background tasks of Cuarzo apps use (TDTask, TDAlarm,
+ TDFileMonitor): tasks are shared libraries the cz-taskd daemon loads.
+
+Package: libcz-taskd-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-taskd0 (= ${binary:Version}), ${misc:Depends},
+ libcz-core-dev
+Description: Cuarzo background tasks of apps (development files)
+ Headers and pkg-config file (with the tasks directory, tasksdir) for
+ developing tasks for cz-taskd.
+
+Package: cz-taskd
+Section: x11
+Architecture: any
+Depends: libcz-taskd0 (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
+Description: Cuarzo task daemon (background tasks of apps)
+ A user daemon, started with the Cuarzo session, that runs the background
+ tasks of apps (e.g. a calendar's alerts) even while the apps aren't running:
+ shared libraries it loads from its tasks directory, and unloads when they're
+ removed.

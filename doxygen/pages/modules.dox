@@ -300,3 +300,29 @@ use the same GPU buffers. Requesting the same icon, size and device again return
 - @ref CZ::ABServer "ABServer" is the service; the @ref CZ::ABProtocol "ABProtocol" namespace documents its wire protocol, and
   ABGenerators the assets it can generate.
 */
+
+/**
+@defgroup module_taskd Taskd
+@brief Background tasks of apps: shared libraries the cz-taskd daemon loads and runs even while their apps are closed.
+
+<table class="cz-module-info">
+<tr><th>Header</th><td><tt>\#include <CZ/Taskd/TDTask.h></tt></td></tr>
+<tr><th>pkg-config</th><td><tt>cz-taskd</tt></td></tr>
+<tr><th>Meson</th><td><tt>dependency('cz-taskd')</tt></td></tr>
+<tr><th>Depends on</th><td>@ref module_core</td></tr>
+</table>
+
+`cz-taskd` is a user daemon started with the Cuarzo session (`cuarzo-session.target`). It loads
+every task library in its tasks directories (`<libdir>/cz-taskd/tasks`, the `tasksdir` variable
+of `cz-taskd.pc`, and `$XDG_DATA_HOME/cz-taskd/tasks`), loads the ones added later and unloads
+the ones removed or replaced. Each task runs in the daemon's @ref CZ::CZCore "CZCore" event loop,
+e.g. to show the alerts of a calendar's events while the calendar isn't running.
+
+<h2 id="module_taskd_overview">Main Classes</h2>
+
+- @ref CZ::TDTaskInfo "TDTaskInfo", defined with CZ_TASKD_TASK(), is what a task library tells the daemon:
+  its name and what to call once loaded and before it's unloaded.
+- @ref CZ::TDTask "TDTask" is a loaded task: its state directory and the data it keeps while loaded.
+- @ref CZ::TDAlarm "TDAlarm" calls back at a time of the wall clock; @ref CZ::TDFileMonitor "TDFileMonitor" tells when
+  files changed.
+*/

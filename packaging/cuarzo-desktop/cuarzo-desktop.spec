@@ -21,8 +21,9 @@ Requires:       cz-settings
 # Shared icons, the icon theme cache
 Requires:       cz-asset-broker-service
 Requires:       cz-xdgkit-tools
-# Apps: pictures and PDFs
+# Apps: pictures and PDFs, the calendar (its alerts run in cz-taskd)
 Requires:       cz-retina
+Requires:       cz-calendar
 # Portals: screen casting, the file chooser (Desk), GTK's for the rest
 Requires:       xdg-desktop-portal
 Requires:       xdg-desktop-portal-cz

@@ -40,6 +40,7 @@ This repository brings every project together as submodules, pinned to versions 
 - 📚 [Kay](https://github.com/CuarzoSoftware/Kay) (library): GUI toolkit
 - 📚 [Marco](https://github.com/CuarzoSoftware/Marco) (library): Wayland applications
 - 📚 [Heaven](https://github.com/CuarzoSoftware/Heaven) (library): global menus
+- 📚 [Taskd](https://github.com/CuarzoSoftware/Taskd) (library and daemon): background tasks of apps, run even while they're closed (e.g. Calendar's alerts)
 - 🚀 [Crystals](https://github.com/CuarzoSoftware/Crystals) (Wayland compositor)
 - 🚀 [Desk](https://github.com/CuarzoSoftware/Desk) (desktop background and icons)
 - 🚀 [Shelf](https://github.com/CuarzoSoftware/Shelf) (dock)
@@ -50,6 +51,7 @@ This repository brings every project together as submodules, pinned to versions 
 - 🚀 [Launchpad](https://github.com/CuarzoSoftware/Launchpad) (app launcher: every app in pages, search and groups)
 - 🚀 [Levels Pro](https://github.com/CuarzoSoftware/Levels-Pro) (digital audio workstation: audio and software instrument tracks, a mixer, CLAP plug-ins)
 - 🚀 [Retina](https://github.com/CuarzoSoftware/Retina) (image and PDF viewer and editor: markup, crop, color adjustments, export)
+- 🚀 [Calendar](https://github.com/CuarzoSoftware/Calendar) (calendars and events in day, week, month and year views, with alerts even while it's closed)
 - 🔌 [AudioBox](https://github.com/CuarzoSoftware/AudioBox) (CLAP extension for plug-in user interfaces made with Kay, and its plug-ins: Gain)
 - 🚀 [xdg-desktop-portal-cz](https://github.com/CuarzoSoftware/xdg-desktop-portal-cz) (xdg-desktop-portal backend)
 - 🚀 [QtCuarzo](https://github.com/CuarzoSoftware/QtCuarzo) (Qt platform theme)

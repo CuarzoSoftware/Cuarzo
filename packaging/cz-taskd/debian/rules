@@ -1,0 +1,10 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --buildsystem=meson
+
+# The example task isn't for users. Nothing to enable: the unit starts with the session (meson
+# installs it in cuarzo-session.target.wants)
+override_dh_auto_configure:
+	dh_auto_configure -- --wrap-mode=nofallback -Dbuild_examples=false \
+		-Dsystemd_user_unit_dir=/usr/lib/systemd/user

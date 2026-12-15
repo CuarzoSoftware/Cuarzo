@@ -1,0 +1,24 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-taskd
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="The Cuarzo desktop's daemon for background tasks of apps"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Taskd"
+license=(LGPL-2.1-only)
+depends=(cz-core)
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    # The example task isn't for users. The unit starts with the session (meson installs it in
+    # cuarzo-session.target.wants), nothing to enable
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback -Dbuild_examples=false \
+        -Dsystemd_user_unit_dir=/usr/lib/systemd/user
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

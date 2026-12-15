@@ -123,6 +123,16 @@ option('with_retina',
        value : true,
        description : 'Enable building Retina (cz-retina, a picture and PDF viewer: zoom, thumbnails, markup, crop, rotate, color and size adjustments, export; PDFs need poppler-glib)')
 
+option('with_taskd',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Taskd (cz-taskd, the user daemon running the background tasks of apps: shared libraries loaded from its tasks directory)')
+
+option('with_calendar',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Calendar (cz-calendar, calendars and events in day, week, month and year views, with alerts shown even while it is closed: its task for cz-taskd)')
+
 option('with_icon_theme',
        type : 'boolean',
        value : true,

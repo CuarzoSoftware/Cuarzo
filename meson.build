@@ -22,9 +22,11 @@ launchpad_op    = get_option('with_launchpad')
 levels_pro_op   = get_option('with_levels_pro')
 audiobox_op     = get_option('with_audiobox')
 retina_op       = get_option('with_retina')
-services_op     = get_option('with_services') or firmament_op or settings_op or gazette_op
-marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op or launchpad_op or levels_pro_op or retina_op
-heaven_op       = get_option('with_heaven') or firmament_op or desk_op or qtcuarzo_op or levels_pro_op or retina_op
+calendar_op     = get_option('with_calendar')
+taskd_op        = get_option('with_taskd') or calendar_op
+services_op     = get_option('with_services') or firmament_op or settings_op or gazette_op or calendar_op
+marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op or launchpad_op or levels_pro_op or retina_op or calendar_op
+heaven_op       = get_option('with_heaven') or firmament_op or desk_op or qtcuarzo_op or levels_pro_op or retina_op or calendar_op
 kay_op          = get_option('with_kay') or marco_op or audiobox_op
 yoga_op         = get_option('with_yoga') or kay_op
 asset_broker_op = get_option('with_asset_broker') or shelf_op or desk_op or firmament_op or gazette_op or launchpad_op or kay_op
@@ -32,7 +34,7 @@ xdgkit_op       = get_option('with_xdgkit') or marco_op or doorman_op or asset_b
 louvre_op       = get_option('with_louvre') or crystals_op
 srm_op          = get_option('with_srm') or louvre_op
 ream_op         = get_option('with_ream') or srm_op or kay_op or asset_broker_op
-core_op         = get_option('with_core') or ream_op or xdgkit_op or heaven_op or portal_op or services_op
+core_op         = get_option('with_core') or ream_op or xdgkit_op or heaven_op or portal_op or services_op or taskd_op
 skia_op         = get_option('with_skia') or core_op
 icon_theme_op   = get_option('with_icon_theme')
 
@@ -55,6 +57,10 @@ endif
 if services_op
     cz_services_proj = subproject('cz-services')
 endif 
+
+if taskd_op
+    cz_taskd_proj    = subproject('cz-taskd')
+endif
 
 if ream_op
     cz_ream_proj     = subproject('cz-ream')
@@ -138,6 +144,10 @@ endif
 
 if retina_op
     cz_retina_proj   = subproject('cz-retina')
+endif
+
+if calendar_op
+    cz_calendar_proj = subproject('cz-calendar')
 endif
 
 # Documentation of every library (one site, each library a module): `meson compile docs`

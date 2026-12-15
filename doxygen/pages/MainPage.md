@@ -24,6 +24,7 @@
 <div class="cz-card cz-orange"><div class="cz-card-title">@ref module_services</div><div class="cz-card-text">Clients of the system services a desktop needs: Wi-Fi, audio, battery, media players and notifications.</div><span class="cz-pkg">cz-services</span></div>
 <div class="cz-card cz-purple"><div class="cz-card-title">@ref module_heaven</div><div class="cz-card-text">Global menus for Wayland sessions over D-Bus.</div><span class="cz-pkg">cz-heaven-*</span></div>
 <div class="cz-card cz-red"><div class="cz-card-title">@ref module_asset_broker</div><div class="cz-card-text">Icon and image loading shared between apps as DMA-bufs.</div><span class="cz-pkg">cz-asset-broker</span></div>
+<div class="cz-card cz-green"><div class="cz-card-title">@ref module_taskd</div><div class="cz-card-text">Background tasks of apps, run by the cz-taskd daemon even while the apps are closed.</div><span class="cz-pkg">cz-taskd</span></div>
 </div>
 
 ## Architecture
@@ -49,6 +50,7 @@ digraph modules {
     kay    [label="Kay",         URL="\ref module_kay"];
     marco  [label="Marco",       URL="\ref module_marco"];
     heaven [label="Heaven",      URL="\ref module_heaven"];
+    taskd  [label="Taskd",       URL="\ref module_taskd"];
 
     core -> skia;
     ream -> core;
@@ -60,6 +62,7 @@ digraph modules {
     kay -> ab;
     marco -> kay; marco -> xdg;
     heaven -> core;
+    taskd -> core;
 
     { rank=same; louvre; marco; heaven; }
 }

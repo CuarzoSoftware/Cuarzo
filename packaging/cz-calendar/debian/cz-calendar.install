@@ -1,0 +1,3 @@
+usr/bin/cz-calendar
+usr/share/applications/org.cuarzo.Calendar.desktop
+usr/lib/*/cz-taskd/tasks/cz-calendar-alerts.so

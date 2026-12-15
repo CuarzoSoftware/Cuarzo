@@ -30,6 +30,7 @@ MODULES = {
     'cz-services':     'module_services',
     'cz-heaven':       'module_heaven',
     'cz-asset-broker': 'module_asset_broker',
+    'cz-taskd':        'module_taskd',
 }
 
 # Submodules: (subproject dir, directory under it) -> group id. Heaven's three

@@ -1,0 +1,3 @@
+usr/include/CZ/Taskd
+usr/lib/*/libcz-taskd.so
+usr/lib/*/pkgconfig/cz-taskd.pc
