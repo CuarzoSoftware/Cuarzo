@@ -8,12 +8,12 @@ url="https://github.com/CuarzoSoftware/AssetBroker"
 license=(LGPL-2.1-only)
 depends=(cz-core cz-ream cz-xdgkit libdrm)
 makedepends=(meson ninja)
-install=cz-asset-broker.install
 source=("$pkgname-$pkgver.tar.xz")
 sha256sums=(SKIP)
 
 build() {
-    # The examples aren't for users
+    # The examples aren't for users. The socket starts by itself (meson installs it in
+    # sockets.target.wants), nothing to enable
     arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback -Dbuild_examples=false \
         -Dsystemd_user_unit_dir=/usr/lib/systemd/user
     meson compile -C build

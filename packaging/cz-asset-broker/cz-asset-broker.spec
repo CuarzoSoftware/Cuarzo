@@ -8,8 +8,6 @@ Summary:        Cuarzo icon and asset loading, shared between apps
 License:        LGPL-2.1-only
 URL:            https://github.com/CuarzoSoftware/AssetBroker
 Source0:        %{name}-%{version}.tar.xz
-# Enables the service's socket for every user (see %%post service)
-Source1:        80-cz-asset-broker.preset
 
 BuildRequires:  meson
 BuildRequires:  gcc-c++
@@ -51,13 +49,8 @@ them as DMA-bufs. Started by systemd on the first connection (socket activation)
 
 %install
 %meson_install
-install -Dm644 %{SOURCE1} %{buildroot}%{_userpresetdir}/80-cz-asset-broker.preset
 
-%post service
-%systemd_user_post cz-asset-broker.socket
-
-%preun service
-%systemd_user_preun cz-asset-broker.socket
+# Nothing to enable: the socket starts by itself (sockets.target.wants, from meson)
 
 %files
 %license LICENSE
@@ -73,7 +66,8 @@ install -Dm644 %{SOURCE1} %{buildroot}%{_userpresetdir}/80-cz-asset-broker.prese
 %{_bindir}/cz-asset-broker
 %{_userunitdir}/cz-asset-broker.service
 %{_userunitdir}/cz-asset-broker.socket
-%{_userpresetdir}/80-cz-asset-broker.preset
+%dir %{_userunitdir}/sockets.target.wants
+%{_userunitdir}/sockets.target.wants/cz-asset-broker.socket
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1

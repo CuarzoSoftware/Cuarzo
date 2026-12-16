@@ -1,2 +1,0 @@
-# The asset broker starts on the first connection of an app (cz-asset-broker-service)
-enable cz-asset-broker.socket

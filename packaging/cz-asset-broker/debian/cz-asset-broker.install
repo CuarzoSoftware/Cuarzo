@@ -1,3 +1,4 @@
 usr/bin/cz-asset-broker
 usr/lib/systemd/user/cz-asset-broker.service
 usr/lib/systemd/user/cz-asset-broker.socket
+usr/lib/systemd/user/sockets.target.wants/cz-asset-broker.socket

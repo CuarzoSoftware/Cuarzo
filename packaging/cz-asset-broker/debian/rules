@@ -3,7 +3,8 @@
 %:
 	dh $@ --buildsystem=meson
 
-# The examples aren't for users. dh_installsystemduser enables the socket for every user.
+# The examples aren't for users. Nothing to enable: the socket starts by
+# itself (meson installs it in sockets.target.wants)
 override_dh_auto_configure:
 	dh_auto_configure -- --wrap-mode=nofallback -Dbuild_examples=false \
 		-Dsystemd_user_unit_dir=/usr/lib/systemd/user
