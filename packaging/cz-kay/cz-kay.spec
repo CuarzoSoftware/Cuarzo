@@ -15,6 +15,7 @@ BuildRequires:  pkgconfig(cz-core)
 BuildRequires:  pkgconfig(cz-skia)
 BuildRequires:  pkgconfig(cz-ream)
 BuildRequires:  pkgconfig(cz-asset-broker)
+BuildRequires:  pkgconfig(cz-xdgkit)
 BuildRequires:  pkgconfig(cz-yoga)
 BuildRequires:  pkgconfig(xkbcommon)
 

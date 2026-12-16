@@ -11,6 +11,7 @@ Build-Depends: debhelper-compat (= 13),
  libcz-skia-dev,
  libcz-ream-dev,
  libcz-asset-broker-dev,
+ libcz-xdgkit-dev,
  libcz-yoga-dev,
  libxkbcommon-dev
 Standards-Version: 4.6.2
@@ -29,7 +30,7 @@ Section: libdevel
 Architecture: any
 Multi-Arch: same
 Depends: libcz-kay0 (= ${binary:Version}), ${misc:Depends},
- libcz-core-dev, libcz-skia-dev, libcz-ream-dev, libcz-asset-broker-dev,
+ libcz-core-dev, libcz-skia-dev, libcz-ream-dev, libcz-asset-broker-dev, libcz-xdgkit-dev,
  libcz-yoga-dev, libxkbcommon-dev
 Description: Cuarzo C++ GUI toolkit (development files)
  Headers and pkg-config file for developing with libcz-kay.

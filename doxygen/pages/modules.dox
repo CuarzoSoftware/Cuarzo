@@ -35,6 +35,8 @@ the logger.
   @ref CZ::CZBusWorker "CZBusWorker" runs blocking calls on a background thread and hands their results back to it.
 - **Utilities**: CZTransform, @ref CZ::CZRRect "CZRRect", @ref CZ::CZBitset "CZBitset", @ref CZ::CZSpFd "CZSpFd", shared memory,
   string, math and region helpers.
+- **Dates and more**: CZDate (days, months and times, as text too, and the menu bar's clock), @ref CZ::CZBattery "CZBattery"
+  (its charge and icon) and @ref CZ::CZCubicBezier "CZCubicBezier" (easing curves like CSS ones).
 */
 
 /**
@@ -154,6 +156,7 @@ Wayland clients (through @ref module_marco) or in compositors.
   @ref CZ::AKFineDrag "AKFineDrag" (drags that Shift makes finer),
   @ref CZ::AKDragHandle "AKDragHandle" (edges that are dragged) and @ref CZ::AKCanvas "AKCanvas" (drawn with Skia), with
   @ref CZ::AKDraw "AKDraw" for texts and shapes, and @ref CZ::AKPicture "AKPicture" to read pictures.
+- @ref CZ::AKDesktopBackground "AKDesktopBackground" is the desktop background the user chose, for what shows it too.
 
 Guides: @ref core_components_page, @ref creating_components_page and @ref events_page.
 */
@@ -179,7 +182,7 @@ scene, so windows, popups and panels are built with Kay nodes.
   @ref CZ::MPanelWindow "MPanelWindow" (panels with a title bar over a blurred background),
   @ref CZ::MAboutWindow "MAboutWindow" (an app's About window),
   @ref CZ::MPopup "MPopup" and @ref CZ::MMenu "MMenu", @ref CZ::MTooltip "MTooltip",
-  @ref CZ::MSubsurface "MSubsurface", @ref CZ::MLayerSurface "MLayerSurface" (`wlr_layer_shell` panels and backgrounds) and
+  @ref CZ::MSubsurface "MSubsurface", @ref CZ::MFlyingSurface "MFlyingSurface" (icons that fly or bounce past a window's edges), @ref CZ::MLayerSurface "MLayerSurface" (`wlr_layer_shell` panels and backgrounds) and
   @ref CZ::MSessionLockSurface "MSessionLockSurface".
 - @ref CZ::MCommands "MCommands" is an app's list of commands: their shortcuts, and the menus of the menu bar (Heaven) and
   context menus with them.
@@ -252,6 +255,8 @@ Like @ref CZ::CZCore "CZCore", each one is shared by the process: `GetOrMake()` 
 - @ref CZ::SVCardDAV "SVCardDAV": a CardDAV client. It finds an account's address books
   (@ref CZ::SVCardDAVAddressBook "SVCardDAVAddressBook"), and reads and writes their contacts (vCards).
   Both are @ref CZ::SVDAV "SVDAV" clients: the requests and answers they share.
+- @ref CZ::SVAccountSync "SVAccountSync": when to sync an app's data with the accounts (every few minutes, when it's asked, when
+  there's something to send, or they change), in a background thread. The app only says how to sync one.
 - @ref CZ::SVMail "SVMail": finds the servers of a mail account from its address, and checks them.
   @ref CZ::SVIMAP "SVIMAP" and @ref CZ::SVPOP3 "SVPOP3" get its messages, and @ref CZ::SVSMTP "SVSMTP" sends them.
 */
@@ -318,7 +323,8 @@ use the same GPU buffers. Requesting the same icon, size and device again return
 
 - @ref CZ::ABCore "ABCore" loads icons (described by a @ref CZ::ABIconKey "ABIconKey") and images, in-process or through the
   service depending on its mode (`ABMode::Auto`, `Local` or `Remote`).
-- `ABCore::IconProvider()` plugs icons into Kay's image nodes.
+- `ABCore::IconProvider()` plugs icons into Kay's image nodes, and `ABCore::SizedProvider()` an image that's loaded again at the
+  size it's shown at.
 - @ref CZ::ABServer "ABServer" is the service; the @ref CZ::ABProtocol "ABProtocol" namespace documents its wire protocol, and
   ABGenerators the assets it can generate.
 */
