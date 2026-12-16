@@ -141,7 +141,7 @@ Wayland clients (through @ref module_marco) or in compositors.
   (@ref CZ::AKSwitch "AKSwitch"), check boxes (@ref CZ::AKCheckBox "AKCheckBox"), segmented controls
   (@ref CZ::AKSegmentedControl "AKSegmentedControl"), sliders (@ref CZ::AKSlider "AKSlider"), level meters
   (@ref CZ::AKLevelIndicator "AKLevelIndicator"), text fields (@ref CZ::AKTextInput "AKTextInput", @ref CZ::AKSearchField "AKSearchField",
-  @ref CZ::AKCoreTextEditor "AKCoreTextEditor"), settings forms (@ref CZ::AKFormSection "AKFormSection" with
+  @ref CZ::AKCoreTextEditor "AKCoreTextEditor", also with styles and pictures), color swatches (@ref CZ::AKColorSwatch "AKColorSwatch"), settings forms (@ref CZ::AKFormSection "AKFormSection" with
   @ref CZ::AKFormRow "AKFormRow" rows), inspectors (collapsible @ref CZ::AKDisclosureSection "AKDisclosureSection" sections with
   @ref CZ::AKInfoRow "AKInfoRow" label/value rows), sidebars (@ref CZ::AKSidebarList "AKSidebarList", @ref CZ::AKSidebarItem "AKSidebarItem"),
   icons (@ref CZ::AKFontIcon "AKFontIcon", @ref CZ::AKIconTile "AKIconTile", @ref CZ::AKWiFiIcon "AKWiFiIcon"),
@@ -169,6 +169,7 @@ scene, so windows, popups and panels are built with Kay nodes.
 
 - @ref CZ::MApp "MApp" is the application; @ref CZ::MScreen "MScreen" represents an output.
 - Surface roles: @ref CZ::MToplevel "MToplevel" (windows), @ref CZ::MDialog "MDialog" (dialogs attached to a window),
+  @ref CZ::MAboutWindow "MAboutWindow" (an app's About window),
   @ref CZ::MPopup "MPopup" and @ref CZ::MMenu "MMenu", @ref CZ::MTooltip "MTooltip",
   @ref CZ::MSubsurface "MSubsurface", @ref CZ::MLayerSurface "MLayerSurface" (`wlr_layer_shell` panels and backgrounds) and
   @ref CZ::MSessionLockSurface "MSessionLockSurface".
@@ -212,7 +213,7 @@ database and the trash.
 <tr><th>Header</th><td><tt>\#include <CZ/Services/SVWiFi.h></tt></td></tr>
 <tr><th>pkg-config</th><td><tt>cz-services</tt></td></tr>
 <tr><th>Meson</th><td><tt>dependency('cz-services')</tt></td></tr>
-<tr><th>Depends on</th><td>@ref module_core, libsystemd (sd-bus), libcurl and libxml2 (CalDAV, CardDAV)</td></tr>
+<tr><th>Depends on</th><td>@ref module_core, libsystemd (sd-bus), libcurl and libxml2 (CalDAV, CardDAV, mail)</td></tr>
 </table>
 
 Each service is a class of its own, independent from the others: it talks to its service over
@@ -240,6 +241,8 @@ Like @ref CZ::CZCore "CZCore", each one is shared by the process: `GetOrMake()` 
 - @ref CZ::SVCardDAV "SVCardDAV": a CardDAV client. It finds an account's address books
   (@ref CZ::SVCardDAVAddressBook "SVCardDAVAddressBook"), and reads and writes their contacts (vCards).
   Both are @ref CZ::SVDAV "SVDAV" clients: the requests and answers they share.
+- @ref CZ::SVMail "SVMail": finds the servers of a mail account from its address, and checks them.
+  @ref CZ::SVIMAP "SVIMAP" and @ref CZ::SVPOP3 "SVPOP3" get its messages, and @ref CZ::SVSMTP "SVSMTP" sends them.
 */
 
 /**

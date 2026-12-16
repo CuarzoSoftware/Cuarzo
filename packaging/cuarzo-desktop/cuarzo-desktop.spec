@@ -23,11 +23,12 @@ Requires:       cz-taskd-daemon
 # Shared icons, the icon theme cache
 Requires:       cz-asset-broker-service
 Requires:       cz-xdgkit-tools
-# Apps: pictures and PDFs, the calendar and the contacts (their tasks run in cz-taskd)
+# Apps: pictures and PDFs, the calendar, the contacts, the reminders and the mail (their tasks run in cz-taskd)
 Requires:       cz-retina
 Requires:       cz-calendar
 Requires:       cz-contacts
 Requires:       cz-reminders
+Requires:       cz-mail
 # Portals: screen casting, the file chooser (Desk), GTK's for the rest
 Requires:       xdg-desktop-portal
 Requires:       xdg-desktop-portal-cz

@@ -1,0 +1,3 @@
+usr/bin/cz-mail
+usr/share/applications/org.cuarzo.Mail.desktop
+usr/lib/*/cz-taskd/tasks/cz-mail-task.so

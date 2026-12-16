@@ -143,6 +143,11 @@ option('with_reminders',
        value : true,
        description : 'Enable building Reminders (cz-reminders, what you have to do, in lists, with alerts, synced with the Internet accounts even while it is closed: its task for cz-taskd)')
 
+option('with_mail',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Mail (cz-mail, the mail of the Internet accounts, received and sent even while it is closed: its task for cz-taskd)')
+
 option('with_icon_theme',
        type : 'boolean',
        value : true,

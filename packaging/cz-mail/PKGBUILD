@@ -1,0 +1,25 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-mail
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Mail for the Cuarzo desktop, for IMAP and POP accounts"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/Mail"
+license=(LGPL-2.1-only BSD-3-Clause Apache-2.0 MIT)
+depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-heaven cz-services cz-taskd systemd-libs xdg-utils)
+optdepends=('cz-settings: add Internet accounts (IMAP, POP)')
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+
+    # litehtml, built into it
+    install -Dm644 "$pkgname-$pkgver/third_party/litehtml/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.litehtml"
+}
