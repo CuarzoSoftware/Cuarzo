@@ -139,7 +139,9 @@ Wayland clients (through @ref module_marco) or in compositors.
   renders its children into its own image.
 - Ready to use components: buttons (@ref CZ::AKButton "AKButton", @ref CZ::AKIconButton "AKIconButton"), drop-down lists (@ref CZ::AKPopUpButton "AKPopUpButton"), switches
   (@ref CZ::AKSwitch "AKSwitch"), check boxes (@ref CZ::AKCheckBox "AKCheckBox"), segmented controls
-  (@ref CZ::AKSegmentedControl "AKSegmentedControl"), sliders (@ref CZ::AKSlider "AKSlider"), level meters
+  (@ref CZ::AKSegmentedControl "AKSegmentedControl"), sliders (@ref CZ::AKSlider "AKSlider"), knobs
+  (@ref CZ::AKKnob "AKKnob"), number fields with a stepper (@ref CZ::AKNumberField "AKNumberField"), audio meters
+  (@ref CZ::AKLevelMeter "AKLevelMeter"), level meters
   (@ref CZ::AKLevelIndicator "AKLevelIndicator"), text fields (@ref CZ::AKTextInput "AKTextInput", @ref CZ::AKSearchField "AKSearchField",
   @ref CZ::AKCoreTextEditor "AKCoreTextEditor", also with styles and pictures), color swatches (@ref CZ::AKColorSwatch "AKColorSwatch"), settings forms (@ref CZ::AKFormSection "AKFormSection" with
   @ref CZ::AKFormRow "AKFormRow" rows), inspectors (collapsible @ref CZ::AKDisclosureSection "AKDisclosureSection" sections with
@@ -149,6 +151,7 @@ Wayland clients (through @ref module_marco) or in compositors.
   lists whose rows are selected and dragged (@ref CZ::AKSelectableList "AKSelectableList", on an @ref CZ::AKSelection "AKSelection"),
   images, and background effects such as shadows and blur.
 - To make others: @ref CZ::AKPressable "AKPressable" (clicked), @ref CZ::AKValueControl "AKValueControl" (knobs and faders),
+  @ref CZ::AKFineDrag "AKFineDrag" (drags that Shift makes finer),
   @ref CZ::AKDragHandle "AKDragHandle" (edges that are dragged) and @ref CZ::AKCanvas "AKCanvas" (drawn with Skia), with
   @ref CZ::AKDraw "AKDraw" for texts and shapes, and @ref CZ::AKPicture "AKPicture" to read pictures.
 
