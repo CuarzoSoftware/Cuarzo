@@ -146,7 +146,11 @@ Wayland clients (through @ref module_marco) or in compositors.
   @ref CZ::AKInfoRow "AKInfoRow" label/value rows), sidebars (@ref CZ::AKSidebarList "AKSidebarList", @ref CZ::AKSidebarItem "AKSidebarItem"),
   icons (@ref CZ::AKFontIcon "AKFontIcon", @ref CZ::AKIconTile "AKIconTile", @ref CZ::AKWiFiIcon "AKWiFiIcon"),
   @ref CZ::AKAvatar "AKAvatar", @ref CZ::AKActivityIndicator "AKActivityIndicator", scroll views (@ref CZ::AKScroll "AKScroll"),
+  lists whose rows are selected and dragged (@ref CZ::AKSelectableList "AKSelectableList", on an @ref CZ::AKSelection "AKSelection"),
   images, and background effects such as shadows and blur.
+- To make others: @ref CZ::AKPressable "AKPressable" (clicked), @ref CZ::AKValueControl "AKValueControl" (knobs and faders),
+  @ref CZ::AKDragHandle "AKDragHandle" (edges that are dragged) and @ref CZ::AKCanvas "AKCanvas" (drawn with Skia), with
+  @ref CZ::AKDraw "AKDraw" for texts and shapes, and @ref CZ::AKPicture "AKPicture" to read pictures.
 
 Guides: @ref core_components_page, @ref creating_components_page and @ref events_page.
 */
