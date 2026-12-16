@@ -1,1 +1,2 @@
 usr/bin/cz-gazette
+usr/lib/systemd/user/cz-gazette.service

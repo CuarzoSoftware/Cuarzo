@@ -9,6 +9,7 @@ Source0:        %{name}-%{version}.tar.xz
 
 BuildRequires:  meson
 BuildRequires:  gcc-c++
+BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(cz-core)
 BuildRequires:  pkgconfig(cz-skia)
 BuildRequires:  pkgconfig(cz-ream)
@@ -39,6 +40,7 @@ the Desk and the trash (commit @COMMIT@).
 %license LICENSE
 %doc README.md
 %{_bindir}/cz-shelf
+%{_userunitdir}/cz-shelf.service
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1

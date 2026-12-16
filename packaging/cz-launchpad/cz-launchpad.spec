@@ -9,6 +9,7 @@ Source0:        %{name}-%{version}.tar.xz
 
 BuildRequires:  meson
 BuildRequires:  gcc-c++
+BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(cz-core)
 BuildRequires:  pkgconfig(cz-skia)
 BuildRequires:  pkgconfig(cz-ream)
@@ -37,6 +38,7 @@ compositor, shown with F4, a four finger pinch or its tile in the dock (commit
 %license LICENSE
 %doc README.md
 %{_bindir}/cz-launchpad
+%{_userunitdir}/cz-launchpad.service
 %{_datadir}/applications/cz-launchpad.desktop
 
 %changelog

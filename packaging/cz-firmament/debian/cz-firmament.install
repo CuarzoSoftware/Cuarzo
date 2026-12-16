@@ -1,2 +1,3 @@
 usr/bin/cz-firmament
 usr/share/Firmament
+usr/lib/systemd/user/cz-firmament.service

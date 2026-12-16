@@ -41,12 +41,11 @@ package_xdg-desktop-portal-cz() {
 package_cuarzo-session() {
     pkgdesc="The Cuarzo desktop session"
     arch=(any)
-    depends=(cz-crystals systemd dbus util-linux)
+    depends=(cz-crystals systemd dbus)
     optdepends=('xdg-desktop-portal: portals'
                 'xdg-desktop-portal-cz: screen casting'
                 'xdg-desktop-portal-gtk: the other portals'
-                'cz-desk: the file chooser'
-                'rtkit: a high CPU priority for the desktop when the user may not renice')
+                'cz-desk: the file chooser')
     _staging
     _take usr/bin/cuarzo-session \
           usr/share/wayland-sessions/cuarzo.desktop \

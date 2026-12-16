@@ -9,6 +9,7 @@ Source0:        %{name}-%{version}.tar.xz
 
 BuildRequires:  meson
 BuildRequires:  gcc-c++
+BuildRequires:  systemd-rpm-macros
 BuildRequires:  wayland-devel
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(cz-core)
@@ -48,6 +49,7 @@ clock (commit @COMMIT@).
 %license LICENSE
 %doc README.md
 %{_bindir}/cz-firmament
+%{_userunitdir}/cz-firmament.service
 %{_datadir}/Firmament
 
 %changelog

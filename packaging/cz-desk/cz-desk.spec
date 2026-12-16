@@ -9,6 +9,7 @@ Source0:        %{name}-%{version}.tar.xz
 
 BuildRequires:  meson
 BuildRequires:  gcc-c++
+BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(cz-core)
 BuildRequires:  pkgconfig(cz-skia)
 BuildRequires:  pkgconfig(cz-ream)
@@ -45,6 +46,7 @@ dialogs (the file chooser portal) (commit @COMMIT@).
 %license LICENSE
 %doc README.md
 %{_bindir}/cz-desk
+%{_userunitdir}/cz-desk.service
 %{_datadir}/cz-desk
 %{_datadir}/xdg-desktop-portal/portals/cz-desk.portal
 

@@ -37,15 +37,12 @@ BuildArch:      noarch
 Requires:       cz-crystals
 Requires:       systemd
 Requires:       /usr/bin/dbus-update-activation-environment
-Requires:       /usr/bin/renice
 # The portals of the session (see cuarzo-portals.conf): the Cuarzo backends,
 # GTK's for the rest
 Recommends:     xdg-desktop-portal
 Recommends:     xdg-desktop-portal-cz
 Recommends:     xdg-desktop-portal-gtk
 Recommends:     cz-desk
-# A high CPU priority for the desktop when the user may not renice
-Recommends:     rtkit
 
 %description -n cuarzo-session
 Starts the Cuarzo desktop (the Crystals compositor) from a display manager

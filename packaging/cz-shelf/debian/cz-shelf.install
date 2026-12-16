@@ -1,1 +1,2 @@
 usr/bin/cz-shelf
+usr/lib/systemd/user/cz-shelf.service

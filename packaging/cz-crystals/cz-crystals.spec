@@ -49,6 +49,8 @@ Recommends:     sound-theme-freedesktop
 Recommends:     pipewire-utils
 # The volume keys (wpctl)
 Recommends:     wireplumber
+# A high CPU priority when the user may not renice
+Recommends:     rtkit
 
 %description
 Crystals is the Wayland compositor of the Cuarzo desktop: windows, workspaces,

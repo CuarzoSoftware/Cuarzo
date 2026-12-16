@@ -1,2 +1,3 @@
 usr/bin/cz-launchpad
 usr/share/applications/cz-launchpad.desktop
+usr/lib/systemd/user/cz-launchpad.service

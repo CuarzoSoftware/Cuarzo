@@ -25,8 +25,8 @@ Description: xdg-desktop-portal backend of the Cuarzo desktop (screen casting)
 
 Package: cuarzo-session
 Architecture: all
-Depends: ${misc:Depends}, cz-crystals, systemd, dbus-bin, bsdutils
-Recommends: xdg-desktop-portal, xdg-desktop-portal-cz, xdg-desktop-portal-gtk, cz-desk, rtkit
+Depends: ${misc:Depends}, cz-crystals, systemd, dbus-bin
+Recommends: xdg-desktop-portal, xdg-desktop-portal-cz, xdg-desktop-portal-gtk, cz-desk
 Description: The Cuarzo desktop session
  Starts the Cuarzo desktop (the Crystals compositor) from a display manager
  (the "Cuarzo" session) or a TTY (cuarzo-session), with its environment and

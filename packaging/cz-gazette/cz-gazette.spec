@@ -9,6 +9,7 @@ Source0:        %{name}-%{version}.tar.xz
 
 BuildRequires:  meson
 BuildRequires:  gcc-c++
+BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(cz-core)
 BuildRequires:  pkgconfig(cz-skia)
 BuildRequires:  pkgconfig(cz-ream)
@@ -37,6 +38,7 @@ and Do Not Disturb. Started by the compositor (commit @COMMIT@).
 %license LICENSE
 %doc README.md
 %{_bindir}/cz-gazette
+%{_userunitdir}/cz-gazette.service
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1

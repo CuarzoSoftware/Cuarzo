@@ -14,7 +14,8 @@ optdepends=('cz-firmament: the top bar (started by Crystals)'
             'cz-launchpad: the app launcher (started by Crystals)'
             'sound-theme-freedesktop: sounds'
             'pipewire: playing sounds (pw-play)'
-            'wireplumber: the volume keys (wpctl)')
+            'wireplumber: the volume keys (wpctl)'
+            'rtkit: a high CPU priority when the user may not renice')
 makedepends=(meson ninja ffnvcodec-headers)
 source=("$pkgname-$pkgver.tar.xz")
 sha256sums=(SKIP)
