@@ -12,6 +12,7 @@ Build-Depends: debhelper-compat (= 13),
  libcz-ream-dev,
  libcz-kay-dev,
  libcz-marco-dev,
+ libcz-heaven-dev,
  libcz-services-dev,
  libcz-xdgkit-dev,
  libsystemd-dev
