@@ -11,7 +11,7 @@ optdepends=('cz-settings: System Settings'
             'cz-doorman: the lock screen'
             'gsettings-desktop-schemas: Dark Mode'
             'glib2: Dark Mode (gsettings)')
-makedepends=(meson ninja wayland-protocols)
+makedepends=(meson ninja)
 source=("$pkgname-$pkgver.tar.xz")
 sha256sums=(SKIP)
 

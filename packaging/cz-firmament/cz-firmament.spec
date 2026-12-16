@@ -11,7 +11,6 @@ BuildRequires:  meson
 BuildRequires:  gcc-c++
 BuildRequires:  wayland-devel
 BuildRequires:  pkgconfig(wayland-client)
-BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(cz-core)
 BuildRequires:  pkgconfig(cz-xdgkit)
 BuildRequires:  pkgconfig(cz-skia)
