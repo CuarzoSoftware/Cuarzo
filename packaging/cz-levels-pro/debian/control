@@ -15,9 +15,7 @@ Build-Depends: debhelper-compat (= 13),
  libcz-heaven-dev,
  libpipewire-0.3-dev,
  libsystemd-dev,
- libwayland-dev,
- libwayland-bin,
- wayland-protocols
+ libwayland-dev
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Levels-Pro
 

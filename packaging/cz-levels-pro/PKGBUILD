@@ -8,7 +8,7 @@ url="https://github.com/CuarzoSoftware/Levels-Pro"
 license=(LGPL-2.1-only MIT)
 depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-heaven libpipewire pipewire systemd-libs wayland)
 optdepends=('cz-audiobox: the AudioBox plug-ins, with their own interfaces in Levels Pro')
-makedepends=(meson ninja wayland-protocols)
+makedepends=(meson ninja)
 source=("$pkgname-$pkgver.tar.xz")
 sha256sums=(SKIP)
 

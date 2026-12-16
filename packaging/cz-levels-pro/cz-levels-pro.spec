@@ -21,7 +21,6 @@ BuildRequires:  pkgconfig(cz-heaven-client)
 BuildRequires:  pkgconfig(libpipewire-0.3)
 BuildRequires:  pkgconfig(libsystemd)
 BuildRequires:  pkgconfig(wayland-client)
-BuildRequires:  pkgconfig(wayland-protocols)
 
 Requires:       pipewire
 # The AudioBox plug-ins, with their own interfaces in Levels Pro
