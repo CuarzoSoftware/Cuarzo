@@ -18,6 +18,7 @@ BuildRequires:  pkgconfig(cz-marco)
 BuildRequires:  pkgconfig(cz-heaven-client)
 BuildRequires:  pkgconfig(cz-services)
 BuildRequires:  pkgconfig(cz-xdgkit)
+BuildRequires:  pkgconfig(cz-asset-broker)
 BuildRequires:  pkgconfig(libsystemd)
 
 # The keyboard layouts (evdev.xml), the alert sounds

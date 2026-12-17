@@ -74,6 +74,7 @@ notifications, which it starts) (commit @COMMIT@).
 %{_bindir}/cz-screencapture
 %{_bindir}/cz-screenrecord
 %{_datadir}/applications/org.cuarzo.Screenshot.desktop
+%{_datadir}/sounds/cuarzo/
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1
