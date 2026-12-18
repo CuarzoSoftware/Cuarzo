@@ -4,8 +4,9 @@ name: Packages
 # they were last sent to the Open Build Service, which builds them for every distro of the OBS
 # project and publishes the repositories (see packaging/README.md).
 #
-# Needs the OBS_PROJECT variable (e.g. home:user:cuarzo) and the OBS_USER and OBS_PASSWORD secrets
-# (Settings > Secrets and variables > Actions).
+# Needs the OBS_PROJECT variable (home:cuarzo:testing: tested there, then released to home:cuarzo
+# with osc release) and the OBS_USER and OBS_PASSWORD secrets (Settings > Secrets and variables >
+# Actions).
 
 on:
   workflow_dispatch:

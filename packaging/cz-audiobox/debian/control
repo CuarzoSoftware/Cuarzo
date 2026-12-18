@@ -21,8 +21,8 @@ Recommends: curl
 Description: AudioBox CLAP plug-ins with user interfaces made with Kay
  AudioBox is a CLAP extension (kay-ui) that lets plug-ins show user interfaces
  made with Kay inside Cuarzo hosts such as Levels Pro, and its plug-ins: Gain,
- EQ, Comp, Sat, Verb, Limit, Delay and Piano (the Salamander Grand Piano V3,
- downloaded on first use).
+ EQ, Comp, Sat, Verb, Limit, Delay, Piano (modeled, no samples), Sampled Piano
+ (the Salamander Grand Piano V3, downloaded on first use), Drums and Synth.
 
 Package: libcz-audiobox-dev
 Section: libdevel

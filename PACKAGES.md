@@ -1,7 +1,7 @@
 # Prebuilt packages
 
 Cuarzo is packaged for Fedora, Debian, Ubuntu and Arch Linux, built by the
-[Open Build Service](https://build.opensuse.org/project/show/home:ehopperdietzel:cuarzo). Add the
+[Open Build Service](https://build.opensuse.org/project/show/home:cuarzo). Add the
 repository of your distribution, then install `cuarzo-desktop`, which installs the whole desktop:
 the compositor, the menu bar, the dock, the desktop, the app launcher, notifications, the lock
 screen, Settings, Retina (pictures and PDFs), Calendar, Contacts, Reminders, Mail, the portals, the [icon theme](ICONS.md) and
@@ -18,20 +18,22 @@ the fonts (Inter, Noto Color Emoji).
 Then log out and choose the **Cuarzo** session on the login screen.
 
 The packages are updated with every Cuarzo release, and your package manager updates them like any
-other package.
+other package. Each release is first built and tested in a separate testing repository
+([home:cuarzo:testing](https://build.opensuse.org/project/show/home:cuarzo:testing)): the packages
+you install are those exact builds, copied once they've been tested.
 
 ## Fedora
 
 ```bash
-$ sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Fedora_45/home:ehopperdietzel:cuarzo.repo
+$ sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:/cuarzo/Fedora_45/home:cuarzo.repo
 $ sudo dnf install cuarzo-desktop
 ```
 
 ## Debian, Raspberry Pi OS
 
 ```bash
-$ curl -fsSL https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Debian_13/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/cuarzo.gpg
-$ echo 'deb [signed-by=/etc/apt/keyrings/cuarzo.gpg] https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Debian_13/ /' | sudo tee /etc/apt/sources.list.d/cuarzo.list
+$ curl -fsSL https://download.opensuse.org/repositories/home:/cuarzo/Debian_13/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/cuarzo.gpg
+$ echo 'deb [signed-by=/etc/apt/keyrings/cuarzo.gpg] https://download.opensuse.org/repositories/home:/cuarzo/Debian_13/ /' | sudo tee /etc/apt/sources.list.d/cuarzo.list
 $ sudo apt update
 $ sudo apt install cuarzo-desktop
 ```
@@ -39,8 +41,8 @@ $ sudo apt install cuarzo-desktop
 ## Ubuntu
 
 ```bash
-$ curl -fsSL https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/xUbuntu_26.04/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/cuarzo.gpg
-$ echo 'deb [signed-by=/etc/apt/keyrings/cuarzo.gpg] https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/xUbuntu_26.04/ /' | sudo tee /etc/apt/sources.list.d/cuarzo.list
+$ curl -fsSL https://download.opensuse.org/repositories/home:/cuarzo/xUbuntu_26.04/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/cuarzo.gpg
+$ echo 'deb [signed-by=/etc/apt/keyrings/cuarzo.gpg] https://download.opensuse.org/repositories/home:/cuarzo/xUbuntu_26.04/ /' | sudo tee /etc/apt/sources.list.d/cuarzo.list
 $ sudo apt update
 $ sudo apt install cuarzo-desktop
 ```
@@ -50,12 +52,12 @@ $ sudo apt install cuarzo-desktop
 Import the repository's signing key, add the repository to `/etc/pacman.conf`, then install:
 
 ```bash
-$ key=$(curl -fsSL https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Arch/x86_64/home_ehopperdietzel_cuarzo_Arch.key)
+$ key=$(curl -fsSL https://download.opensuse.org/repositories/home:/cuarzo/Arch/x86_64/home_cuarzo_Arch.key)
 $ fingerprint=$(gpg --quiet --with-colons --import-options show-only --import --fingerprint <<< "$key" | awk -F: '$1 == "fpr" { print $10 }')
 $ sudo pacman-key --init
 $ sudo pacman-key --add - <<< "$key"
 $ sudo pacman-key --lsign-key "$fingerprint"
-$ printf '\n[home_ehopperdietzel_cuarzo_Arch]\nServer = https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Arch/$arch\n' | sudo tee -a /etc/pacman.conf
+$ printf '\n[home_cuarzo_Arch]\nServer = https://download.opensuse.org/repositories/home:/cuarzo/Arch/$arch\n' | sudo tee -a /etc/pacman.conf
 $ sudo pacman -Sy cuarzo-desktop
 ```
 
@@ -66,7 +68,7 @@ Not part of `cuarzo-desktop`, installed on their own (same repository):
 | Package         | What it is                                                                     |
 | --------------- | ------------------------------------------------------------------------------ |
 | `cz-levels-pro` | Levels Pro, a digital audio workstation (recommends `cz-audiobox`)             |
-| `cz-audiobox`   | The AudioBox CLAP plug-ins (ABGain, ABEQ, ABComp, ABSat, ABVerb, ABLimit, ABDelay, ABPiano, ABDrums) |
+| `cz-audiobox`   | The AudioBox CLAP plug-ins (ABGain, ABEQ, ABComp, ABSat, ABVerb, ABLimit, ABDelay, ABPiano, ABSampledPiano, ABDrums, ABSynth) |
 
 ```bash
 $ sudo dnf install cz-levels-pro   # Fedora (apt on Debian and Ubuntu, pacman -S on Arch)

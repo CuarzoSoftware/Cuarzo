@@ -15,14 +15,15 @@ BuildRequires:  pkgconfig(cz-skia)
 BuildRequires:  pkgconfig(cz-ream)
 BuildRequires:  pkgconfig(cz-kay)
 
-# AudioBox Piano downloads its samples with libcurl, or the curl command
+# AudioBox Sampled Piano and Drums download their samples with libcurl, or the curl command
 Recommends:     curl
 
 %description
 AudioBox is a CLAP extension (kay-ui) that lets plug-ins show user interfaces
 made with Kay inside Cuarzo hosts such as Levels Pro, and its plug-ins: Gain,
-EQ, Comp, Sat, Verb, Limit, Delay and Piano (the Salamander Grand Piano V3,
-downloaded on first use) (commit @COMMIT@).
+EQ, Comp, Sat, Verb, Limit, Delay, Piano (modeled, no samples), Sampled Piano
+(the Salamander Grand Piano V3, downloaded on first use), Drums and Synth
+(commit @COMMIT@).
 
 %package        devel
 Summary:        AudioBox's kay-ui CLAP extension (development files)

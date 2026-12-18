@@ -21,7 +21,7 @@ Meta packages (e.g. cuarzo-desktop) have no submodule: just their packaging/<nam
 their source too. They change when that folder does (its tree in this repo's HEAD), and their version
 is this repo's (meson.build) + the number of commits that changed the folder.
 
-Usage: obs-release.py [--project home:user:cuarzo] [--force a,b] [--dry-run] [--out DIR]
+Usage: obs-release.py [--project home:cuarzo:testing] [--force a,b] [--dry-run] [--out DIR]
 
   --dry-run  Only says what would be sent, and writes the files to --out (packaging/out). Without
              osc credentials, every project counts as changed.
