@@ -20,6 +20,11 @@ on:
         type: boolean
         default: false
 
+# Never two at once, nor while a release is copying packages (see release.yml)
+concurrency:
+  group: obs
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Send changed projects to OBS

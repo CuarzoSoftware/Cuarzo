@@ -36,13 +36,17 @@ Packages are never rebuilt for `home:cuarzo`: the binaries tested are the ones r
    ```
 
 4. Release them: their binaries (and sources) are copied to `home:cuarzo`, which publishes them.
+   Run the **Release** workflow (Actions tab), or locally:
 
    ```
-   osc release home:cuarzo:testing
+   packaging/obs-ready.py --project home:cuarzo:testing && osc release home:cuarzo:testing
    ```
 
-   Release them all, not a few: they depend on each other's exact versions. Only once the testing
-   builds are finished, or an incomplete set is copied.
+   `obs-ready.py` makes sure every build succeeded and every repository is published: otherwise an
+   incomplete set would be copied. The workflow runs it first (unless **skip_checks**).
+
+   - **packages**: only these (comma separated). Better left empty: they depend on each other's
+     exact versions.
 
 Versions are never bumped by hand: each package is `VERSION` + commit count + short hash, e.g.
 `0.1.0+git29.44894ef`.
@@ -56,6 +60,7 @@ Locally: `packaging/obs-release.py --dry-run` writes the files to `packaging/out
   `packaging/<name>/` folder is all there is. They're sent when that folder changes, versioned
   with this repo's version + the number of commits that changed it.
 - `obs-release.py`: finds what changed, makes the source tarball and fills in the files below.
+- `obs-ready.py`: whether the testing project's builds can be released (see Releasing).
 - `<project>/`, per project (`@VERSION@`, `@COMMIT@` and `@DATE@` are filled in):
   - `<project>.spec`: Fedora and openSUSE.
   - `debian/`: Debian and Ubuntu (`control`, `rules`, `*.install`...; the changelog is generated).

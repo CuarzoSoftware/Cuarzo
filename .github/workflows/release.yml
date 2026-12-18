@@ -1,0 +1,81 @@
+name: Release
+
+# Run by hand from the Actions tab, once the packages built by the Packages workflow were tested.
+# Releases them from the testing OBS project (OBS_PROJECT, home:cuarzo:testing) to the public one
+# (home:cuarzo, its release target): their binaries are copied, nothing is rebuilt (see
+# packaging/README.md). Only if every build succeeded and every repository is published, unless
+# told otherwise.
+#
+# Needs the OBS_PROJECT variable and the OBS_USER and OBS_PASSWORD secrets, like Packages.
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: 'Packages to release (comma separated; empty: all of them, which is what should be done)'
+        required: false
+        default: ''
+      skip_checks:
+        description: 'Release even if builds failed or are not published yet'
+        type: boolean
+        default: false
+
+# Never two at once, nor while packages are being sent
+concurrency:
+  group: obs
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release to the public OBS project
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install osc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y osc
+
+      - name: Configure osc
+        env:
+          OBS_USER: ${{ secrets.OBS_USER }}
+          OBS_PASSWORD: ${{ secrets.OBS_PASSWORD }}
+        run: |
+          [ -n "$OBS_USER" ] || { echo "::error::No OBS credentials (OBS_USER and OBS_PASSWORD secrets)"; exit 1; }
+          mkdir -p ~/.config/osc
+          umask 077
+          cat > ~/.config/osc/oscrc <<OSCRC
+          [general]
+          apiurl = https://api.opensuse.org
+
+          [https://api.opensuse.org]
+          user = $OBS_USER
+          pass = $OBS_PASSWORD
+          credentials_mgr_class = osc.credentials.PlaintextConfigFileCredentialsManager
+          OSCRC
+
+      - name: Check the builds
+        if: ${{ !inputs.skip_checks }}
+        env:
+          OBS_PROJECT: ${{ vars.OBS_PROJECT }}
+          PACKAGES: ${{ inputs.packages }}
+        run: python3 packaging/obs-ready.py --packages "$PACKAGES"
+
+      - name: Release
+        env:
+          OBS_PROJECT: ${{ vars.OBS_PROJECT }}
+          PACKAGES: ${{ inputs.packages }}
+        run: |
+          [ -n "$OBS_PROJECT" ] || { echo "::error::No OBS_PROJECT variable"; exit 1; }
+
+          if [ -z "$PACKAGES" ]; then
+            osc release "$OBS_PROJECT"
+            echo "Released every package of $OBS_PROJECT" >> "$GITHUB_STEP_SUMMARY"
+          else
+            for p in ${PACKAGES//,/ }; do
+              osc release "$OBS_PROJECT" "$p"
+              echo "Released $p" >> "$GITHUB_STEP_SUMMARY"
+            done
+          fi
