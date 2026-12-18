@@ -15,9 +15,11 @@ Depends: ${misc:Depends},
  cz-retina, cz-calendar, cz-contacts, cz-reminders, cz-mail,
  xdg-desktop-portal, xdg-desktop-portal-cz, xdg-desktop-portal-gtk,
  cz-qtcuarzo,
- cz-icon-theme, fonts-noto-color-emoji
+ cz-icon-theme, fonts-noto-color-emoji,
+ gammastep, ffmpegthumbnailer
 Description: The Cuarzo desktop
  Installs the whole Cuarzo desktop: the session, the Crystals compositor, the
  shell (Firmament, Shelf, Desk, Gazette, Launchpad, Doorman), System Settings, Retina
  (pictures and PDFs), Calendar, Contacts, Reminders, Mail, the portals,
- the Qt platform theme, the icon theme (WhiteSur) and an emoji font.
+ the Qt platform theme, the icon theme (WhiteSur), an emoji font, Night Shift
+ (gammastep) and video thumbnails (ffmpegthumbnailer).

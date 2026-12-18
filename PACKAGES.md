@@ -9,11 +9,11 @@ the fonts (Inter, Noto Color Emoji).
 
 | Distribution                                   | Repository      | Architectures   |
 | ---------------------------------------------- | --------------- | --------------- |
-| Fedora 42, 43, 44, 45                          | `Fedora_<N>`    | x86_64, aarch64 |
-| Debian 13 (trixie)                             | `Debian_13`     | x86_64, aarch64 |
+| Fedora 45                                       | `Fedora_45`     | x86_64, aarch64 |
+| Debian 13 (trixie)                              | `Debian_13`     | x86_64, aarch64 |
 | Raspberry Pi OS 64-bit (trixie), Raspberry Pi 5 | `Debian_13`     | aarch64         |
-| Ubuntu 26.04                                   | `xUbuntu_26.04` | x86_64, aarch64 |
-| Arch Linux                                     | `Arch`          | x86_64          |
+| Ubuntu 26.04                                    | `xUbuntu_26.04` | x86_64, aarch64 |
+| Arch Linux                                      | `Arch`          | x86_64          |
 
 Then log out and choose the **Cuarzo** session on the login screen.
 
@@ -22,10 +22,8 @@ other package.
 
 ## Fedora
 
-Replace `43` with your Fedora version:
-
 ```bash
-$ sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Fedora_43/home:ehopperdietzel:cuarzo.repo
+$ sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:/ehopperdietzel:/cuarzo/Fedora_45/home:ehopperdietzel:cuarzo.repo
 $ sudo dnf install cuarzo-desktop
 ```
 
@@ -68,7 +66,7 @@ Not part of `cuarzo-desktop`, installed on their own (same repository):
 | Package         | What it is                                                                     |
 | --------------- | ------------------------------------------------------------------------------ |
 | `cz-levels-pro` | Levels Pro, a digital audio workstation (recommends `cz-audiobox`)             |
-| `cz-audiobox`   | The AudioBox CLAP plug-ins (Gain, EQ, Comp, Sat, Verb, Limit, Delay, Piano)    |
+| `cz-audiobox`   | The AudioBox CLAP plug-ins (ABGain, ABEQ, ABComp, ABSat, ABVerb, ABLimit, ABDelay, ABPiano, ABDrums) |
 
 ```bash
 $ sudo dnf install cz-levels-pro   # Fedora (apt on Debian and Ubuntu, pacman -S on Arch)

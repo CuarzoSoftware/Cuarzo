@@ -1161,3 +1161,80 @@ div.dotgraph {
         overflow-x: auto;
     }
 }
+
+/*
+ * Phones: the top menu opens below the menu button as a panel (the menus' look of the rest of the
+ * site), the submenus inside it, indented, instead of floating over the page.
+ */
+@media screen and (max-width: 767px) {
+    #main-nav {
+        position: relative;
+        top: auto;
+        right: auto;
+        padding: 0 12px;
+        z-index: 100;
+    }
+
+    #main-nav #main-menu {
+        background: var(--cz-surface) !important;
+        border: 1px solid var(--cz-border);
+        border-radius: var(--cz-radius);
+        box-shadow: var(--cz-shadow-hover);
+        padding: 6px !important;
+        margin: 4px 0 12px;
+    }
+
+    #main-menu li {
+        float: none !important;
+        display: block;
+        border: none !important;
+    }
+
+    #main-menu a,
+    #main-menu a:focus,
+    #main-menu a:active,
+    #main-menu a.highlighted {
+        display: block;
+        padding: 10px 44px 10px 12px !important;
+        line-height: 20px !important;
+        border-radius: var(--cz-radius-small) !important;
+        color: var(--cz-text) !important;
+        background: transparent;
+    }
+
+    #main-menu a.highlighted {
+        background: var(--cz-surface-alt) !important;
+    }
+
+    /* The +/- that opens a submenu: at the end of its row, centered */
+    #main-menu a.has-submenu span.sub-arrow {
+        top: 50% !important;
+        right: 8px !important;
+        margin-top: -14px !important;
+        width: 28px !important;
+        height: 28px !important;
+        line-height: 28px !important;
+        border-radius: var(--cz-radius-small) !important;
+    }
+
+    /* Submenus: in the panel, below their item */
+    #main-menu ul {
+        position: static !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 0 4px 12px !important;
+        padding: 0 0 0 8px !important;
+        border: none !important;
+        border-left: 1px solid var(--cz-border) !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+
+    #main-menu ul a {
+        font-weight: 400;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+}

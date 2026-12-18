@@ -38,11 +38,15 @@ Requires:       cz-qtcuarzo
 # The look: the icon theme (WhiteSur) and emojis (Inter, the text font, comes with cz-kay)
 Requires:       cz-icon-theme
 Requires:       google-noto-color-emoji-fonts
+# Night Shift (Firmament runs gammastep) and videos' first frames as their icons in Desk
+Requires:       gammastep
+Requires:       ffmpegthumbnailer
 
 %description
 Installs the whole Cuarzo desktop: the session, the Crystals compositor, the
 shell (Firmament, Shelf, Desk, Gazette, Launchpad, Doorman), System Settings, the portals,
-the Qt platform theme, the icon theme (WhiteSur) and an emoji font (packaging
+the Qt platform theme, the icon theme (WhiteSur), an emoji font, Night Shift
+(gammastep) and video thumbnails (ffmpegthumbnailer) (packaging
 @COMMIT@).
 
 %prep

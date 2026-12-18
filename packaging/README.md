@@ -43,21 +43,6 @@ from meson subprojects.
 2. Add the distros to build for (the project's **Repositories** tab, or `osc meta prj -e`), e.g.:
 
    ```xml
-   <repository name="Fedora_42">
-     <path project="Fedora:42" repository="standard"/>
-     <arch>x86_64</arch>
-     <arch>aarch64</arch>
-   </repository>
-   <repository name="Fedora_43">
-     <path project="Fedora:43" repository="standard"/>
-     <arch>x86_64</arch>
-     <arch>aarch64</arch>
-   </repository>
-   <repository name="Fedora_44">
-     <path project="Fedora:44" repository="standard"/>
-     <arch>x86_64</arch>
-     <arch>aarch64</arch>
-   </repository>
    <repository name="Fedora_45">
      <path project="Fedora:45" repository="standard"/>
      <arch>x86_64</arch>
