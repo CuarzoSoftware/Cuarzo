@@ -19,6 +19,7 @@ This repository brings every project together as submodules, pinned to versions 
 
 ### Links
 
+- 🌐 [Website](https://cuarzosoftware.github.io/CuarzoSoftware/)
 - 📦 [Prebuilt packages](PACKAGES.md) (Fedora, Debian, Ubuntu, Raspberry Pi OS, Arch Linux)
 - 🛠️ [Building from source](BUILD.md)
 - 🎨 [Icon theme](ICONS.md)
