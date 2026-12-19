@@ -1,2 +1,3 @@
 usr/bin/cz-settings
 usr/share/applications/org.cuarzo.Settings.desktop
+usr/lib/*/cz-taskd/tasks/cz-settings-schedule.so

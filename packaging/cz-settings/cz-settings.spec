@@ -19,6 +19,7 @@ BuildRequires:  pkgconfig(cz-heaven-client)
 BuildRequires:  pkgconfig(cz-services)
 BuildRequires:  pkgconfig(cz-xdgkit)
 BuildRequires:  pkgconfig(cz-asset-broker)
+BuildRequires:  pkgconfig(cz-taskd)
 BuildRequires:  pkgconfig(libsystemd)
 
 # The keyboard layouts (evdev.xml), the alert sounds
@@ -27,10 +28,14 @@ Recommends:     sound-theme-freedesktop
 # The double click speed for GTK apps (gsettings, org.gnome.desktop.peripherals.mouse)
 Recommends:     gsettings-desktop-schemas
 Recommends:     /usr/bin/gsettings
+# The schedule task (dark mode, Night Shift and the wallpaper at their times)
+Requires:       cz-taskd-daemon%{?_isa}
+Recommends:     tzdata
 
 %description
 System Settings of the Cuarzo desktop: Wi-Fi, displays, sound, keyboard, mouse
-and trackpad (commit @COMMIT@).
+and trackpad, appearance and wallpaper (commit @COMMIT@). Its schedule task, run
+by cz-taskd, switches dark mode, Night Shift and the wallpaper at their times.
 
 %prep
 %autosetup -p1
@@ -44,6 +49,7 @@ and trackpad (commit @COMMIT@).
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/org.cuarzo.Settings.desktop
+%{_libdir}/cz-taskd/tasks/cz-settings-schedule.so
 
 %files
 %license LICENSE

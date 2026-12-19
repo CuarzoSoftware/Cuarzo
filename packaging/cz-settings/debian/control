@@ -16,14 +16,16 @@ Build-Depends: debhelper-compat (= 13),
  libcz-services-dev,
  libcz-xdgkit-dev,
  libcz-asset-broker-dev,
+ libcz-taskd-dev,
  libsystemd-dev
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Settings
 
 Package: cz-settings
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
-Recommends: xkb-data, sound-theme-freedesktop, gsettings-desktop-schemas, libglib2.0-bin
+Depends: ${shlibs:Depends}, ${misc:Depends}, cz-taskd
+Recommends: tzdata, xkb-data, sound-theme-freedesktop, gsettings-desktop-schemas, libglib2.0-bin
 Description: The Cuarzo desktop's System Settings
  System Settings of the Cuarzo desktop: Wi-Fi, displays, sound, keyboard, mouse
- and trackpad.
+ and trackpad, appearance and wallpaper. Its schedule task, run by cz-taskd,
+ switches dark mode, Night Shift and the wallpaper at their times.
