@@ -49,13 +49,13 @@ by cz-taskd, switches dark mode, Night Shift and the wallpaper at their times.
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/org.cuarzo.Settings.desktop
-%{_libdir}/cz-taskd/tasks/cz-settings-schedule.so
 
 %files
 %license LICENSE
 %doc README.md
 %{_bindir}/cz-settings
 %{_datadir}/applications/org.cuarzo.Settings.desktop
+%{_libdir}/cz-taskd/tasks/cz-settings-schedule.so
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1

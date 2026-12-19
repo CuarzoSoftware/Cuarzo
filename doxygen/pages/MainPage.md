@@ -27,64 +27,6 @@
 <div class="cz-card cz-green"><div class="cz-card-title">@ref module_taskd</div><div class="cz-card-text">Background tasks of apps, run by the cz-taskd daemon even while the apps are closed.</div><span class="cz-pkg">cz-taskd</span></div>
 </div>
 
-## Architecture
-
-Each module depends only on the modules below it. Compositors are built with
-@ref module_louvre, applications with @ref module_marco and @ref module_kay.
-
-@dot
-digraph modules {
-    rankdir=BT;
-    bgcolor="transparent";
-    node [shape=box, style="rounded,filled", fillcolor="#eef2fb", color="#3c64b4", fontname="Helvetica", fontsize=11, margin="0.25,0.08"];
-    edge [color="#8a94a6", arrowsize=0.7];
-
-    skia   [label="Skia", fillcolor="#f2f2f2", color="#a0a0a0", URL="https://skia.org"];
-    core   [label="Core",        URL="\ref module_core"];
-    ream   [label="Ream",        URL="\ref module_ream"];
-    srm    [label="SRM",         URL="\ref module_srm"];
-    louvre [label="Louvre",      URL="\ref module_louvre"];
-    xdg    [label="XDGKit",      URL="\ref module_xdgkit"];
-    svc    [label="Services",    URL="\ref module_services"];
-    ab     [label="AssetBroker", URL="\ref module_asset_broker"];
-    kay    [label="Kay",         URL="\ref module_kay"];
-    marco  [label="Marco",       URL="\ref module_marco"];
-    heaven [label="Heaven",      URL="\ref module_heaven"];
-    taskd  [label="Taskd",       URL="\ref module_taskd"];
-
-    core -> skia;
-    ream -> core;
-    srm -> ream;
-    louvre -> srm;
-    xdg -> core;
-    svc -> core;
-    ab -> ream; ab -> xdg;
-    kay -> ab;
-    marco -> kay; marco -> xdg;
-    heaven -> core;
-    taskd -> core;
-
-    { rank=same; louvre; marco; heaven; }
-}
-@enddot
-
-## Built with Cuarzo
-
-The Cuarzo desktop is made of these projects, built and installed together with the framework
-(see @ref building_page):
-
-| Project | What it is | Built with |
-|---------|------------|------------|
-| [Crystals](https://github.com/CuarzoSoftware/Crystals) | Wayland compositor | @ref module_louvre |
-| [Desk](https://github.com/CuarzoSoftware/Desk) | Desktop background and icons | @ref module_marco |
-| [Shelf](https://github.com/CuarzoSoftware/Shelf) | Dock | @ref module_marco |
-| [Firmament](https://github.com/CuarzoSoftware/Firmament) | Global menu bar and control panel | @ref module_marco, @ref module_heaven, @ref module_services |
-| [Doorman](https://github.com/CuarzoSoftware/Doorman) | Lock screen | @ref module_marco |
-| [Settings](https://github.com/CuarzoSoftware/Settings) | System Settings app | @ref module_marco, @ref module_services |
-| [Gazette](https://github.com/CuarzoSoftware/Gazette) | Notifications: banners and notification center | @ref module_marco, @ref module_services |
-| [xdg-desktop-portal-cz](https://github.com/CuarzoSoftware/xdg-desktop-portal-cz) | xdg-desktop-portal backend (screen casting) | @ref module_core |
-| [QtCuarzo](https://github.com/CuarzoSoftware/QtCuarzo) | Qt platform theme (global menus, theme) | @ref module_heaven |
-
 ## Using the libraries
 
 Each library installs a pkg-config file and its headers under `<prefix>/include/CZ`. Headers
