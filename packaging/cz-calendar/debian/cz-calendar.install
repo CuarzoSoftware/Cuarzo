@@ -1,3 +1,4 @@
 usr/bin/cz-calendar
 usr/share/applications/org.cuarzo.Calendar.desktop
 usr/lib/*/cz-taskd/tasks/cz-calendar-alerts.so
+usr/lib/*/cz-asset-broker/icon-plugins/org.cuarzo.Calendar.so

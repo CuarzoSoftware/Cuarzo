@@ -15,6 +15,7 @@ Build-Depends: debhelper-compat (= 13),
  libcz-heaven-dev,
  libcz-services-dev,
  libcz-taskd-dev,
+ libcz-asset-broker-dev,
  libsystemd-dev
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Calendar
