@@ -48,15 +48,14 @@ Packages are never rebuilt for `home:cuarzo`: the binaries tested are the ones r
    - **packages**: only these (comma separated). Better left empty: they depend on each other's
      exact versions.
 
-Versions are never bumped by hand: each package is `VERSION` + commit count + short hash, e.g.
-`0.1.0+git29.44894ef`.
+Versions are never bumped by hand: each package is `VERSION` + commit count + short hash + send
+number, e.g. `0.1.0+git29.44894ef.3`.
 
-OBS adds its build counter to the RPM Release and the Debian version, so a package rebuilt for a
-changed dependency gets a new version there. Arch's `pkgrel` is instead the number of commits that
-changed `packaging/<name>`, filled in by `obs-release.py`: OBS leaves it as is, so a rebuild keeps
-its version and pacman doesn't update it. When an Arch package must reach users again from the same
-commit (e.g. rebuilt for a library's new soname), commit a change to its packaging folder and send
-it with **force**.
+The number of the send comes last (the OBS package's source revision it makes), e.g.
+`0.1.0+git29.44894ef.3`: a package sent again from the same commit is newer, so package managers
+update it. OBS adds its build counter to the RPM Release and the Debian version, but not to Arch's
+`pkgrel`: there a package OBS rebuilt by itself (e.g. for a library's new soname) keeps its version,
+and pacman doesn't update it. Send it again with **force**.
 
 Locally: `packaging/obs-release.py --dry-run` writes the files to `packaging/out/`.
 

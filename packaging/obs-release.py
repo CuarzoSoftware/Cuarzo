@@ -6,8 +6,10 @@ every distro of the OBS project (Fedora, Debian, Ubuntu, Arch...).
 A project changed if the commit this repo pins (its submodule) isn't the one its OBS package was
 last sent from (the cz-revision.txt file of the OBS package). For each one:
 
-  - The version is VERSION (or meson.build's) + the commit count + the short hash, e.g.
-    0.1.0+git29.44894ef: nothing has to be bumped by hand.
+  - The version is VERSION (or meson.build's) + the commit count + the short hash + the number of
+    this send (the OBS package's source revision it makes), e.g. 0.1.0+git29.44894ef.3: nothing has
+    to be bumped by hand, and a project sent again from the same commit (--force) is newer, so
+    package managers update it (e.g. to get a build against a dependency's new soname).
   - The source tarball is made from that commit (git archive).
   - The packaging files in packaging/<project>/ are filled in: <project>.spec (Fedora,
     openSUSE), debian/ (Debian, Ubuntu: OBS's debtransform, see make_debian()) and PKGBUILD (Arch).
@@ -19,7 +21,7 @@ Projects are handled in the order of packaging/packages (dependencies first).
 
 Meta packages (e.g. cuarzo-desktop) have no submodule: just their packaging/<name>/ folder, which is
 their source too. They change when that folder does (its tree in this repo's HEAD), and their version
-is this repo's (meson.build) + the number of commits that changed the folder.
+is this repo's (meson.build) + the number of commits that changed the folder (+ the send number).
 
 Usage: obs-release.py [--project home:cuarzo:testing] [--force a,b] [--dry-run] [--out DIR]
 
@@ -182,13 +184,7 @@ def make_files(name, path, commit, version, out):
         (out / f'{name}.spec').write_text(fill((src / f'{name}.spec').read_text(), values))
 
     if (src / 'PKGBUILD').exists():
-        # pkgrel: the commits that changed packaging/<name>. OBS adds its build counter to the RPM
-        # Release and the Debian version, but leaves pkgrel as is: a package rebuilt from the same
-        # commit (e.g. for a dependency's new soname) would keep its version, and pacman wouldn't
-        # update it. A packaging commit makes the next one newer
-        pkgbuild = fill((src / 'PKGBUILD').read_text(), values)
-        pkgbuild = re.sub(r'^pkgrel=.*$', f'pkgrel={packaging_commits(name)}', pkgbuild, count=1, flags=re.M)
-        (out / 'PKGBUILD').write_text(pkgbuild)
+        (out / 'PKGBUILD').write_text(fill((src / 'PKGBUILD').read_text(), values))
 
     if (src / 'debian').is_dir():
         make_debian(src / 'debian', out, name, version, commit)
@@ -199,6 +195,21 @@ def make_files(name, path, commit, version, out):
             shutil.copy2(extra, out / extra.name)
 
     (out / REVISION_FILE).write_text(commit + '\n')
+
+
+def obs_send(project, name):
+    """
+    The number of this send of @name: the OBS package's source revision it makes (1 for a package not
+    there yet, 0 without OBS, e.g. a dry run without credentials).
+    """
+    if not project or shutil.which('osc') is None:
+        return 0
+    result = subprocess.run(['osc', 'api', f'/source/{project}/{name}'],
+                            text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    if result.returncode != 0:
+        return 1
+    match = re.search(r'<directory[^>]*\brev="(\d+)"', result.stdout)
+    return int(match.group(1)) + 1 if match else 1
 
 
 def obs_revision(project, name):
@@ -275,7 +286,10 @@ def main():
             continue
 
         path = ROOT if meta else checkout(name, commit)
-        version = meta_version(name, commit) if meta else version_of(path, commit)
+        # The number of this send last: a package sent again from the same commit (e.g. forced, to be
+        # built against a dependency's new version) is newer, so package managers update it. OBS adds its
+        # build counter to the RPM Release and the Debian version, but leaves Arch's pkgrel as is
+        version = f'{meta_version(name, commit) if meta else version_of(path, commit)}.{obs_send(args.project, name)}'
         print(f'{name}: {released[:7] if released else "never sent"} → {commit[:7]} ({version})')
 
         with tempfile.TemporaryDirectory() as tmp:
