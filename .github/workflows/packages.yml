@@ -15,6 +15,10 @@ on:
         description: 'Projects to send even if unchanged (comma separated, or "all")'
         required: false
         default: ''
+      changed:
+        description: 'Also send every project with new commits (off: only the forced ones)'
+        type: boolean
+        default: true
       dry_run:
         description: 'Only show what would be sent (the files are attached to the run)'
         type: boolean
@@ -62,6 +66,7 @@ jobs:
         env:
           OBS_PROJECT: ${{ vars.OBS_PROJECT }}
           FORCE: ${{ inputs.force }}
+          SEND_CHANGED: ${{ inputs.changed }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: python3 packaging/obs-release.py
 

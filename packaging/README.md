@@ -20,6 +20,8 @@ Packages are never rebuilt for `home:cuarzo`: the binaries tested are the ones r
    package was last sent from. OBS builds them, and rebuilds what depends on them.
 
    - **force**: projects to send even if unchanged (`cz-kay,cz-desk`, or `all`).
+   - **changed**: also send every other project with new commits (on by default). Off, only the
+     **force** projects are sent, e.g. to rebuild a single package.
    - **dry_run**: only lists what would be sent, and attaches the generated files to the run.
 
 2. Wait until every build succeeded and the repositories are published:

@@ -23,7 +23,10 @@ Meta packages (e.g. cuarzo-desktop) have no submodule: just their packaging/<nam
 their source too. They change when that folder does (its tree in this repo's HEAD), and their version
 is this repo's (meson.build) + the number of commits that changed the folder (+ the send number).
 
-Usage: obs-release.py [--project home:cuarzo:testing] [--force a,b] [--dry-run] [--out DIR]
+Usage: obs-release.py [--project home:cuarzo:testing] [--force a,b] [--only-forced] [--dry-run] [--out DIR]
+
+  --only-forced  Sends only the --force projects, not the others that changed (e.g. to rebuild a
+                 single package).
 
   --dry-run  Only says what would be sent, and writes the files to --out (packaging/out). Without
              osc credentials, every project counts as changed.
@@ -250,6 +253,8 @@ def main():
     parser.add_argument('--project', default=os.environ.get('OBS_PROJECT', ''))
     parser.add_argument('--force', default=os.environ.get('FORCE', ''),
                         help='projects sent even if unchanged (comma separated, or "all")')
+    parser.add_argument('--only-forced', action='store_true', default=os.environ.get('SEND_CHANGED') == 'false',
+                        help='send only the --force projects, not the others that changed')
     parser.add_argument('--dry-run', action='store_true', default=os.environ.get('DRY_RUN') == 'true')
     parser.add_argument('--out', default=str(PACKAGING / 'out'))
     args = parser.parse_args()
@@ -258,6 +263,13 @@ def main():
         sys.exit('No OBS project (--project or OBS_PROJECT)')
 
     forced = {p.strip() for p in args.force.split(',') if p.strip()}
+
+    # A misspelled name would otherwise send nothing, silently
+    if unknown := forced - set(packages()) - {'all'}:
+        sys.exit('Unknown projects in --force: ' + ', '.join(sorted(unknown)))
+
+    if args.only_forced and not forced:
+        sys.exit('--only-forced without --force: nothing to send')
     have_osc = bool(args.project) and shutil.which('osc') is not None
     out_root = Path(args.out)
 
@@ -267,6 +279,9 @@ def main():
     sent, unchanged = [], []
 
     for name in packages():
+        if args.only_forced and name not in forced and 'all' not in forced:
+            continue
+
         meta = is_meta(name)
         commit = meta_tree(name) if meta else pinned_commit(name)
 
