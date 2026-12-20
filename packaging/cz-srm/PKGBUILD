@@ -6,8 +6,10 @@ pkgdesc="Cuarzo C++ library for building DRM/KMS applications"
 arch=(x86_64 aarch64)
 url="https://github.com/CuarzoSoftware/SRM"
 license=(LGPL-2.1-only)
-depends=(cz-core cz-ream systemd-libs libdrm mesa libdisplay-info)
-makedepends=(meson ninja)
+# libdisplay-info by its soname: makepkg records the one linked (e.g. libdisplay-info.so=3-64), so
+# pacman holds back an upgrade to a new soname until this package is rebuilt against it
+depends=(cz-core cz-ream systemd-libs libdrm mesa libdisplay-info.so)
+makedepends=(meson ninja libdisplay-info)
 source=("$pkgname-$pkgver.tar.xz")
 sha256sums=(SKIP)
 

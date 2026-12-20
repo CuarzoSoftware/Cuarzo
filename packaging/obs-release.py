@@ -77,9 +77,13 @@ def meta_tree(name):
     return run('git', 'rev-parse', '--verify', '--quiet', f'HEAD:packaging/{name}', cwd=ROOT, check=False) or None
 
 
+def packaging_commits(name):
+    """The commits of this repo that changed packaging/<name>."""
+    return run('git', 'rev-list', '--count', 'HEAD', '--', f'packaging/{name}', cwd=ROOT)
+
+
 def meta_version(name, tree):
-    count = run('git', 'rev-list', '--count', 'HEAD', '--', f'packaging/{name}', cwd=ROOT)
-    return f'{base_version(ROOT, "HEAD")}+git{count}.{tree[:7]}'
+    return f'{base_version(ROOT, "HEAD")}+git{packaging_commits(name)}.{tree[:7]}'
 
 
 def checkout(name, commit):
@@ -178,7 +182,13 @@ def make_files(name, path, commit, version, out):
         (out / f'{name}.spec').write_text(fill((src / f'{name}.spec').read_text(), values))
 
     if (src / 'PKGBUILD').exists():
-        (out / 'PKGBUILD').write_text(fill((src / 'PKGBUILD').read_text(), values))
+        # pkgrel: the commits that changed packaging/<name>. OBS adds its build counter to the RPM
+        # Release and the Debian version, but leaves pkgrel as is: a package rebuilt from the same
+        # commit (e.g. for a dependency's new soname) would keep its version, and pacman wouldn't
+        # update it. A packaging commit makes the next one newer
+        pkgbuild = fill((src / 'PKGBUILD').read_text(), values)
+        pkgbuild = re.sub(r'^pkgrel=.*$', f'pkgrel={packaging_commits(name)}', pkgbuild, count=1, flags=re.M)
+        (out / 'PKGBUILD').write_text(pkgbuild)
 
     if (src / 'debian').is_dir():
         make_debian(src / 'debian', out, name, version, commit)
