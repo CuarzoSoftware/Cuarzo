@@ -49,6 +49,7 @@ dialogs (the file chooser portal) (commit @COMMIT@).
 %{_userunitdir}/cz-desk.service
 %{_datadir}/cz-desk
 %{_datadir}/xdg-desktop-portal/portals/cz-desk.portal
+%{_datadir}/applications/org.cuarzo.Desk.desktop
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1

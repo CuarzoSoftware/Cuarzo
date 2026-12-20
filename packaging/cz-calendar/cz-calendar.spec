@@ -18,6 +18,7 @@ BuildRequires:  pkgconfig(cz-marco)
 BuildRequires:  pkgconfig(cz-heaven-client)
 BuildRequires:  pkgconfig(cz-services)
 BuildRequires:  pkgconfig(cz-taskd)
+BuildRequires:  pkgconfig(cz-asset-broker)
 BuildRequires:  pkgconfig(libsystemd)
 
 # Its alerts task (cz-calendar-alerts) is loaded by the daemon
@@ -54,6 +55,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.cuarzo.Calendar.d
 %{_bindir}/cz-calendar
 %{_datadir}/applications/org.cuarzo.Calendar.desktop
 %{_libdir}/cz-taskd/tasks/cz-calendar-alerts.so
+%{_libdir}/cz-asset-broker/icon-plugins/org.cuarzo.Calendar.so
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1

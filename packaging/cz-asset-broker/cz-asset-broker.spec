@@ -55,6 +55,8 @@ them as DMA-bufs. Started by systemd on the first connection (socket activation)
 %files
 %license LICENSE
 %{_libdir}/libcz-asset-broker.so.%{somajor}*
+%dir %{_libdir}/cz-asset-broker
+%dir %{_libdir}/cz-asset-broker/icon-plugins
 
 %files devel
 %doc README.md
