@@ -14,6 +14,7 @@
     <tab type="usergroup" visible="yes" title="Guides" url="@ref building_page">
       <tab type="user" visible="yes" title="Building" url="@ref building_page"/>
       <tab type="user" visible="yes" title="Environment Variables" url="@ref environment_page"/>
+      <tab type="user" visible="yes" title="Troubleshooting" url="@ref troubleshooting_page"/>
       <tab type="user" visible="yes" title="Ream: Abstraction" url="@ref abstraction_page"/>
       <tab type="user" visible="yes" title="Kay: Core Components" url="@ref core_components_page"/>
       <tab type="user" visible="yes" title="Kay: Creating Components" url="@ref creating_components_page"/>

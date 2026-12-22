@@ -163,6 +163,53 @@
         }
     }
 
+    // Troubleshooting: filters the list of questions as you type. A question matches if its title
+    // or the text of its page has every word typed. The pages' text is fetched once; where it
+    // can't be (e.g. opened from file://), only the titles are searched
+    function setupFaqSearch() {
+        var input = document.getElementById('cz-faq-search');
+        if (!input)
+            return;
+
+        var list = document.querySelector('div.contents ul');
+        if (!list)
+            return;
+
+        var empty = document.getElementById('cz-faq-empty');
+        var items = Array.prototype.map.call(list.children, function (li) {
+            var link = li.querySelector('a');
+            var item = { li: li, text: li.textContent.toLowerCase() };
+            if (link && window.fetch)
+                fetch(link.href)
+                    .then(function (r) { return r.ok ? r.text() : ''; })
+                    .then(function (html) {
+                        var contents = new DOMParser().parseFromString(html, 'text/html')
+                            .querySelector('div.contents');
+                        if (contents)
+                            item.text += ' ' + contents.textContent.toLowerCase();
+                        filter();
+                    })
+                    .catch(function () {});
+            return item;
+        });
+
+        function filter() {
+            var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+            var shown = 0;
+            items.forEach(function (item) {
+                var match = words.every(function (w) { return item.text.indexOf(w) !== -1; });
+                item.li.hidden = !match;
+                if (match)
+                    shown++;
+            });
+            if (empty)
+                empty.hidden = shown > 0;
+        }
+
+        input.addEventListener('input', filter);
+        input.focus();
+    }
+
     function run() {
         if (document.querySelector('.cz-hero'))
             document.body.classList.add('cz-home');
@@ -171,6 +218,7 @@
         removeMoreLinks();
         markKindCells();
         fixInheritedDescriptions();
+        setupFaqSearch();
     }
 
     if (document.readyState === 'loading')

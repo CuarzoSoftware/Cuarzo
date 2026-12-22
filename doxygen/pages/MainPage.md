@@ -47,4 +47,4 @@ $ g++ -std=c++20 main.cpp $(pkg-config --cflags --libs cz-marco) -o my-app
 ```
 
 See @ref building_page to build and install the framework, and @ref environment_page for the
-environment variables the libraries read.
+environment variables the libraries read. If something doesn't work, see @ref troubleshooting_page.

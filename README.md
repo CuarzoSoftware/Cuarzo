@@ -23,6 +23,7 @@ This repository brings every project together as submodules, pinned to versions 
 - 📦 [Prebuilt packages](PACKAGES.md) (Fedora, Debian, Ubuntu, Raspberry Pi OS, Arch Linux)
 - 🛠️ [Building from source](BUILD.md)
 - 🎨 [Icon theme](ICONS.md)
+- 🩺 [Troubleshooting](https://cuarzosoftware.github.io/Cuarzo/troubleshooting_page.html)
 - 📖 [C++ API Documentation](https://cuarzosoftware.github.io/Cuarzo/)
 - 🧩 [Modules](https://cuarzosoftware.github.io/Cuarzo/topics.html)
 - 🧭 [Guides](https://cuarzosoftware.github.io/Cuarzo/pages.html)
