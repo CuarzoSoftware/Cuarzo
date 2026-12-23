@@ -100,16 +100,19 @@ file and sent with `osc meta prj <project> -F <file>`; it can also be edited in 
      <person userid="cuarzo" role="maintainer"/>
      <build><disable/></build>
      <repository name="Fedora_45">
-       <path project="Fedora:45" repository="standard"/>
+       <path project="Fedora:45" repository="update"/>
        <arch>x86_64</arch>
        <arch>aarch64</arch>
      </repository>
      <repository name="Debian_13">
-       <path project="Debian:13" repository="standard"/>
+       <path project="Debian:13" repository="security"/>
+       <path project="Debian:13" repository="update"/>
        <arch>x86_64</arch>
        <arch>aarch64</arch>
      </repository>
      <repository name="xUbuntu_26.04">
+       <path project="Ubuntu:26.04" repository="universe-update"/>
+       <path project="Ubuntu:26.04" repository="update"/>
        <path project="Ubuntu:26.04" repository="universe"/>
        <arch>x86_64</arch>
        <arch>aarch64</arch>
