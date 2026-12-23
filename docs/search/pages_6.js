@@ -1,0 +1,4 @@
+var searchData=
+[
+  ['or_20doesn_20t_20work_0',['Wi-Fi doesn&apos;t show up or doesn&apos;t work',['../troubleshooting_wifi_page.html',1,'troubleshooting_page']]]
+];
