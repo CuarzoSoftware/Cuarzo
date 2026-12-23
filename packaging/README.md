@@ -131,18 +131,21 @@ file and sent with `osc meta prj <project> -F <file>`; it can also be edited in 
      <person userid="cuarzo" role="maintainer"/>
      <repository name="Fedora_45">
        <releasetarget project="home:cuarzo" repository="Fedora_45" trigger="manual"/>
-       <path project="Fedora:45" repository="standard"/>
+       <path project="Fedora:45" repository="update"/>
        <arch>x86_64</arch>
        <arch>aarch64</arch>
      </repository>
      <repository name="Debian_13">
        <releasetarget project="home:cuarzo" repository="Debian_13" trigger="manual"/>
-       <path project="Debian:13" repository="standard"/>
+       <path project="Debian:13" repository="security"/>
+       <path project="Debian:13" repository="update"/>
        <arch>x86_64</arch>
        <arch>aarch64</arch>
      </repository>
      <repository name="xUbuntu_26.04">
        <releasetarget project="home:cuarzo" repository="xUbuntu_26.04" trigger="manual"/>
+       <path project="Ubuntu:26.04" repository="universe-update"/>
+       <path project="Ubuntu:26.04" repository="update"/>
        <path project="Ubuntu:26.04" repository="universe"/>
        <arch>x86_64</arch>
        <arch>aarch64</arch>
@@ -154,6 +157,14 @@ file and sent with `osc meta prj <project> -F <file>`; it can also be edited in 
      </repository>
    </project>
    ```
+
+   The packages are built against each distro's updates (`update`, plus `security` on Debian and
+   `universe-update` on Ubuntu, which also needs `universe` listed: OBS doesn't find it through
+   `universe-update`), the libraries users have: cz-qtcuarzo uses Qt's private API, so it only
+   installs with the Qt minor version it was built against. Built against the release alone, it
+   required Fedora 45's Qt 6.11 while its updates had Qt 6.12, and wasn't rebuilt when they changed.
+   Now OBS rebuilds it when an update changes Qt, but `home:cuarzo` only gets it when it's released:
+   release after a Qt update.
 
    Debian 12 is too old: cz-ream needs gbm >= 23.2.1 (Mesa 23.2), Debian 12 has Mesa 22.3.
 
