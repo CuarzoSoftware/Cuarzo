@@ -1,0 +1,14 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: vala-panel-appmenu
+Upstream-Contact: Konstantin Pugin <ria.freelander@gmail.com>
+Source: https://github.com/CuarzoSoftware/vala-panel-appmenu
+Comment: A fork of https://gitlab.com/vala-panel-project/vala-panel-appmenu
+
+Files: *
+Copyright: 2011-2013 Canonical Ltd.
+           2013-2018 Allison Lortie <desrt@desrt.ca>
+           2015-2026 Konstantin Pugin <ria.freelander@gmail.com>
+           2026 Christian Hergert <christian@sourceandstack.com>
+           2026 Cuarzo Software
+License: LGPL-3+
+ See /usr/share/common-licenses/LGPL-3.

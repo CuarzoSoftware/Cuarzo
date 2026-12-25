@@ -14,6 +14,7 @@ firmament_op    = get_option('with_firmament')
 shelf_op        = get_option('with_shelf')
 desk_op         = get_option('with_desk')
 qtcuarzo_op     = get_option('with_qtcuarzo')
+appmenu_op      = get_option('with_appmenu')
 portal_op       = get_option('with_portal')
 doorman_op      = get_option('with_doorman')
 settings_op     = get_option('with_settings')
@@ -115,6 +116,10 @@ endif
 
 if qtcuarzo_op
     cz_qtcuarzo_proj = subproject('cz-qtcuarzo')
+endif
+
+if appmenu_op
+    cz_appmenu_proj  = subproject('cz-appmenu')
 endif
 
 if portal_op

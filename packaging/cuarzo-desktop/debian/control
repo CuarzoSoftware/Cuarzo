@@ -14,7 +14,7 @@ Depends: ${misc:Depends},
  cz-asset-broker, cz-xdgkit-tools,
  cz-retina, cz-calendar, cz-contacts, cz-reminders, cz-mail,
  xdg-desktop-portal, xdg-desktop-portal-cz, xdg-desktop-portal-gtk,
- cz-qtcuarzo,
+ cz-qtcuarzo, cz-appmenu,
  cz-icon-theme, fonts-noto-color-emoji,
  gammastep, ffmpegthumbnailer
 Description: The Cuarzo desktop

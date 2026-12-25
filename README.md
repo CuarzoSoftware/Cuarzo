@@ -60,3 +60,4 @@ This repository brings every project together as submodules, pinned to versions 
 - 🔌 [AudioBox](https://github.com/CuarzoSoftware/AudioBox) (CLAP extension for plug-in user interfaces made with Kay, and its plug-ins: Gain)
 - 🚀 [xdg-desktop-portal-cz](https://github.com/CuarzoSoftware/xdg-desktop-portal-cz) (xdg-desktop-portal backend)
 - 🚀 [QtCuarzo](https://github.com/CuarzoSoftware/QtCuarzo) (Qt platform theme)
+- 🚀 [cz-appmenu](https://github.com/CuarzoSoftware/vala-panel-appmenu) (GTK module for the global menu bar, a fork of [vala-panel-appmenu](https://gitlab.com/vala-panel-project/vala-panel-appmenu))

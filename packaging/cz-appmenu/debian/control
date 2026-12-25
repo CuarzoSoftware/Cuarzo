@@ -1,0 +1,27 @@
+Source: cz-appmenu
+Section: x11
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build,
+ pkgconf,
+ gcc,
+ libglib2.0-dev,
+ libgdk-pixbuf-2.0-dev,
+ libgtk-3-dev,
+ libgtk-4-dev,
+ libwayland-dev,
+ libwayland-bin,
+ wayland-protocols
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/vala-panel-appmenu
+
+Package: cz-appmenu
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, libdbusmenu-glib4, libdbusmenu-gtk3-4
+Description: GTK apps' menus in the global menu bar of the Cuarzo desktop
+ Shows the menus of other apps in the global menu bar of the Cuarzo desktop
+ (Heaven): a module for GTK 3 and GTK 4 apps, a fork of appmenu-gtk-module, and
+ the libraries Electron and Firefox need, which they load if they're installed.
+ It's only loaded in Cuarzo sessions.

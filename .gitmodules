@@ -91,3 +91,6 @@
 [submodule "subprojects/cz-mail"]
 	path = subprojects/cz-mail
 	url = https://github.com/CuarzoSoftware/Mail.git
+[submodule "subprojects/cz-appmenu"]
+	path = subprojects/cz-appmenu
+	url = https://github.com/CuarzoSoftware/vala-panel-appmenu

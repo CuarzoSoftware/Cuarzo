@@ -78,6 +78,11 @@ option('with_qtcuarzo',
        value : true,
        description : 'Enable building QtCuarzo (Qt platform theme plugin: global menus, theme)')
 
+option('with_appmenu',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building cz-appmenu (GTK module: GTK 3 and GTK 4 apps in the global menu bar; needs GTK)')
+
 option('with_portal',
        type : 'boolean',
        value : true,

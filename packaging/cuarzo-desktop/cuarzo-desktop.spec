@@ -35,6 +35,8 @@ Requires:       xdg-desktop-portal-cz
 Requires:       xdg-desktop-portal-gtk
 # Qt apps (QT_QPA_PLATFORMTHEME=cuarzo, set by the session)
 Requires:       cz-qtcuarzo
+# GTK, Electron and Firefox apps' menus in the bar
+Requires:       cz-appmenu
 # The look: the icon theme (WhiteSur) and emojis (Inter, the text font, comes with cz-kay)
 Requires:       cz-icon-theme
 Requires:       google-noto-color-emoji-fonts

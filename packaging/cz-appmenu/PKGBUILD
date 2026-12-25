@@ -1,0 +1,23 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-appmenu
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="GTK apps' menus in the global menu bar of the Cuarzo desktop"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/vala-panel-appmenu"
+license=(LGPL-3.0-or-later)
+# libdbusmenu isn't used by the module: Electron and Firefox load it, if it's installed, to export
+# their menus
+depends=(glib2 gdk-pixbuf2 gtk3 gtk4 wayland libdbusmenu-glib libdbusmenu-gtk3)
+makedepends=(meson ninja glib2-devel wayland-protocols)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}
