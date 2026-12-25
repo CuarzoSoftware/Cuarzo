@@ -140,7 +140,7 @@ Wayland clients (through @ref module_marco) or in compositors.
   @ref CZ::AKRenderable "AKRenderable" draws directly, @ref CZ::AKBakeable "AKBakeable" draws into a cached image and @ref CZ::AKSubScene "AKSubScene"
   renders its children into its own image.
 - Ready to use components: buttons (@ref CZ::AKButton "AKButton", @ref CZ::AKIconButton "AKIconButton"), drop-down lists (@ref CZ::AKPopUpButton "AKPopUpButton"), switches
-  (@ref CZ::AKSwitch "AKSwitch"), check boxes (@ref CZ::AKCheckBox "AKCheckBox"), segmented controls
+  (@ref CZ::AKSwitch "AKSwitch"), check boxes (@ref CZ::AKCheckBox "AKCheckBox"), radio buttons (@ref CZ::AKRadioButton "AKRadioButton"), segmented controls
   (@ref CZ::AKSegmentedControl "AKSegmentedControl"), sliders (@ref CZ::AKSlider "AKSlider"), knobs
   (@ref CZ::AKKnob "AKKnob"), number fields with a stepper (@ref CZ::AKNumberField "AKNumberField"), audio meters
   (@ref CZ::AKLevelMeter "AKLevelMeter"), level meters
@@ -218,7 +218,7 @@ database and the trash.
 
 - @ref CZ::XDGKit "XDGKit" is the entry point; @ref CZ::XDGIconThemeManager "XDGIconThemeManager" finds a @ref CZ::XDGIcon "XDGIcon" by name, size,
   scale and theme.
-- @ref CZ::XDGDesktopEntry "XDGDesktopEntry", @ref CZ::XDGMimeDatabase "XDGMimeDatabase" and @ref CZ::XDGTrash "XDGTrash".
+- @ref CZ::XDGDesktopEntry "XDGDesktopEntry", @ref CZ::XDGMimeDatabase "XDGMimeDatabase", @ref CZ::XDGTerminal "XDGTerminal" and @ref CZ::XDGTrash "XDGTrash".
 - Helper functions in the @ref CZ::XDGUtils "XDGUtils" namespace.
 */
 
