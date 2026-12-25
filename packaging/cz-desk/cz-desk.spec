@@ -18,6 +18,7 @@ BuildRequires:  pkgconfig(cz-marco)
 BuildRequires:  pkgconfig(cz-xdgkit)
 BuildRequires:  pkgconfig(cz-asset-broker)
 BuildRequires:  pkgconfig(cz-heaven-client)
+BuildRequires:  pkgconfig(libarchive)
 
 # Opening files with other apps; files of other disks to their trash
 Recommends:     xdg-utils
@@ -50,6 +51,7 @@ dialogs (the file chooser portal) (commit @COMMIT@).
 %{_datadir}/cz-desk
 %{_datadir}/xdg-desktop-portal/portals/cz-desk.portal
 %{_datadir}/applications/org.cuarzo.Desk.desktop
+%{_datadir}/applications/org.cuarzo.ArchiveUtility.desktop
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1

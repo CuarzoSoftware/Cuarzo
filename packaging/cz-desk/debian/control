@@ -14,7 +14,8 @@ Build-Depends: debhelper-compat (= 13),
  libcz-marco-dev,
  libcz-xdgkit-dev,
  libcz-asset-broker-dev,
- libcz-heaven-dev
+ libcz-heaven-dev,
+ libarchive-dev
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Desk
 

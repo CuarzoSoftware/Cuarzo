@@ -2,4 +2,5 @@ usr/bin/cz-desk
 usr/share/cz-desk
 usr/share/xdg-desktop-portal/portals/cz-desk.portal
 usr/share/applications/org.cuarzo.Desk.desktop
+usr/share/applications/org.cuarzo.ArchiveUtility.desktop
 usr/lib/systemd/user/cz-desk.service
