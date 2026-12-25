@@ -22,6 +22,7 @@ BuildRequires:  pkgconfig(libarchive)
 
 # Opening files with other apps; files of other disks to their trash
 Recommends:     xdg-utils
+Recommends:     udisks2
 Recommends:     /usr/bin/gio
 # Its file chooser is the apps' Open/Save dialogs through the portal
 Recommends:     xdg-desktop-portal
