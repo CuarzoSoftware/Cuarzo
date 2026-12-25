@@ -22,8 +22,9 @@ BuildRequires:  pkgconfig(libarchive)
 
 # Opening files with other apps; files of other disks to their trash
 Recommends:     xdg-utils
-Recommends:     udisks2
 Recommends:     /usr/bin/gio
+# Mounting the disks that are connected, and ejecting them
+Recommends:     udisks2
 # Its file chooser is the apps' Open/Save dialogs through the portal
 Recommends:     xdg-desktop-portal
 # Videos' first frames as their icons (any thumbnailer will do)

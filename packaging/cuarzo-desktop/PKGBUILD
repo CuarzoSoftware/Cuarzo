@@ -9,7 +9,7 @@ license=(LGPL-2.1-only)
 # The session, the compositor, the shell, shared icons and the icon theme cache (in cz-asset-broker
 # and cz-xdgkit), the apps (Retina, Calendar, Contacts, Reminders, Mail), the portals, the Qt platform theme,
 # the menus of GTK apps in the bar, the icon theme
-# and emojis (Inter, the text font, comes with cz-kay), Night Shift (gammastep) and video thumbnails in Desk
+# and emojis (Inter, the text font, comes with cz-kay), Night Shift (gammastep), and video thumbnails and mounting disks (udisks2) in Desk
 depends=(cuarzo-session cz-crystals
          cz-firmament cz-shelf cz-desk cz-gazette cz-launchpad cz-doorman cz-settings cz-taskd
          cz-asset-broker cz-xdgkit
@@ -17,7 +17,7 @@ depends=(cuarzo-session cz-crystals
          xdg-desktop-portal xdg-desktop-portal-cz xdg-desktop-portal-gtk
          cz-qtcuarzo cz-appmenu
          cz-icon-theme noto-fonts-emoji
-         gammastep ffmpegthumbnailer)
+         gammastep ffmpegthumbnailer udisks2)
 
 package() {
     :

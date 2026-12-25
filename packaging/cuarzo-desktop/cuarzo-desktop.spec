@@ -43,13 +43,15 @@ Requires:       google-noto-color-emoji-fonts
 # Night Shift (Firmament runs gammastep) and videos' first frames as their icons in Desk
 Requires:       gammastep
 Requires:       ffmpegthumbnailer
+# USB sticks and other disks: Desk mounts and ejects them with it
+Requires:       udisks2
 
 %description
 Installs the whole Cuarzo desktop: the session, the Crystals compositor, the
 shell (Firmament, Shelf, Desk, Gazette, Launchpad, Doorman), System Settings, the portals,
 the Qt platform theme, the icon theme (WhiteSur), an emoji font, Night Shift
-(gammastep) and video thumbnails (ffmpegthumbnailer) (packaging
-@COMMIT@).
+(gammastep), video thumbnails (ffmpegthumbnailer) and mounting disks (udisks2)
+(packaging @COMMIT@).
 
 %prep
 
