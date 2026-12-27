@@ -76,3 +76,4 @@ Every library has its own log level. Each accepts an integer, from least to most
 | `CZ_ASSET_BROKER_GRACE_MS` | `3000` | How long apps keep released images. |
 | `CZ_ASSET_BROKER_SERVER_GRACE_MS` | `10000` | How long the service keeps unused assets. |
 | `CZ_ASSET_BROKER_TIMEOUT_MS` | `2000` | How long apps wait for a reply. |
+| `CZ_ASSET_BROKER_THREAD_IDLE_MS` | `30000` | How long the background thread of an app stays unused before it ends. |
