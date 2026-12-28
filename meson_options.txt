@@ -161,7 +161,7 @@ option('with_webkit',
 option('with_voyager',
        type : 'boolean',
        value : true,
-       description : 'Enable building Voyager (cz-voyager, a web browser; needs WebKit, built before with subprojects/cz-webkit/cuarzo/build.sh)')
+       description : 'Enable building Voyager (cz-voyager, a web browser, with the push notifications of the sites received even while it is closed: its task for cz-taskd; needs WebKit, built before with subprojects/cz-webkit/cuarzo/build.sh)')
 
 option('with_icon_theme',
        type : 'boolean',

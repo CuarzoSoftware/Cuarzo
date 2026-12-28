@@ -6,7 +6,7 @@ pkgdesc="The web browser of the Cuarzo desktop"
 arch=(x86_64 aarch64)
 url="https://github.com/CuarzoSoftware/Voyager"
 license=(LGPL-2.1-only)
-depends=(cz-core cz-skia cz-ream cz-kay cz-webkit cz-marco cz-heaven cz-services glib2 hicolor-icon-theme)
+depends=(cz-core cz-skia cz-ream cz-kay cz-webkit cz-marco cz-heaven cz-services cz-taskd systemd-libs curl openssl glib2 hicolor-icon-theme)
 optdepends=('cz-gazette: notifications of the sites'
             'xdg-desktop-portal-cz: share the screen in video calls')
 makedepends=(meson ninja)

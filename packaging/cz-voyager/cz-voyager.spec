@@ -24,9 +24,15 @@ BuildRequires:  pkgconfig(cz-kay-webview)
 BuildRequires:  pkgconfig(cz-marco)
 BuildRequires:  pkgconfig(cz-heaven-client)
 BuildRequires:  pkgconfig(cz-services)
+BuildRequires:  pkgconfig(cz-taskd)
+BuildRequires:  pkgconfig(libsystemd)
+BuildRequires:  pkgconfig(libcurl)
+BuildRequires:  pkgconfig(libcrypto) >= 3
 
 Requires:       cz-webkit%{?_isa}
 Requires:       hicolor-icon-theme
+# Its task (cz-voyager-task: the sites' push notifications) is loaded by the daemon
+Requires:       cz-taskd-daemon%{?_isa}
 # The sites' notifications
 Recommends:     cz-gazette
 # Sharing the screen in video calls
@@ -34,7 +40,9 @@ Recommends:     xdg-desktop-portal-cz
 
 %description
 Voyager is a web browser with tabs, pinned tabs, bookmarks, history, downloads,
-site notifications and video calls. WebKit draws the pages (commit @COMMIT@).
+site notifications and video calls. WebKit draws the pages. Its task, run by
+cz-taskd, receives the push notifications of the sites even while the browser is
+closed (commit @COMMIT@).
 
 %prep
 %autosetup -p1
@@ -56,6 +64,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.cuarzo.Voyager.de
 %{_bindir}/cz-voyager
 %{_datadir}/applications/org.cuarzo.Voyager.desktop
 %{_datadir}/icons/hicolor/scalable/apps/org.cuarzo.Voyager.svg
+%{_libdir}/cz-taskd/tasks/cz-voyager-task.so
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1

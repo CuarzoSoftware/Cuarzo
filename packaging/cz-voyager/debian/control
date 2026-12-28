@@ -15,15 +15,21 @@ Build-Depends: debhelper-compat (= 13),
  libcz-kay-webview-dev,
  libcz-marco-dev,
  libcz-heaven-dev,
- libcz-services-dev
+ libcz-services-dev,
+ libcz-taskd-dev,
+ libsystemd-dev,
+ libcurl4-openssl-dev,
+ libssl-dev
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Voyager
 
 Package: cz-voyager
 Architecture: amd64 arm64
-Depends: ${shlibs:Depends}, ${misc:Depends}, hicolor-icon-theme
+Depends: ${shlibs:Depends}, ${misc:Depends}, cz-taskd, hicolor-icon-theme
 Recommends: cz-gazette, xdg-desktop-portal-cz
 Provides: www-browser
 Description: The web browser of the Cuarzo desktop
  Voyager is a web browser with tabs, pinned tabs, bookmarks, history, downloads,
- site notifications and video calls. WebKit draws the pages.
+ site notifications and video calls. WebKit draws the pages. Its task, run by
+ cz-taskd, receives the push notifications of the sites even while the browser
+ is closed.
