@@ -1,5 +1,10 @@
 #!/usr/bin/make -f
 
+include /usr/share/dpkg/architecture.mk
+
+# cz-webkit has a folder of its own
+export PKG_CONFIG_PATH = /usr/lib/$(DEB_HOST_MULTIARCH)/cz-webkit/pkgconfig
+
 %:
 	dh $@ --buildsystem=meson
 

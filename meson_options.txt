@@ -151,7 +151,17 @@ option('with_reminders',
 option('with_mail',
        type : 'boolean',
        value : true,
-       description : 'Enable building Mail (cz-mail, the mail of the Internet accounts, received and sent even while it is closed: its task for cz-taskd)')
+       description : 'Enable building Mail (cz-mail, the mail of the Internet accounts, received and sent even while it is closed: its task for cz-taskd; needs WebKit, built before with subprojects/cz-webkit/cuarzo/build.sh)')
+
+option('with_webkit',
+       type : 'boolean',
+       value : true,
+       description : 'Use the WebKit of cz-webkit, built before with subprojects/cz-webkit/cuarzo/build.sh, so Kay builds its web view (AKWebView, cz-kay-webview). Always used if with_mail or with_voyager is enabled')
+
+option('with_voyager',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Voyager (cz-voyager, a web browser; needs WebKit, built before with subprojects/cz-webkit/cuarzo/build.sh)')
 
 option('with_icon_theme',
        type : 'boolean',

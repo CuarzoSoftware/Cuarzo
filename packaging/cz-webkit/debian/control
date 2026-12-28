@@ -1,0 +1,83 @@
+Source: cz-webkit
+Section: libs
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ clang,
+ lld,
+ cmake,
+ ninja-build,
+ pkgconf,
+ python3,
+ ruby,
+ perl,
+ gperf,
+ unifdef,
+ gettext,
+ cargo,
+ cargo-c,
+ bubblewrap,
+ xdg-dbus-proxy,
+ libatk-bridge2.0-dev,
+ libatk1.0-dev,
+ libatspi2.0-dev,
+ libavif-dev,
+ libdrm-dev,
+ libegl-dev,
+ libenchant-2-dev,
+ libepoxy-dev,
+ libexpat1-dev,
+ libfontconfig-dev,
+ libfreetype-dev,
+ libgbm-dev,
+ libgcrypt20-dev,
+ libgles-dev,
+ libglib2.0-dev,
+ libgstreamer1.0-dev,
+ libgstreamer-plugins-base1.0-dev,
+ libgstreamer-plugins-bad1.0-dev,
+ libharfbuzz-dev,
+ libhyphen-dev,
+ libicu-dev,
+ libinput-dev,
+ libjpeg-dev,
+ libjxl-dev,
+ liblcms2-dev,
+ libmanette-0.2-dev,
+ libpng-dev,
+ libseccomp-dev,
+ libsoup-3.0-dev,
+ libsqlite3-dev,
+ libssl-dev,
+ libsystemd-dev,
+ libtasn1-6-dev,
+ libtasn1-bin,
+ libwayland-dev,
+ libwebp-dev,
+ libxkbcommon-dev,
+ libxml2-dev,
+ libxslt1-dev,
+ zlib1g-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/WebKit
+
+Package: cz-webkit
+Architecture: amd64 arm64
+Depends: ${shlibs:Depends}, ${misc:Depends}, bubblewrap, xdg-dbus-proxy,
+ gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-gl
+Recommends: gstreamer1.0-libav, gstreamer1.0-pipewire
+Description: WPE WebKit with some changes, for the Cuarzo desktop
+ The web engine of Voyager and Mail, the web browser and the mail app of the
+ Cuarzo desktop: WPE WebKit, with drag and drop with other apps, pages under
+ translucent toolbars and other changes. It can be installed along with the
+ distribution's WPE WebKit.
+
+Package: libcz-webkit-dev
+Section: libdevel
+Architecture: amd64 arm64
+Depends: cz-webkit (= ${binary:Version}), ${misc:Depends},
+ libglib2.0-dev, libsoup-3.0-dev, libxkbcommon-dev
+Description: WPE WebKit for the Cuarzo desktop (development files)
+ Headers and pkg-config files for developing with cz-webkit. The pkg-config
+ files are in its own folder (/usr/lib/<architecture>/cz-webkit/pkgconfig), to
+ be added to PKG_CONFIG_PATH.

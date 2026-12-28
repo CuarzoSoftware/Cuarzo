@@ -10,7 +10,9 @@ Build-Depends: debhelper-compat (= 13),
  libcz-core-dev,
  libcz-skia-dev,
  libcz-ream-dev,
+ libcz-webkit-dev,
  libcz-kay-dev,
+ libcz-kay-webview-dev,
  libcz-marco-dev,
  libcz-heaven-dev,
  libcz-services-dev,
@@ -20,7 +22,7 @@ Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Mail
 
 Package: cz-mail
-Architecture: any
+Architecture: amd64 arm64
 Depends: ${shlibs:Depends}, ${misc:Depends}, cz-taskd, xdg-utils
 Recommends: cz-settings
 Description: Mail for the Cuarzo desktop, for IMAP and POP accounts

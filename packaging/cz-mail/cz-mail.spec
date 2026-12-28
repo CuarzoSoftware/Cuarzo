@@ -1,16 +1,16 @@
 # @VERSION@, @COMMIT@ and @DATE@ are filled in by packaging/obs-release.py
+# cz-webkit isn't where the system looks for libraries: required by name
+%global __requires_exclude ^libWPE.*$
+
 Name:           cz-mail
 Version:        @VERSION@
 Release:        1%{?dist}
 Summary:        Mail for the Cuarzo desktop, for IMAP and POP accounts
-# litehtml (BSD) and its HTML parser, gumbo (Apache, with a UTF-8 decoder under MIT), are built in
-License:        LGPL-2.1-only AND BSD-3-Clause AND Apache-2.0 AND MIT
+License:        LGPL-2.1-only
 URL:            https://github.com/CuarzoSoftware/Mail
 Source0:        %{name}-%{version}.tar.xz
 
-# How it lays out messages in HTML: a copy with changes, built into the app (third_party/README.md)
-Provides:       bundled(litehtml) = 0.9
-Provides:       bundled(gumbo-parser)
+ExclusiveArch:  x86_64 aarch64
 
 BuildRequires:  meson
 BuildRequires:  gcc-c++
@@ -19,12 +19,16 @@ BuildRequires:  pkgconfig(cz-core)
 BuildRequires:  pkgconfig(cz-skia)
 BuildRequires:  pkgconfig(cz-ream)
 BuildRequires:  pkgconfig(cz-kay)
+# The messages are shown as web pages
+BuildRequires:  pkgconfig(cz-kay-webview)
+BuildRequires:  cz-webkit-devel
 BuildRequires:  pkgconfig(cz-marco)
 BuildRequires:  pkgconfig(cz-heaven-client)
 BuildRequires:  pkgconfig(cz-services)
 BuildRequires:  pkgconfig(cz-taskd)
 BuildRequires:  pkgconfig(libsystemd)
 
+Requires:       cz-webkit%{?_isa}
 # Its task (cz-mail-task: receives and sends the mail) is loaded by the daemon
 Requires:       cz-taskd-daemon%{?_isa}
 # The links and the attachments of the messages are opened with other apps
@@ -40,11 +44,9 @@ new messages, tells about them and sends yours even while the app is closed
 
 %prep
 %autosetup -p1
-# With names of their own, for %%license
-cp -p third_party/litehtml/LICENSE LICENSE.litehtml
-cp -p third_party/litehtml/src/gumbo/LICENSE LICENSE.gumbo
 
 %build
+export PKG_CONFIG_PATH=%{_libdir}/cz-webkit/pkgconfig
 %meson --wrap-mode=nofallback
 %meson_build
 
@@ -55,7 +57,7 @@ cp -p third_party/litehtml/src/gumbo/LICENSE LICENSE.gumbo
 desktop-file-validate %{buildroot}%{_datadir}/applications/org.cuarzo.Mail.desktop
 
 %files
-%license LICENSE LICENSE.litehtml LICENSE.gumbo
+%license LICENSE
 %doc README.md
 %{_bindir}/cz-mail
 %{_datadir}/applications/org.cuarzo.Mail.desktop

@@ -1,5 +1,7 @@
 # @VERSION@, @COMMIT@ and @DATE@ are filled in by packaging/obs-release.py
 %global somajor 0
+# cz-webkit isn't where the system looks for libraries: required by name
+%global __requires_exclude ^(libWPE.*|pkgconfig\\(wpe-.*)$
 
 Name:           cz-kay
 Version:        @VERSION@
@@ -18,6 +20,10 @@ BuildRequires:  pkgconfig(cz-asset-broker)
 BuildRequires:  pkgconfig(cz-xdgkit)
 BuildRequires:  pkgconfig(cz-yoga)
 BuildRequires:  pkgconfig(xkbcommon)
+# The web view
+BuildRequires:  cz-webkit-devel
+BuildRequires:  pkgconfig(libdrm)
+BuildRequires:  pkgconfig(egl)
 
 Requires:       %{name}-data = %{version}-%{release}
 # The text font (AKTheme)
@@ -44,11 +50,31 @@ BuildArch:      noarch
 The icon font (Material Icons Round) and the images (e.g. window buttons) of
 %{name}.
 
+%package        webview
+Summary:        Web pages in %{name}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       cz-webkit%{?_isa}
+
+%description    webview
+A node of %{name} that shows web pages, drawn by WebKit.
+
+%package        webview-devel
+Summary:        Development files for %{name}-webview
+Requires:       %{name}-webview%{?_isa} = %{version}-%{release}
+Requires:       %{name}-devel%{?_isa} = %{version}-%{release}
+Requires:       cz-webkit-devel%{?_isa}
+
+%description    webview-devel
+Headers and pkg-config file for developing with %{name}-webview. It needs the
+ones of cz-webkit, in %{_libdir}/cz-webkit/pkgconfig: add it to
+PKG_CONFIG_PATH.
+
 %prep
 %autosetup -p1
 
 %build
-%meson --wrap-mode=nofallback
+export PKG_CONFIG_PATH=%{_libdir}/cz-webkit/pkgconfig
+%meson --wrap-mode=nofallback -Dwebview=enabled
 %meson_build
 
 %install
@@ -61,8 +87,17 @@ The icon font (Material Icons Round) and the images (e.g. window buttons) of
 %files devel
 %doc README.md
 %{_includedir}/CZ/AK
+%exclude %{_includedir}/CZ/AK/Web
 %{_libdir}/libcz-kay.so
 %{_libdir}/pkgconfig/cz-kay.pc
+
+%files webview
+%{_libdir}/libcz-kay-webview.so.%{somajor}*
+
+%files webview-devel
+%{_includedir}/CZ/AK/Web
+%{_libdir}/libcz-kay-webview.so
+%{_libdir}/pkgconfig/cz-kay-webview.pc
 
 %files data
 %{_datadir}/Kay

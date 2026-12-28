@@ -1,0 +1,54 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/architecture.mk
+
+export CC = clang
+export CXX = clang++
+export CARGO_HOME = $(CURDIR)/cuarzo/librice/.cargo-home
+# Without debug information nor LTO: they need more memory and disk than builders have
+export DEB_BUILD_MAINT_OPTIONS = optimize=-lto
+export DEB_CFLAGS_MAINT_STRIP = -g
+export DEB_CXXFLAGS_MAINT_STRIP = -g
+# The same as in cuarzo/build.sh
+ifeq ($(DEB_HOST_ARCH),amd64)
+export DEB_CFLAGS_MAINT_APPEND = -fcf-protection=none
+export DEB_CXXFLAGS_MAINT_APPEND = -fcf-protection=none
+endif
+export DEB_LDFLAGS_MAINT_APPEND = -fuse-ld=lld
+
+# In folders of its own, not to be mistaken for the distribution's WPE WebKit: this one has more API
+LIBDIR = lib/$(DEB_HOST_MULTIARCH)/cz-webkit
+RICE = $(CURDIR)/cuarzo/librice/out
+export PKG_CONFIG_PATH = $(RICE)/lib/pkgconfig
+
+# Each job needs up to 2.6 GB of memory
+JOBS := $(shell awk '/MemAvailable/ { j = int($$2 / 2600000); print j < 1 ? 1 : j }' /proc/meminfo)
+
+%:
+	dh $@ --buildsystem=cmake+ninja --max-parallel=$(JOBS)
+
+override_dh_auto_configure:
+	# librice, which makes the connections of video calls, first
+	cd cuarzo/librice && for crate in rice-proto rice-io; do \
+		env -u CFLAGS -u CXXFLAGS -u LDFLAGS cargo cinstall --offline --locked --release --prefix=$(RICE) \
+			--libdir=$(RICE)/lib --library-type=cdylib -p $$crate || exit 1; \
+	done
+	dh_auto_configure -- $$(cat cuarzo/options) \
+		-DCMAKE_INSTALL_LIBDIR=$(LIBDIR) \
+		-DCMAKE_INSTALL_LIBEXECDIR=libexec/cz-webkit \
+		-DCMAKE_INSTALL_INCLUDEDIR=include/cz-webkit \
+		-DCMAKE_INSTALL_DATADIR=share/cz-webkit \
+		-DCMAKE_INSTALL_DATAROOTDIR=share/cz-webkit \
+		-DCMAKE_INSTALL_RPATH=/usr/$(LIBDIR)
+
+override_dh_auto_install:
+	dh_auto_install --destdir=debian/tmp
+	cp -a $(RICE)/lib/librice-*.so.* debian/tmp/usr/$(LIBDIR)/
+
+override_dh_auto_test:
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym
+
+override_dh_shlibdeps:
+	dh_shlibdeps -l/usr/$(LIBDIR)

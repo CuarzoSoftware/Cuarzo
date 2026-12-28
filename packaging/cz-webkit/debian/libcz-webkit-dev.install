@@ -1,0 +1,3 @@
+usr/include/cz-webkit
+usr/lib/*/cz-webkit/libWPE*.so
+usr/lib/*/cz-webkit/pkgconfig

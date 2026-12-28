@@ -4,7 +4,7 @@ Cuarzo is packaged for Fedora, Debian, Ubuntu and Arch Linux, built by the
 [Open Build Service](https://build.opensuse.org/project/show/home:cuarzo). Add the
 repository of your distribution, then install `cuarzo-desktop`, which installs the whole desktop:
 the compositor, the menu bar, the dock, the desktop, the app launcher, notifications, the lock
-screen, Settings, Retina (pictures and PDFs), Calendar, Contacts, Reminders, Mail, the portals, the [icon theme](ICONS.md) and
+screen, Settings, Retina (pictures and PDFs), Calendar, Contacts, Reminders, Mail, Voyager (web browser), the portals, the [icon theme](ICONS.md) and
 the fonts (Inter, Noto Color Emoji).
 
 | Distribution                                   | Repository      | Architectures   |
@@ -82,6 +82,10 @@ On Debian and Ubuntu the AudioBox kay-ui extension's header is `libcz-audiobox-d
 Each library also has a development package with its headers and pkg-config file:
 `cz-<name>-devel` on Fedora (e.g. `cz-kay-devel`), `libcz-<name>-dev` on Debian and Ubuntu (e.g.
 `libcz-kay-dev`). On Arch they're part of the library's package.
+
+Kay's web view (`AKWebView`) has its own: `cz-kay-webview-devel`, or `libcz-kay-webview-dev`. It uses the WebKit of `cz-webkit`, which is in a folder of
+its own to not clash with the distribution's: add the `cz-webkit/pkgconfig` folder of the system's libraries to `PKG_CONFIG_PATH`,
+e.g. `/usr/lib64/cz-webkit/pkgconfig` on Fedora.
 
 ## Uninstall
 

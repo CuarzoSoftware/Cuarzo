@@ -94,3 +94,10 @@
 [submodule "subprojects/cz-appmenu"]
 	path = subprojects/cz-appmenu
 	url = https://github.com/CuarzoSoftware/vala-panel-appmenu
+[submodule "subprojects/cz-webkit"]
+	path = subprojects/cz-webkit
+	url = https://github.com/CuarzoSoftware/WebKit.git
+	shallow = true
+[submodule "subprojects/cz-voyager"]
+	path = subprojects/cz-voyager
+	url = https://github.com/CuarzoSoftware/Voyager.git

@@ -74,6 +74,9 @@ Locally: `packaging/obs-release.py --dry-run` writes the files to `packaging/out
   - `debian/`: Debian and Ubuntu (`control`, `rules`, `*.install`...; the changelog is generated).
     Sent as `debian.*` files with a `.dsc`, put together by OBS (debtransform).
   - `PKGBUILD`: Arch.
+  - `source.sh` (only if needed): run in the sources before packing them, to add what a build without network
+    can't download (cz-webkit: librice and its Rust crates).
+  - `_constraints` (only if needed): the machines OBS may build it on (cz-webkit: enough memory and disk).
 
 Libraries are split the way each distro expects: `cz-foo` + `cz-foo-devel` (Fedora),
 `libcz-foo<soname>` + `libcz-foo-dev` (Debian), a single `cz-foo` (Arch). The builds use

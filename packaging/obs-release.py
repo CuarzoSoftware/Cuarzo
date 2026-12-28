@@ -10,7 +10,8 @@ last sent from (the cz-revision.txt file of the OBS package). For each one:
     this send (the OBS package's source revision it makes), e.g. 0.1.0+git29.44894ef.3: nothing has
     to be bumped by hand, and a project sent again from the same commit (--force) is newer, so
     package managers update it (e.g. to get a build against a dependency's new soname).
-  - The source tarball is made from that commit (git archive).
+  - The source tarball is made from that commit (git archive). If packaging/<project>/source.sh exists, it's run
+    in the sources first (e.g. to add dependencies: OBS builds have no network).
   - The packaging files in packaging/<project>/ are filled in: <project>.spec (Fedora,
     openSUSE), debian/ (Debian, Ubuntu: OBS's debtransform, see make_debian()) and PKGBUILD (Arch).
     Other files there are sent as they are (e.g. an Arch hook the PKGBUILD names).
@@ -176,12 +177,22 @@ def make_files(name, path, commit, version, out):
 
     # The source, as of @commit, in <name>-<version>/
     tarball = out / f'{name}-{version}.tar.xz'
-    archive = subprocess.Popen(['git', 'archive', f'--prefix={name}-{version}/', commit],
-                               cwd=path, stdout=subprocess.PIPE)
-    with open(tarball, 'wb') as f:
-        subprocess.run(['xz', '-T0', '-6'], stdin=archive.stdout, stdout=f, check=True)
-    if archive.wait() != 0:
-        sys.exit(f'git archive failed for {name}')
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        command, cwd = ['git', 'archive', f'--prefix={name}-{version}/', commit], path
+
+        if (src / 'source.sh').exists():
+            archive = subprocess.Popen(command, cwd=path, stdout=subprocess.PIPE)
+            subprocess.run(['tar', '-x', '-C', tmp], stdin=archive.stdout, check=True)
+            if archive.wait() != 0:
+                sys.exit(f'git archive failed for {name}')
+            subprocess.run(['bash', str(src / 'source.sh')], cwd=f'{tmp}/{name}-{version}', check=True)
+            command, cwd = ['tar', '-c', '--owner=0', '--group=0', f'{name}-{version}'], tmp
+
+        archive = subprocess.Popen(command, cwd=cwd, stdout=subprocess.PIPE)
+        with open(tarball, 'wb') as f:
+            subprocess.run(['xz', '-T0', '-6'], stdin=archive.stdout, stdout=f, check=True)
+        if archive.wait() != 0:
+            sys.exit(f'Packing the sources of {name} failed')
 
     if (src / f'{name}.spec').exists():
         (out / f'{name}.spec').write_text(fill((src / f'{name}.spec').read_text(), values))
@@ -194,7 +205,7 @@ def make_files(name, path, commit, version, out):
 
     # Other files, as they are (e.g. an Arch hook or install script the PKGBUILD names)
     for extra in src.iterdir():
-        if extra.is_file() and extra.name not in (f'{name}.spec', 'PKGBUILD'):
+        if extra.is_file() and extra.name not in (f'{name}.spec', 'PKGBUILD', 'source.sh'):
             shutil.copy2(extra, out / extra.name)
 
     (out / REVISION_FILE).write_text(commit + '\n')

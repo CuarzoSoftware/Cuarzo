@@ -1,0 +1,17 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cz-webkit
+Source: https://github.com/CuarzoSoftware/WebKit
+Comment: WPE WebKit (https://wpewebkit.org) with the changes in cuarzo/patches,
+ which are under the license of the files they modify. Each file tells its own.
+
+Files: *
+Copyright: Apple Inc., Igalia S.L. and the WebKit contributors
+License: LGPL-2.1+ or BSD-2-Clause
+ The LGPL is in /usr/share/common-licenses/LGPL-2.1, and the BSD license in
+ Source/WebCore/LICENSE-APPLE.
+
+Files: cuarzo/librice/*
+Copyright: Matthew Waters and the librice contributors
+License: MIT or Apache-2.0
+ See cuarzo/librice/LICENSE-MIT and /usr/share/common-licenses/Apache-2.0. The
+ crates built into it, in cuarzo/librice/vendor, have their licenses with them.

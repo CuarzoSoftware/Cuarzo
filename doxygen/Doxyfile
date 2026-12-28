@@ -65,6 +65,7 @@ STRIP_FROM_INC_PATH    = ../subprojects/cz-core/src \
                          ../subprojects/cz-srm/src \
                          ../subprojects/cz-louvre/src \
                          ../subprojects/cz-kay/src \
+                         ../subprojects/cz-kay/modules/web \
                          ../subprojects/cz-marco/src \
                          ../subprojects/cz-xdgkit/src \
                          ../subprojects/cz-services/src \
@@ -104,6 +105,7 @@ INPUT                  = pages \
                          ../subprojects/cz-srm/src/CZ/SRM \
                          ../subprojects/cz-louvre/src/CZ/Louvre \
                          ../subprojects/cz-kay/src/CZ/AK \
+                         ../subprojects/cz-kay/modules/web/CZ/AK/Web \
                          ../subprojects/cz-marco/src/CZ/Marco \
                          ../subprojects/cz-xdgkit/src/CZ/XDG \
                          ../subprojects/cz-services/src/CZ/Services \

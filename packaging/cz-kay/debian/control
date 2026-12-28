@@ -13,7 +13,10 @@ Build-Depends: debhelper-compat (= 13),
  libcz-asset-broker-dev,
  libcz-xdgkit-dev,
  libcz-yoga-dev,
- libxkbcommon-dev
+ libxkbcommon-dev,
+ libcz-webkit-dev,
+ libdrm-dev,
+ libegl-dev
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Kay
 
@@ -34,6 +37,21 @@ Depends: libcz-kay0 (= ${binary:Version}), ${misc:Depends},
  libcz-yoga-dev, libxkbcommon-dev
 Description: Cuarzo C++ GUI toolkit (development files)
  Headers and pkg-config file for developing with libcz-kay.
+
+Package: libcz-kay-webview0
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Web pages in the Cuarzo GUI toolkit
+ A node of libcz-kay that shows web pages, drawn by WebKit.
+
+Package: libcz-kay-webview-dev
+Section: libdevel
+Architecture: any
+Depends: libcz-kay-webview0 (= ${binary:Version}), libcz-kay-dev (= ${binary:Version}), ${misc:Depends},
+ libcz-webkit-dev
+Description: Web pages in the Cuarzo GUI toolkit (development files)
+ Headers and pkg-config file for developing with libcz-kay-webview. It needs the
+ ones of libcz-webkit-dev, which are in a folder of their own.
 
 Package: cz-kay-data
 Section: fonts

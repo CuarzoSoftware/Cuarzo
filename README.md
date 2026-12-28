@@ -13,7 +13,7 @@
 
 Cuarzo is a collection of C++ libraries and tools for building Linux desktops and applications on Wayland: GPU rendering and display output, Wayland compositors, a GUI toolkit for apps, global menus, icon themes and more.
 
-It also includes its own desktop environment, built entirely with them: the Crystals compositor, a global menu bar, a dock, a desktop with file windows, notifications, a lock screen and System Settings.
+It also includes its own desktop environment, built entirely with them: the Crystals compositor, a global menu bar, a dock, a desktop with file windows, notifications, a lock screen, System Settings and apps like a mail client and a web browser.
 
 This repository brings every project together as submodules, pinned to versions that are known to work with each other, so they can be built, packaged and released as one.
 
@@ -40,6 +40,7 @@ This repository brings every project together as submodules, pinned to versions 
 - 📚 [Services](https://github.com/CuarzoSoftware/Services) (library): clients of the system services a desktop needs (Wi-Fi, audio, battery, media players, notifications)
 - 📚 [AssetBroker](https://github.com/CuarzoSoftware/AssetBroker) (library and service): icons and images shared between apps
 - 📚 [Kay](https://github.com/CuarzoSoftware/Kay) (library): GUI toolkit
+- 📚 [WebKit](https://github.com/CuarzoSoftware/WebKit) (library): the web engine of Kay's web view, used by Mail and Voyager: WPE WebKit with some changes
 - 📚 [Marco](https://github.com/CuarzoSoftware/Marco) (library): Wayland applications
 - 📚 [Heaven](https://github.com/CuarzoSoftware/Heaven) (library): global menus
 - 📚 [Taskd](https://github.com/CuarzoSoftware/Taskd) (library and daemon): background tasks of apps, run even while they're closed (e.g. Calendar's alerts)
@@ -56,7 +57,8 @@ This repository brings every project together as submodules, pinned to versions 
 - 🚀 [Calendar](https://github.com/CuarzoSoftware/Calendar) (calendars and events in day, week, month and year views, with alerts even while it's closed)
 - 🚀 [Contacts](https://github.com/CuarzoSoftware/Contacts) (contacts, lists and smart lists, in sync with the Internet accounts over CardDAV)
 - 🚀 [Reminders](https://github.com/CuarzoSoftware/Reminders) (what you have to do, in lists, with alerts even while it's closed, in sync with the Internet accounts over CalDAV)
-- 🚀 [Mail](https://github.com/CuarzoSoftware/Mail) (the mail of the Internet accounts, over IMAP or POP: conversations, drafts, attachments, and new messages told even while it's closed)
+- 🚀 [Mail](https://github.com/CuarzoSoftware/Mail) (the mail of the Internet accounts, over IMAP or POP: conversations, drafts, attachments, and new messages told even while it's closed; needs [WebKit built first](BUILD.md#webkit-for-mail-and-voyager))
+- 🚀 [Voyager](https://github.com/CuarzoSoftware/Voyager) (web browser: tabs, bookmarks, downloads, site notifications and video calls; needs [WebKit built first](BUILD.md#webkit-for-mail-and-voyager))
 - 🔌 [AudioBox](https://github.com/CuarzoSoftware/AudioBox) (CLAP extension for plug-in user interfaces made with Kay, and its plug-ins: Gain)
 - 🚀 [xdg-desktop-portal-cz](https://github.com/CuarzoSoftware/xdg-desktop-portal-cz) (xdg-desktop-portal backend)
 - 🚀 [QtCuarzo](https://github.com/CuarzoSoftware/QtCuarzo) (Qt platform theme)

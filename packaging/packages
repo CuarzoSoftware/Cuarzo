@@ -11,6 +11,7 @@ cz-taskd
 cz-louvre
 cz-asset-broker
 cz-yoga
+cz-webkit
 cz-kay
 cz-marco
 cz-crystals
@@ -32,6 +33,7 @@ cz-calendar
 cz-contacts
 cz-reminders
 cz-mail
+cz-voyager
 
 # Meta packages (no submodule: see obs-release.py), last
 cuarzo-desktop

@@ -27,11 +27,13 @@ calendar_op     = get_option('with_calendar')
 contacts_op     = get_option('with_contacts')
 reminders_op    = get_option('with_reminders')
 mail_op         = get_option('with_mail')
+voyager_op      = get_option('with_voyager')
+webkit_op       = get_option('with_webkit') or voyager_op or mail_op
 taskd_op        = get_option('with_taskd') or calendar_op or contacts_op or reminders_op or mail_op
-services_op     = get_option('with_services') or firmament_op or settings_op or gazette_op or calendar_op or contacts_op or reminders_op or mail_op
-marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op or launchpad_op or levels_pro_op or retina_op or calendar_op or contacts_op or reminders_op or mail_op
-heaven_op       = get_option('with_heaven') or marco_op or firmament_op or settings_op or desk_op or qtcuarzo_op or levels_pro_op or retina_op or calendar_op or contacts_op or reminders_op or mail_op
-kay_op          = get_option('with_kay') or marco_op or audiobox_op
+services_op     = get_option('with_services') or firmament_op or settings_op or gazette_op or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
+marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op or launchpad_op or levels_pro_op or retina_op or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
+heaven_op       = get_option('with_heaven') or marco_op or firmament_op or settings_op or desk_op or qtcuarzo_op or levels_pro_op or retina_op or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
+kay_op          = get_option('with_kay') or marco_op or audiobox_op or webkit_op
 yoga_op         = get_option('with_yoga') or kay_op
 asset_broker_op = get_option('with_asset_broker') or shelf_op or desk_op or firmament_op or gazette_op or launchpad_op or kay_op
 xdgkit_op       = get_option('with_xdgkit') or marco_op or doorman_op or asset_broker_op
@@ -41,6 +43,13 @@ ream_op         = get_option('with_ream') or srm_op or kay_op or asset_broker_op
 core_op         = get_option('with_core') or ream_op or xdgkit_op or heaven_op or portal_op or services_op or taskd_op
 skia_op         = get_option('with_skia') or core_op
 icon_theme_op   = get_option('with_icon_theme')
+
+# A clone made before they were added doesn't have them
+fs = import('fs')
+
+if (webkit_op and not fs.exists('subprojects/cz-webkit/meson.build')) or (voyager_op and not fs.exists('subprojects/cz-voyager/meson.build'))
+    error('Mail and Voyager (the web browser) need WebKit\'s sources, and Voyager its own. Get them with "git submodule update --init subprojects/cz-webkit subprojects/cz-voyager", or build without them: -Dwith_mail=false -Dwith_voyager=false -Dwith_webkit=false')
+endif
 
 if skia_op
     cz_skia_proj     = subproject('cz-skia')
@@ -88,6 +97,11 @@ endif
 
 if icon_theme_op
     cz_icon_theme_proj = subproject('cz-icon-theme')
+endif
+
+# Before Kay, which builds its web view if it finds WebKit
+if webkit_op
+    cz_webkit_proj   = subproject('cz-webkit')
 endif
 
 if kay_op
@@ -168,6 +182,10 @@ endif
 
 if mail_op
     cz_mail_proj = subproject('cz-mail')
+endif
+
+if voyager_op
+    cz_voyager_proj = subproject('cz-voyager')
 endif
 
 # Documentation of every library (one site, each library a module): `meson compile docs`

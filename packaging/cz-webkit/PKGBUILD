@@ -1,0 +1,50 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-webkit
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="WPE WebKit with some changes, for the Cuarzo desktop"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/WebKit"
+license=(LGPL-2.1-or-later BSD-2-Clause BSD-3-Clause)
+# In folders of its own (/usr/lib/cz-webkit): it can be installed along with wpewebkit
+# bubblewrap and xdg-dbus-proxy: the sandbox the pages run in. gst-plugins-*: video, audio and calls
+depends=(at-spi2-core bubblewrap enchant expat fontconfig freetype2 glib2 gst-plugins-bad gst-plugins-bad-libs
+         gst-plugins-base-libs gst-plugins-good gstreamer harfbuzz harfbuzz-icu hyphen icu lcms2 libavif libdrm libepoxy
+         libgcrypt libjpeg-turbo libjxl libmanette libpng librice libseccomp libsoup3 libtasn1 libwebp libxkbcommon
+         libxml2 libxslt mesa openssl sqlite systemd-libs xdg-dbus-proxy zlib)
+optdepends=('gst-libav: more video and audio formats'
+            'gst-plugin-pipewire: share the screen in video calls')
+makedepends=(clang lld cmake ninja python ruby ruby-stdlib perl gperf unifdef gettext libinput wayland)
+options=(!lto !debug)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    export CC=clang CXX=clang++
+    # The same as in cuarzo/build.sh
+    [[ $CARCH == x86_64 ]] && CFLAGS+=" -fcf-protection=none" CXXFLAGS+=" -fcf-protection=none"
+
+    # Each job needs up to 2.6 GB of memory
+    local jobs=$(($(awk '/MemAvailable/ { print $2 }' /proc/meminfo) / 2600000))
+    ((jobs > $(nproc))) && jobs=$(nproc)
+    ((jobs < 1)) && jobs=1
+
+    cd "$pkgname-$pkgver"
+    cmake -S . -B build -G Ninja $(cat cuarzo/options) \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib/cz-webkit \
+        -DCMAKE_INSTALL_LIBEXECDIR=lib/cz-webkit \
+        -DCMAKE_INSTALL_INCLUDEDIR=include/cz-webkit \
+        -DCMAKE_INSTALL_DATADIR=share/cz-webkit \
+        -DCMAKE_INSTALL_DATAROOTDIR=share/cz-webkit \
+        -DCMAKE_INSTALL_RPATH=/usr/lib/cz-webkit \
+        -DCMAKE_SHARED_LINKER_FLAGS="$LDFLAGS -fuse-ld=lld" \
+        -DCMAKE_EXE_LINKER_FLAGS="$LDFLAGS -fuse-ld=lld"
+    ninja -C build -j$jobs
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    DESTDIR="$pkgdir" ninja -C build install
+    install -Dm644 Source/WebCore/LICENSE-APPLE Source/WebCore/LICENSE-LGPL-2.1 -t "$pkgdir/usr/share/licenses/$pkgname/"
+}

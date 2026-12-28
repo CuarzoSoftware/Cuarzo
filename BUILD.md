@@ -48,11 +48,29 @@ Screen casting in xdg-desktop-portal-cz (PipeWire), cz-doorman-lock (PAM), PDF d
 nv-codec-headers) are only built if their dependencies are found. Subprojects can be disabled
 with their `with_*` options (see `meson_options.txt`), e.g. `-Dwith_qtcuarzo=false` to build without Qt.
 
+## WebKit (for Mail and Voyager)
+
+[Voyager](https://github.com/CuarzoSoftware/Voyager), the web browser, and [Mail](https://github.com/CuarzoSoftware/Mail),
+which shows the messages with Kay's web view (`AKWebView`, in its own library: `cz-kay-webview`), need a [WPE WebKit with some changes](https://github.com/CuarzoSoftware/WebKit). Build it before the rest,
+only once. It's done in a container (install `podman`), and takes about an hour, 20 GB of disk and 2 GB of memory for each job:
+
+```bash
+$ git submodule update --init subprojects/cz-webkit subprojects/cz-voyager   # Only if you cloned Cuarzo before it had them
+$ subprojects/cz-webkit/cuarzo/build.sh   # JOBS=8 for fewer jobs
+```
+
+The container is Fedora 42's: on other distributions, see [WebKit's README](https://github.com/CuarzoSoftware/WebKit#without-the-container).
+WebKit is used from `subprojects/cz-webkit/install`: keep it there, and run the script again if you move the repository.
+
+**If you don't want them**, skip this and add `-Dwith_mail=false -Dwith_voyager=false -Dwith_webkit=false` to `meson setup`.
+WebKit is needed if any of the three is enabled.
+
 ## Build and install
 
 ```bash
 $ git clone --recurse-submodules https://github.com/CuarzoSoftware/Cuarzo.git
 $ cd Cuarzo
+# Build WebKit now (see above), or add -Dwith_mail=false -Dwith_voyager=false -Dwith_webkit=false
 $ meson setup builddir -Dbuildtype=release --wrap-mode=forcefallback
 $ cd builddir
 $ meson compile -j $(nproc)

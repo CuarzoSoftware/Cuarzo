@@ -1,3 +1,4 @@
-usr/include/CZ/AK
+usr/include/CZ/AK/*.h
+usr/include/CZ/AK/[!W]*
 usr/lib/*/libcz-kay.so
 usr/lib/*/pkgconfig/cz-kay.pc

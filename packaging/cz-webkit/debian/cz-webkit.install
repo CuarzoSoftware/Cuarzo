@@ -1,0 +1,5 @@
+usr/lib/*/cz-webkit/libWPE*.so.*
+usr/lib/*/cz-webkit/librice-*.so.*
+usr/lib/*/cz-webkit/wpe-webkit-2.0
+usr/libexec/cz-webkit
+usr/share/cz-webkit

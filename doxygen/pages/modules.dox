@@ -156,6 +156,8 @@ Wayland clients (through @ref module_marco) or in compositors.
   @ref CZ::AKFineDrag "AKFineDrag" (drags that Shift makes finer),
   @ref CZ::AKDragHandle "AKDragHandle" (edges that are dragged) and @ref CZ::AKCanvas "AKCanvas" (drawn with Skia), with
   @ref CZ::AKDraw "AKDraw" for texts and shapes, and @ref CZ::AKPicture "AKPicture" to read pictures.
+- @ref CZ::AKWebView "AKWebView" shows a web page (WPE WebKit). It's in an optional library of its own, with the pkg-config name
+  <tt>cz-kay-webview</tt>, so Kay itself doesn't depend on WebKit.
 - @ref CZ::AKDesktopBackground "AKDesktopBackground" is the desktop background the user chose, for what shows it too.
 
 Guides: @ref core_components_page, @ref creating_components_page and @ref events_page.
