@@ -187,7 +187,7 @@ file and sent with `osc meta prj <project> -F <file>`; it can also be edited in 
    the public project builds nothing.
 
    ```
-   Prefer: libjpeg-dev libavcodec62 libavformat62 libavfilter11 libavcodec61 libavformat61 libavfilter10 libsdl2-2.0-0
+   Prefer: libjpeg-dev libunwind-dev libavcodec62 libavformat62 libavfilter11 libavcodec61 libavformat61 libavfilter10 libsdl2-2.0-0 openssl-devel
    ```
 
    (Debian and Ubuntu: `libjpeg-dev` is a real package and is also provided by

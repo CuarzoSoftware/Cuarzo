@@ -27,6 +27,10 @@ JOBS := $(shell awk '/MemAvailable/ { j = int($$2 / 2600000); print j < 1 ? 1 : 
 %:
 	dh $@ --buildsystem=cmake+ninja --max-parallel=$(JOBS)
 
+# It deletes every *.orig, and cargo checks that librice's dependencies have theirs (Cargo.toml.orig)
+override_dh_clean:
+	dh_clean -Xcuarzo/librice/vendor
+
 override_dh_auto_configure:
 	# librice, which makes the connections of video calls, first
 	cd cuarzo/librice && for crate in rice-proto rice-io; do \
