@@ -37,6 +37,9 @@ override_dh_auto_configure:
 		env -u CFLAGS -u CXXFLAGS -u LDFLAGS cargo cinstall --offline --locked --release --prefix=$(RICE) \
 			--libdir=$(RICE)/lib --library-type=cdylib -p $$crate || exit 1; \
 	done
+	# Debian 13's cargo-c makes empty headers (it doesn't know #[unsafe(no_mangle)]): these are the ones that newer versions
+	# make. After changing librice's version, copy them again from cuarzo/librice/out/include/rice, built in Ubuntu
+	grep -q RiceAgent $(RICE)/include/rice/rice-proto.h || cp debian/rice-proto.h debian/rice-io.h $(RICE)/include/rice/
 	dh_auto_configure -- $$(cat cuarzo/options) \
 		-DCMAKE_INSTALL_LIBDIR=$(LIBDIR) \
 		-DCMAKE_INSTALL_LIBEXECDIR=libexec/cz-webkit \
