@@ -65,6 +65,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.cuarzo.Voyager.de
 %{_datadir}/applications/org.cuarzo.Voyager.desktop
 %{_datadir}/icons/hicolor/scalable/apps/org.cuarzo.Voyager.svg
 %{_libdir}/cz-taskd/tasks/cz-voyager-task.so
+%{_libdir}/cz-voyager/
 
 %changelog
 * @DATE@ Eduardo Hopperdietzel <ehopperdietzel@gmail.com> - @VERSION@-1

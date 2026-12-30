@@ -164,10 +164,13 @@ PREDEFINED             = DOXYGEN \
 #---------------------------------------------------------------------------
 
 GENERATE_HTML          = YES
+HTML_HEADER            = header.html
 HTML_FOOTER            = footer.html
 HTML_EXTRA_STYLESHEET  = css/doxygen-awesome.css \
                          css/cuarzo.css
-HTML_EXTRA_FILES       = js/cuarzo.js
+HTML_EXTRA_FILES       = js/cuarzo.js \
+                         img/CuarzoIcon.png \
+                         img/CuarzoIcon.svg
 HTML_COLORSTYLE        = AUTO_LIGHT
 HTML_DYNAMIC_SECTIONS  = YES
 HTML_CODE_FOLDING      = NO
