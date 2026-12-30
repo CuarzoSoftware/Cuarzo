@@ -29,6 +29,8 @@ Recommends:     udisks2
 Recommends:     xdg-desktop-portal
 # Videos' first frames as their icons (any thumbnailer will do)
 Recommends:     ffmpegthumbnailer
+# The logos of AppImages (unsquashfs)
+Recommends:     squashfs-tools
 
 %description
 Desk is the desktop of the Cuarzo desktop (its picture and icons) and its file

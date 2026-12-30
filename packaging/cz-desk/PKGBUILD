@@ -11,7 +11,8 @@ optdepends=('xdg-utils: opening files with other apps'
             'udisks2: mounting the disks that are connected, and ejecting them'
             'glib2: files of other disks to their trash (gio)'
             'xdg-desktop-portal: the file chooser as the Open and Save dialogs of apps'
-            'ffmpegthumbnailer: previews of videos')
+            'ffmpegthumbnailer: previews of videos'
+            'squashfs-tools: the logos of AppImages')
 makedepends=(meson ninja)
 source=("$pkgname-$pkgver.tar.xz")
 sha256sums=(SKIP)
