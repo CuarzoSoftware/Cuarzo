@@ -60,6 +60,7 @@ Every library has its own log level. Each accepts an integer, from least to most
 | Variable | Description |
 |---|---|
 | `CZ_AK_BLUR_DEBUG` | Debugging flags for Kay's background blur effect. |
+| `CZ_KAY_FULL_SCENE_PASSES` | `1` makes scenes go through all their nodes on every frame, instead of skipping those where nothing changed. For debugging: if a drawing glitch goes away with it, the skipping is to blame. |
 | `CZ_MARCO_FREEZE_WATCHDOG_MS` | Debugging: dumps the stacks of the app's threads when the main loop is blocked longer than this many milliseconds. |
 
 ## XDGKit
