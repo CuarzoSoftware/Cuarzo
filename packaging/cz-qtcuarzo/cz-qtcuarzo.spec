@@ -14,6 +14,7 @@ BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  wayland-devel
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(cz-core)
+BuildRequires:  pkgconfig(cz-protocols)
 BuildRequires:  pkgconfig(cz-heaven-client)
 
 # Built on Qt's private API, whose symbols are versioned per Qt minor release (Qt_6.11_PRIVATE_API):

@@ -15,6 +15,7 @@ BuildRequires:  pkgconfig(cz-skia)
 BuildRequires:  pkgconfig(cz-ream)
 BuildRequires:  pkgconfig(cz-kay)
 BuildRequires:  pkgconfig(cz-marco)
+BuildRequires:  pkgconfig(cz-settings)
 BuildRequires:  pkgconfig(libsystemd)
 
 # Writing in Chinese, Japanese, Korean...

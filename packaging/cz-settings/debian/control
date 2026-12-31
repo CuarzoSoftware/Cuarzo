@@ -21,9 +21,28 @@ Build-Depends: debhelper-compat (= 13),
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/Settings
 
+Package: libcz-settings0
+Section: libs
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: The settings files of the Cuarzo desktop
+ The library that reads and writes the settings files of the Cuarzo desktop:
+ System Settings writes them, and the compositor and others read them.
+
+Package: libcz-settings-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libcz-settings0 (= ${binary:Version}), ${misc:Depends},
+ libcz-core-dev
+Description: The settings files of the Cuarzo desktop (development files)
+ Headers and pkg-config file for programs that read the settings of the Cuarzo
+ desktop.
+
 Package: cz-settings
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, cz-taskd
+Depends: libcz-settings0 (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}, cz-taskd
 Recommends: tzdata, xkb-data, sound-theme-freedesktop, gsettings-desktop-schemas, libglib2.0-bin
 Description: The Cuarzo desktop's System Settings
  System Settings of the Cuarzo desktop: Wi-Fi, displays, sound, keyboard, mouse

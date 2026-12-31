@@ -7,7 +7,7 @@ pkgdesc="The Cuarzo desktop's session and portal backend"
 arch=(x86_64 aarch64)
 url="https://github.com/CuarzoSoftware/xdg-desktop-portal-cz"
 license=(LGPL-2.1-only)
-makedepends=(meson ninja cz-core wayland libpipewire mesa libdrm systemd)
+makedepends=(meson ninja cz-protocols cz-core wayland libpipewire mesa libdrm systemd)
 source=("$pkgbase-$pkgver.tar.xz")
 sha256sums=(SKIP)
 

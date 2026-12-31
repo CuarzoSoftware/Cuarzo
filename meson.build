@@ -30,6 +30,7 @@ reminders_op    = get_option('with_reminders')
 mail_op         = get_option('with_mail')
 voyager_op      = get_option('with_voyager')
 webkit_op       = get_option('with_webkit') or voyager_op or mail_op
+settings_lib_op = settings_op or crystals_op or text_input_op
 taskd_op        = get_option('with_taskd') or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
 services_op     = get_option('with_services') or firmament_op or settings_op or gazette_op or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
 marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op or text_input_op or launchpad_op or levels_pro_op or retina_op or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
@@ -41,8 +42,9 @@ xdgkit_op       = get_option('with_xdgkit') or marco_op or doorman_op or asset_b
 louvre_op       = get_option('with_louvre') or crystals_op
 srm_op          = get_option('with_srm') or louvre_op
 ream_op         = get_option('with_ream') or srm_op or kay_op or asset_broker_op
-core_op         = get_option('with_core') or ream_op or xdgkit_op or heaven_op or portal_op or services_op or taskd_op
+core_op         = get_option('with_core') or ream_op or xdgkit_op or heaven_op or portal_op or services_op or taskd_op or settings_lib_op
 skia_op         = get_option('with_skia') or core_op
+protocols_op    = get_option('with_protocols') or louvre_op or marco_op or portal_op or qtcuarzo_op
 icon_theme_op   = get_option('with_icon_theme')
 
 # A clone made before they were added doesn't have them
@@ -50,6 +52,10 @@ fs = import('fs')
 
 if (webkit_op and not fs.exists('subprojects/cz-webkit/meson.build')) or (voyager_op and not fs.exists('subprojects/cz-voyager/meson.build'))
     error('Mail and Voyager (the web browser) need WebKit\'s sources, and Voyager its own. Get them with "git submodule update --init subprojects/cz-webkit subprojects/cz-voyager", or build without them: -Dwith_mail=false -Dwith_voyager=false -Dwith_webkit=false')
+endif
+
+if protocols_op
+    cz_protocols_proj = subproject('cz-protocols')
 endif
 
 if skia_op
@@ -113,6 +119,11 @@ if marco_op
     cz_marco_proj    = subproject('cz-marco')
 endif
 
+# Without with_settings, only its library: the settings files, which Crystals and Text Input read
+if settings_lib_op
+    cz_settings_proj = subproject('cz-settings')
+endif
+
 if crystals_op
     cz_crystals_proj = subproject('cz-crystals')
 endif
@@ -143,10 +154,6 @@ endif
 
 if doorman_op
     cz_doorman_proj  = subproject('cz-doorman')
-endif
-
-if settings_op
-    cz_settings_proj = subproject('cz-settings')
 endif
 
 if gazette_op

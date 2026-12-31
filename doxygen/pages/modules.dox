@@ -33,7 +33,11 @@ the logger.
 - **Animations**: @ref CZ::CZAnimation "CZAnimation", @ref CZ::CZLinearAnimation "CZLinearAnimation" and @ref CZ::CZSpringAnimation "CZSpringAnimation".
 - **D-Bus**: @ref CZ::CZBus "CZBus" connects to the system and user buses from the event loop;
   @ref CZ::CZBusWorker "CZBusWorker" runs blocking calls on a background thread and hands their results back to it.
-- **Utilities**: CZTransform, @ref CZ::CZRRect "CZRRect", @ref CZ::CZBitset "CZBitset", @ref CZ::CZSpFd "CZSpFd", shared memory,
+- **Files and programs**: @ref CZ::CZPaths "CZPaths" (the XDG directories), @ref CZ::CZFileUtils "CZFileUtils" (reading files, and writing them
+  so they're never left half written), @ref CZ::CZFileMonitor "CZFileMonitor" (tells when a file changes), @ref CZ::CZConfigFile "CZConfigFile" (reads
+  settings files, with their groups), @ref CZ::CZRecordFile "CZRecordFile" (lists of records) and @ref CZ::CZProcess "CZProcess"
+  (starts programs, and reads what they print).
+- **Utilities**: @ref CZ::CZStringUtils "CZStringUtils", @ref CZ::CZBase64 "CZBase64", CZTransform, @ref CZ::CZRRect "CZRRect", @ref CZ::CZBitset "CZBitset", @ref CZ::CZSpFd "CZSpFd", shared memory,
   string, math and region helpers.
 - **Dates and more**: CZDate (days, months and times, as text too, and the menu bar's clock), @ref CZ::CZBattery "CZBattery"
   (its charge and icon) and @ref CZ::CZCubicBezier "CZCubicBezier" (easing curves like CSS ones).
@@ -200,6 +204,8 @@ If you are new to Marco, start with @ref marco_tutorial_page "Creating an App", 
   sidebar with the window buttons), @ref CZ::MPopUpButton "MPopUpButton" (a drop-down list opening an MMenu) and the menu
   items (@ref CZ::MMenuView "MMenuView", @ref CZ::MMenuAction "MMenuAction",
   @ref CZ::MMenuDivider "MMenuDivider", @ref CZ::MMenuShortcut "MMenuShortcut").
+- Drag & drop: @ref CZ::MDNDOffer "MDNDOffer" also reads the files dropped in a window, and @ref CZ::MDragBadge "MDragBadge" is the label that follows the
+  pointer while rows of a list are dragged.
 - Extensions for desktop components: foreign toplevel management (@ref CZ::MForeignToplevelManager "MForeignToplevelManager"),
   output management (@ref CZ::MOutputManager "MOutputManager") and session locking.
 */
@@ -226,6 +232,7 @@ database and the trash.
 - @ref CZ::XDGKit "XDGKit" is the entry point; @ref CZ::XDGIconThemeManager "XDGIconThemeManager" finds a @ref CZ::XDGIcon "XDGIcon" by name, size,
   scale and theme.
 - @ref CZ::XDGDesktopEntry "XDGDesktopEntry", @ref CZ::XDGMimeDatabase "XDGMimeDatabase", @ref CZ::XDGTerminal "XDGTerminal", @ref CZ::XDGBrowser "XDGBrowser" and @ref CZ::XDGTrash "XDGTrash".
+- @ref CZ::XDGUri "XDGUri" (`file://` URIs, and lists of them) and @ref CZ::XDGUserDirs "XDGUserDirs" (Desktop, Documents, Downloads…).
 - Helper functions in the @ref CZ::XDGUtils "XDGUtils" namespace.
 */
 
@@ -267,8 +274,51 @@ Like @ref CZ::CZCore "CZCore", each one is shared by the process: `GetOrMake()` 
   Both are @ref CZ::SVDAV "SVDAV" clients: the requests and answers they share.
 - @ref CZ::SVAccountSync "SVAccountSync": when to sync an app's data with the accounts (every few minutes, when it's asked, when
   there's something to send, or they change), in a background thread. The app only says how to sync one.
+- @ref CZ::SVDAVSync "SVDAVSync": syncs collections of a CalDAV or CardDAV server with an app's own files, both ways, for the tasks of apps
+  like Calendar, Contacts and Reminders. @ref CZ::SVICal "SVICal" reads and writes the text of iCalendar and vCard files.
 - @ref CZ::SVMail "SVMail": finds the servers of a mail account from its address, and checks them.
   @ref CZ::SVIMAP "SVIMAP" and @ref CZ::SVPOP3 "SVPOP3" get its messages, and @ref CZ::SVSMTP "SVSMTP" sends them.
+*/
+
+/**
+@defgroup module_settings Settings
+@brief The settings files of the Cuarzo desktop: System Settings writes them, the compositor and others read them.
+
+<table class="cz-module-info">
+<tr><th>Header</th><td><tt>\#include <CZ/Settings/CZConfigMouse.h></tt></td></tr>
+<tr><th>pkg-config</th><td><tt>cz-settings</tt></td></tr>
+<tr><th>Meson</th><td><tt>dependency('cz-settings')</tt></td></tr>
+<tr><th>Depends on</th><td>@ref module_core</td></tr>
+</table>
+
+Each struct is one file: what is in it, its defaults and its limits, in one place. `Load()` gives what is
+saved, with the defaults for what isn't, `save()` writes it and `FilePath()` tells where it is, e.g. to
+watch it with @ref CZ::CZFileMonitor "CZFileMonitor":
+
+@code
+CZConfigMouse mouse { CZConfigMouse::Load() };
+mouse.naturalScrolling = false;
+mouse.save(); // Crystals applies it right away
+@endcode
+
+<h2 id="module_settings_overview">Main Classes</h2>
+
+- @ref CZ::CZConfigAccessibility "CZConfigAccessibility": zoom, transparency and debugging.
+- @ref CZ::CZConfigDisplays "CZConfigDisplays": what each display has besides its output configuration.
+- @ref CZ::CZConfigGraphics "CZConfigGraphics": the GPU, the graphics API and how frames are presented.
+- @ref CZ::CZConfigInputMethod "CZConfigInputMethod": what types other languages, run by cz-text-input.
+- @ref CZ::CZConfigKeyboard "CZConfigKeyboard": key repeat, layouts and the backlight.
+- @ref CZ::CZConfigLockScreen "CZConfigLockScreen": when the password is asked for.
+- @ref CZ::CZConfigMouse "CZConfigMouse": speeds, natural scrolling and the double click time.
+- @ref CZ::CZConfigSound "CZConfigSound": alerts and sound effects.
+- @ref CZ::CZConfigTablet "CZConfigTablet": graphics tablets, the pen and the buttons.
+- @ref CZ::CZConfigTrackpad "CZConfigTrackpad": speed, clicks and gestures.
+- @ref CZ::CZConfigWindows "CZConfigWindows": snapping and tabs.
+
+The library is part of the System Settings app's project. To build only the library, set its
+`with_settings` option to `false`.
+
+To read or write the settings files of your own app, see @ref CZ::CZConfigFile "CZConfigFile".
 */
 
 /**
@@ -336,7 +386,7 @@ use the same GPU buffers. Requesting the same icon, size and device again return
 - `ABCore::IconProvider()` plugs icons into Kay's image nodes, and `ABCore::SizedProvider()` an image that's loaded again at the
   size it's shown at.
 - @ref CZ::ABServer "ABServer" is the service; the @ref CZ::ABProtocol "ABProtocol" namespace documents its wire protocol, and
-  ABGenerators the assets it can generate.
+  ABGenerators the assets it can generate. It also draws the shadow and the rounded corners of windows for apps and compositors.
 */
 
 /**

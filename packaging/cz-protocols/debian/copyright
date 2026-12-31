@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cz-protocols
+Source: https://github.com/CuarzoSoftware/WaylandProtocols
+Comment: Each protocol has its own license (MIT or similar), at the start of its XML file.
+
+Files: *
+Copyright: Cuarzo Software
+License: LGPL-2.1
+ See /usr/share/common-licenses/LGPL-2.1.

@@ -34,6 +34,7 @@ jobs:
             subprojects/cz-marco \
             subprojects/cz-xdgkit \
             subprojects/cz-services \
+            subprojects/cz-settings \
             subprojects/cz-heaven \
             subprojects/cz-asset-broker \
             subprojects/cz-taskd

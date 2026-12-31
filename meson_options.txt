@@ -1,3 +1,7 @@
+option('with_protocols',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Protocols')
 option('with_skia',
        type : 'boolean',
        value : true,
@@ -101,7 +105,7 @@ option('with_asset_broker',
 option('with_settings',
        type : 'boolean',
        value : true,
-       description : 'Enable building Settings (cz-settings, the System Settings app)')
+       description : 'Enable building Settings (cz-settings, the System Settings app). Its library, with the settings files, is also built for Crystals and Text Input')
 
 option('with_gazette',
        type : 'boolean',

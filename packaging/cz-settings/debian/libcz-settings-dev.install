@@ -1,0 +1,3 @@
+usr/include/CZ/Settings
+usr/lib/*/libcz-settings.so
+usr/lib/*/pkgconfig/cz-settings.pc

@@ -1,5 +1,6 @@
 # The projects sent to OBS (see obs-release.py), dependencies first. Each one is a submodule
 # (subprojects/<name>) with its packaging files in packaging/<name>/.
+cz-protocols
 cz-skia
 cz-core
 cz-ream
@@ -14,11 +15,11 @@ cz-yoga
 cz-webkit
 cz-kay
 cz-marco
+cz-settings
 cz-crystals
 cz-firmament
 cz-shelf
 cz-desk
-cz-settings
 cz-gazette
 cz-text-input
 cz-launchpad

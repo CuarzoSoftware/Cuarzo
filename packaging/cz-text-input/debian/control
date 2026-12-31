@@ -12,6 +12,7 @@ Build-Depends: debhelper-compat (= 13),
  libcz-ream-dev,
  libcz-kay-dev,
  libcz-marco-dev,
+ libcz-settings-dev,
  libsystemd-dev
 Standards-Version: 4.6.2
 Homepage: https://github.com/CuarzoSoftware/TextInput

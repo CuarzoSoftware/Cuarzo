@@ -28,6 +28,7 @@ MODULES = {
     'cz-marco':        'module_marco',
     'cz-xdgkit':       'module_xdgkit',
     'cz-services':     'module_services',
+    'cz-settings':     'module_settings',
     'cz-heaven':       'module_heaven',
     'cz-asset-broker': 'module_asset_broker',
     'cz-taskd':        'module_taskd',

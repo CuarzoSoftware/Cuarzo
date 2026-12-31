@@ -64,7 +64,7 @@ Homepage: https://github.com/CuarzoSoftware/WebKit
 Package: cz-webkit
 Architecture: amd64 arm64
 Depends: ${shlibs:Depends}, ${misc:Depends}, bubblewrap, xdg-dbus-proxy,
- gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-gl
+ gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-nice, gstreamer1.0-gl
 Recommends: gstreamer1.0-libav, gstreamer1.0-pipewire
 Description: WPE WebKit with some changes, for the Cuarzo desktop
  The web engine of Voyager and Mail, the web browser and the mail app of the

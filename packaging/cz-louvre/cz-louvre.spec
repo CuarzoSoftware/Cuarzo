@@ -11,6 +11,8 @@ Source0:        %{name}-%{version}.tar.xz
 
 BuildRequires:  meson
 BuildRequires:  gcc-c++
+BuildRequires:  wayland-devel
+BuildRequires:  pkgconfig(cz-protocols)
 BuildRequires:  pkgconfig(cz-core)
 BuildRequires:  pkgconfig(cz-skia)
 BuildRequires:  pkgconfig(cz-srm)

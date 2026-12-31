@@ -104,3 +104,6 @@
 [submodule "subprojects/cz-voyager"]
 	path = subprojects/cz-voyager
 	url = https://github.com/CuarzoSoftware/Voyager.git
+[submodule "subprojects/cz-protocols"]
+	path = subprojects/cz-protocols
+	url = https://github.com/CuarzoSoftware/WaylandProtocols.git

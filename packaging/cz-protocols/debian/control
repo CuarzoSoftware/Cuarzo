@@ -1,0 +1,16 @@
+Source: cz-protocols
+Section: devel
+Priority: optional
+Maintainer: Eduardo Hopperdietzel <ehopperdietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ ninja-build
+Standards-Version: 4.6.2
+Homepage: https://github.com/CuarzoSoftware/WaylandProtocols
+
+Package: cz-protocols
+Architecture: all
+Depends: ${misc:Depends}
+Description: Wayland protocols used by the Cuarzo projects
+ The Wayland protocols used by the Cuarzo projects, as XML files, only needed
+ to build them.

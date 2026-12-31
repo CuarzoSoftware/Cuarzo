@@ -636,6 +636,7 @@ html.dark-mode .cz-hero .cz-buttons a.cz-primary {
 .cz-card.cz-indigo { --cz-card-color: #4f5bef; }
 .cz-card.cz-lime   { --cz-card-color: #a3cc16; }
 .cz-card.cz-slate  { --cz-card-color: #7587a0; }
+.cz-card.cz-gray   { --cz-card-color: #6b7280; }
 
 /* ------------------------------------------------------------------------ */
 /* Tables in text (Markdown and HTML)                                        */

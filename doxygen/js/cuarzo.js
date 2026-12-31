@@ -21,6 +21,7 @@
         'Marco': 'cz-marco',
         'XDGKit': 'cz-xdgkit',
         'Services': 'cz-services',
+        'Settings': 'cz-settings',
         'Heaven Bar': 'cz-heaven-bar',
         'Heaven Client': 'cz-heaven-client',
         'Heaven Compositor': 'cz-heaven-compositor',

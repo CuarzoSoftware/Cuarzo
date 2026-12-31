@@ -12,6 +12,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  wayland-devel
 BuildRequires:  pkgconfig(cz-core)
+BuildRequires:  pkgconfig(cz-protocols)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(libpipewire-0.3) >= 0.3.62
 BuildRequires:  pkgconfig(gbm)

@@ -6,7 +6,7 @@ pkgdesc="The Cuarzo desktop's emoji picker and input methods"
 arch=(x86_64 aarch64)
 url="https://github.com/CuarzoSoftware/TextInput"
 license=(LGPL-2.1-only)
-depends=(cz-core cz-skia cz-ream cz-kay cz-marco systemd-libs)
+depends=(cz-core cz-skia cz-ream cz-kay cz-marco cz-settings systemd-libs)
 optdepends=('ibus: writing in Chinese, Japanese, Korean...'
             'fcitx5: the same, instead of IBus')
 makedepends=(meson ninja)
