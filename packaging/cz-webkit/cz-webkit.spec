@@ -96,6 +96,7 @@ Requires:       xdg-dbus-proxy
 # Video, audio and calls
 Requires:       gstreamer1-plugins-good
 Requires:       gstreamer1-plugins-bad-free
+Requires:       libnice-gstreamer1
 Recommends:     gstreamer1-plugin-libav
 # Sharing the screen
 Recommends:     pipewire-gstreamer
