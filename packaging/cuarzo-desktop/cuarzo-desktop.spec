@@ -15,6 +15,7 @@ Requires:       cz-firmament
 Requires:       cz-shelf
 Requires:       cz-desk
 Requires:       cz-gazette
+Requires:       cz-text-input
 Requires:       cz-launchpad
 Requires:       cz-doorman
 Requires:       cz-settings

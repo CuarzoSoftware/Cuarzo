@@ -108,6 +108,11 @@ option('with_gazette',
        value : true,
        description : 'Enable building Gazette (cz-gazette, the notifications daemon: banners and notification center)')
 
+option('with_text_input',
+       type : 'boolean',
+       value : true,
+       description : 'Enable building Text Input (cz-text-input, the emoji picker for every app, which also runs the input method chosen in Settings)')
+
 option('with_launchpad',
        type : 'boolean',
        value : true,

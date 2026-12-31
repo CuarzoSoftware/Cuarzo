@@ -7,7 +7,7 @@ Name:           cz-kay
 Version:        @VERSION@
 Release:        1%{?dist}
 Summary:        Cuarzo C++ GUI toolkit powered by Skia and Yoga
-License:        LGPL-2.1-only
+License:        LGPL-2.1-only AND Unicode-3.0
 URL:            https://github.com/CuarzoSoftware/Kay
 Source0:        %{name}-%{version}.tar.xz
 

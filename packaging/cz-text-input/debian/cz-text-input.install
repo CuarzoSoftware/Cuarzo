@@ -1,0 +1,2 @@
+usr/bin/cz-text-input
+usr/lib/systemd/user/cz-text-input.service

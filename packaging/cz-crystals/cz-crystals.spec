@@ -43,6 +43,7 @@ Recommends:     cz-firmament
 Recommends:     cz-shelf
 Recommends:     cz-desk
 Recommends:     cz-gazette
+Recommends:     cz-text-input
 Recommends:     cz-launchpad
 # Its sounds (e.g. changing the volume) and what plays them
 Recommends:     sound-theme-freedesktop

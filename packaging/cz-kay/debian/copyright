@@ -11,3 +11,9 @@ Files: assets/fonts/MaterialIconsRound-Regular.*
 Copyright: Google LLC
 License: Apache-2.0
  See /usr/share/common-licenses/Apache-2.0.
+
+Files: src/CZ/AK/AKEmojiData.cpp
+Copyright: Unicode, Inc.
+License: Unicode-3.0
+ The names and keywords of the emojis, made from Unicode's data files, under the
+ Unicode License v3: https://www.unicode.org/license.txt

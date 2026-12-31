@@ -1,0 +1,23 @@
+# @VERSION@ is filled in by packaging/obs-release.py
+pkgname=cz-text-input
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="The Cuarzo desktop's emoji picker and input methods"
+arch=(x86_64 aarch64)
+url="https://github.com/CuarzoSoftware/TextInput"
+license=(LGPL-2.1-only)
+depends=(cz-core cz-skia cz-ream cz-kay cz-marco systemd-libs)
+optdepends=('ibus: writing in Chinese, Japanese, Korean...'
+            'fcitx5: the same, instead of IBus')
+makedepends=(meson ninja)
+source=("$pkgname-$pkgver.tar.xz")
+sha256sums=(SKIP)
+
+build() {
+    arch-meson "$pkgname-$pkgver" build --wrap-mode=nofallback
+    meson compile -C build
+}
+
+package() {
+    meson install -C build --destdir "$pkgdir"
+}

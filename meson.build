@@ -19,6 +19,7 @@ portal_op       = get_option('with_portal')
 doorman_op      = get_option('with_doorman')
 settings_op     = get_option('with_settings')
 gazette_op      = get_option('with_gazette')
+text_input_op   = get_option('with_text_input')
 launchpad_op    = get_option('with_launchpad')
 levels_pro_op   = get_option('with_levels_pro')
 audiobox_op     = get_option('with_audiobox')
@@ -31,7 +32,7 @@ voyager_op      = get_option('with_voyager')
 webkit_op       = get_option('with_webkit') or voyager_op or mail_op
 taskd_op        = get_option('with_taskd') or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
 services_op     = get_option('with_services') or firmament_op or settings_op or gazette_op or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
-marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op or launchpad_op or levels_pro_op or retina_op or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
+marco_op        = get_option('with_marco') or firmament_op or shelf_op or desk_op or doorman_op or settings_op or gazette_op or text_input_op or launchpad_op or levels_pro_op or retina_op or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
 heaven_op       = get_option('with_heaven') or marco_op or firmament_op or settings_op or desk_op or qtcuarzo_op or levels_pro_op or retina_op or calendar_op or contacts_op or reminders_op or mail_op or voyager_op
 kay_op          = get_option('with_kay') or marco_op or audiobox_op or webkit_op
 yoga_op         = get_option('with_yoga') or kay_op
@@ -150,6 +151,10 @@ endif
 
 if gazette_op
     cz_gazette_proj  = subproject('cz-gazette')
+endif
+
+if text_input_op
+    cz_text_input_proj = subproject('cz-text-input')
 endif
 
 if launchpad_op

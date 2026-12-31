@@ -51,6 +51,7 @@ This repository brings every project together as submodules, pinned to versions 
 - 🚀 [Doorman](https://github.com/CuarzoSoftware/Doorman) (lock screen)
 - 🚀 [Settings](https://github.com/CuarzoSoftware/Settings) (System Settings app)
 - 🚀 [Gazette](https://github.com/CuarzoSoftware/Gazette) (notifications: banners and notification center)
+- 🚀 [Text Input](https://github.com/CuarzoSoftware/TextInput) (the emoji picker for every app, and input methods)
 - 🚀 [Launchpad](https://github.com/CuarzoSoftware/Launchpad) (app launcher: every app in pages, search and groups)
 - 🚀 [Levels Pro](https://github.com/CuarzoSoftware/Levels-Pro) (digital audio workstation: audio and software instrument tracks, a mixer, CLAP plug-ins)
 - 🚀 [Retina](https://github.com/CuarzoSoftware/Retina) (image and PDF viewer and editor: markup, crop, color adjustments, export)
