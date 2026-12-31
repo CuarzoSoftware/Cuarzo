@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['t_20show_20up_20or_20doesn_20t_20work_0',['Wi-Fi doesn&apos;t show up or doesn&apos;t work',['../troubleshooting_wifi_page.html',1,'troubleshooting_page']]],
+  ['t_20work_1',['Wi-Fi doesn&apos;t show up or doesn&apos;t work',['../troubleshooting_wifi_page.html',1,'troubleshooting_page']]],
+  ['the_20compositor_20lcompositor_2',['3. The Compositor (LCompositor)',['../tutorial_03_page.html',1,'tutorial_page']]],
+  ['the_20cuarzo_20framework_3',['The Cuarzo Framework',['../index.html',1,'']]],
+  ['the_20desktop_20the_20top_20bar_20and_20the_20dock_4',['10. The Desktop, the Top Bar and the Dock',['../tutorial_10_page.html',1,'tutorial_page']]],
+  ['the_20dock_5',['the Dock',['../tutorial_10_page.html',1,'10. The Desktop, the Top Bar and the Dock'],['../tutorial_16_page.html',1,'16. Minimizing into the Dock']]],
+  ['the_20first_20window_6',['2. The First Window',['../marco_tutorial_02_page.html',1,'marco_tutorial_page']]],
+  ['the_20global_20menu_20lclient_7',['11. The Global Menu (LClient)',['../tutorial_11_page.html',1,'tutorial_page']]],
+  ['the_20grid_20of_20icons_8',['5. The Grid of Icons',['../marco_tutorial_05_page.html',1,'marco_tutorial_page']]],
+  ['the_20icon_20themes_9',['4. The Icon Themes',['../marco_tutorial_04_page.html',1,'marco_tutorial_page']]],
+  ['the_20keyboard_20lkeyboard_10',['7. The Keyboard (LKeyboard)',['../tutorial_07_page.html',1,'tutorial_page']]],
+  ['the_20pointer_20lpointer_11',['8. The Pointer (LPointer)',['../tutorial_08_page.html',1,'tutorial_page']]],
+  ['the_20project_12',['2. Setting Up the Project',['../tutorial_02_page.html',1,'tutorial_page']]],
+  ['the_20screen_20limagecapturemanager_13',['17. Sharing the Screen (LImageCaptureManager)',['../tutorial_17_page.html',1,'tutorial_page']]],
+  ['the_20seat_20lseat_14',['6. The Seat (LSeat)',['../tutorial_06_page.html',1,'tutorial_page']]],
+  ['the_20top_20bar_20and_20the_20dock_15',['10. The Desktop, the Top Bar and the Dock',['../tutorial_10_page.html',1,'tutorial_page']]],
+  ['the_20touchscreen_20ltouch_16',['9. The Touchscreen (LTouch)',['../tutorial_09_page.html',1,'tutorial_page']]],
+  ['themes_17',['4. The Icon Themes',['../marco_tutorial_04_page.html',1,'marco_tutorial_page']]],
+  ['title_20bars_20shadows_20and_20animations_18',['14. Title Bars, Shadows and Animations',['../tutorial_14_page.html',1,'tutorial_page']]],
+  ['to_20go_20next_19',['to Go Next',['../marco_tutorial_11_page.html',1,'11. Installing It, and Where to Go Next'],['../tutorial_18_page.html',1,'18. Where to Go Next']]],
+  ['top_20bar_20and_20the_20dock_20',['10. The Desktop, the Top Bar and the Dock',['../tutorial_10_page.html',1,'tutorial_page']]],
+  ['touchscreen_20ltouch_21',['9. The Touchscreen (LTouch)',['../tutorial_09_page.html',1,'tutorial_page']]],
+  ['troubleshooting_22',['Troubleshooting',['../troubleshooting_page.html',1,'']]],
+  ['tutorial_3a_20build_20a_20wayland_20compositor_23',['Tutorial: Build a Wayland Compositor',['../tutorial_page.html',1,'']]],
+  ['tutorial_3a_20build_20an_20app_20with_20marco_24',['Tutorial: Build an App with Marco',['../marco_tutorial_page.html',1,'']]]
+];

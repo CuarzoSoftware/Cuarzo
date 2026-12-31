@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 419 398.25" stroke-width="0.6" stroke-linejoin="miter">
+  <title>Cuarzo</title>
+  <polygon fill="#f6a80d" stroke="#f6a80d" points="0,183 142.5,0 206,70.5 83.75,227"/>
+  <polygon fill="#1c8bd5" stroke="#1c8bd5" points="142.5,0 362.75,2.5 206,70.5"/>
+  <polygon fill="#7f2885" stroke="#7f2885" points="206,70.5 362.75,2.5 333.5,170"/>
+  <polygon fill="#d0212f" stroke="#d0212f" points="362.75,2.5 419,215.5 333.5,170"/>
+  <polygon fill="#3ca833" stroke="#3ca833" points="83.75,227 206,70.5 333.5,170 211.25,326.5"/>
+  <polygon fill="#1c8bd5" stroke="#1c8bd5" points="333.5,170 419,215.5 276.5,398.25 211.25,326.5"/>
+  <polygon fill="#f6a80d" stroke="#f6a80d" points="56.25,395.75 211.25,326.5 276.5,398.25"/>
+  <polygon fill="#d0212f" stroke="#d0212f" points="83.75,227 211.25,326.5 56.25,395.75"/>
+  <polygon fill="#7f2885" stroke="#7f2885" points="0,183 83.75,227 56.25,395.75"/>
+</svg>
