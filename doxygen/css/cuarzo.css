@@ -2,9 +2,8 @@
  * Cuarzo Framework documentation theme.
  *
  * Applied on top of doxygen-awesome.css (base layout, without the sidebar-only
- * variant). Structure after Qt's documentation (top bar, narrow sidebar,
- * compact member summaries, signature blocks, class info table built by
- * js/cuarzo.js), with a modern finish: Inter, rounded cards, soft borders,
+ * variant). Structure after Qt's documentation (top bar, compact member
+ * summaries, signature blocks, class info table built by js/cuarzo.js), with a modern finish: Inter, rounded cards, soft borders,
  * a strip with the logo's colors and a hero on the main page.
  */
 
@@ -76,7 +75,6 @@ html {
     --title-font-size: 34px;
     --content-line-height: 1.65;
     --content-maxwidth: 1060px;
-    --side-nav-fixed-width: 260px;
     --tree-item-height: 30px;
     --border-radius-large: var(--cz-radius);
     --border-radius-medium: var(--cz-radius-small);
@@ -209,6 +207,13 @@ a:hover, .contents a.el:hover {
     position: relative;
 }
 
+/* The button of the phones' menu: hidden past the right edge, it'd make the page wider */
+@media screen and (min-width: 768px) {
+    .main-menu-btn {
+        display: none;
+    }
+}
+
 /* Strip with the logo's colors */
 #top::before {
     content: "";
@@ -322,61 +327,6 @@ a:hover, .contents a.el:hover {
 #MSearchBox:focus-within {
     border-color: var(--cz-accent);
     box-shadow: 0 0 0 3px var(--cz-accent-soft);
-}
-
-/* ------------------------------------------------------------------------ */
-/* Sidebar                                                                   */
-/* ------------------------------------------------------------------------ */
-
-#side-nav {
-    border-right: 1px solid var(--cz-border);
-    background: var(--cz-sidebar-background);
-}
-
-#nav-tree {
-    background: var(--cz-sidebar-background);
-    padding: 12px 8px 0 4px;
-}
-
-#nav-tree .label {
-    font-family: var(--cz-font);
-    font-size: var(--navigation-font-size);
-}
-
-#nav-tree .label a {
-    color: var(--cz-text-muted);
-}
-
-#nav-tree .item {
-    border-radius: var(--cz-radius-small);
-    margin: 1px 0;
-}
-
-#nav-tree .item:hover {
-    background: var(--cz-surface-alt);
-}
-
-#nav-tree .item:hover .label a {
-    color: var(--cz-text);
-}
-
-#nav-tree .selected {
-    background: var(--cz-accent-soft);
-    box-shadow: none;
-}
-
-#nav-tree .selected .label a {
-    color: var(--cz-accent);
-    font-weight: 600;
-}
-
-#nav-sync {
-    display: none;
-}
-
-.ui-resizable-e {
-    width: 4px;
-    background: transparent;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -1265,4 +1215,21 @@ div.dotgraph {
 
 .cz-faq-empty {
     color: var(--cz-text-muted);
+}
+
+/* Keys, see Shortcuts.md */
+kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--separator-color);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--code-background);
+    color: inherit;
+    font: 500 0.85em var(--font-family);
+    white-space: nowrap;
+}
+
+.cz-keys {
+    white-space: nowrap;
 }

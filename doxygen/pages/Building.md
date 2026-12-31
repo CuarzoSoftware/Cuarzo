@@ -1,4 +1,4 @@
-# Building {#building_page}
+# Building Cuarzo {#building_page}
 
 The [Cuarzo repository](https://github.com/CuarzoSoftware/Cuarzo) builds every library and
 application of the framework together, with versions known to work with each other. The

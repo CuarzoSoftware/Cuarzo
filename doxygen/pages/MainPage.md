@@ -6,6 +6,8 @@
 <div class="cz-hero-lead">C++ libraries for building Linux desktops: Wayland compositors, Wayland applications and the components of a desktop session (panels, docks, menus, lock screens). They share one core and one graphics stack, so they can be used together or on their own.</div>
 <div class="cz-buttons">
 <a class="cz-primary" href="building_page.html">Get started</a>
+<a href="marco_tutorial_page.html">App tutorial</a>
+<a href="tutorial_page.html">Compositor tutorial</a>
 <a href="topics.html">Browse modules</a>
 <a href="annotated.html">All classes</a>
 </div>
@@ -46,5 +48,6 @@ Or with pkg-config directly:
 $ g++ -std=c++20 main.cpp $(pkg-config --cflags --libs cz-marco) -o my-app
 ```
 
-See @ref building_page to build and install the framework, and @ref environment_page for the
-environment variables the libraries read. If something doesn't work, see @ref troubleshooting_page.
+See @ref building_page to build and install the framework, @ref marco_tutorial_page to learn
+Marco and Kay by making an app, @ref tutorial_page to learn Louvre by making a desktop, and @ref environment_page for the
+environment variables the libraries read. The shortcuts of the desktop are in @ref shortcuts_page. If something doesn't work, see @ref troubleshooting_page.

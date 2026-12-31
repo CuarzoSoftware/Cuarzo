@@ -112,6 +112,8 @@ INPUT                  = pages \
                          ../subprojects/cz-heaven/src/CZ/Heaven \
                          ../subprojects/cz-asset-broker/src/CZ/AssetBroker \
                          ../subprojects/cz-taskd/src/CZ/Taskd \
+                         ../subprojects/cz-louvre/doxygen/md/tutorial \
+                         ../subprojects/cz-marco/doxygen/md/tutorial \
                          ../subprojects/cz-kay/doxygen/md/doc \
                          ../subprojects/cz-ream/doxygen/md/Abstraction.md
 
@@ -177,9 +179,8 @@ HTML_CODE_FOLDING      = NO
 HTML_COPY_CLIPBOARD    = YES
 HTML_INDEX_NUM_ENTRIES = 1
 DISABLE_INDEX          = NO
-GENERATE_TREEVIEW      = YES
+GENERATE_TREEVIEW      = NO
 FULL_SIDEBAR           = NO
-TREEVIEW_WIDTH         = 260
 ENUM_VALUES_PER_LINE   = 20
 SEARCHENGINE           = YES
 SERVER_BASED_SEARCH    = NO

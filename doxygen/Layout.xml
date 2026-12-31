@@ -12,13 +12,14 @@
       <tab type="classmembers" visible="yes" title="All Members" intro=""/>
     </tab>
     <tab type="usergroup" visible="yes" title="Guides" url="@ref building_page">
-      <tab type="user" visible="yes" title="Building" url="@ref building_page"/>
+      <tab type="user" visible="yes" title="Building Cuarzo" url="@ref building_page"/>
       <tab type="user" visible="yes" title="Environment Variables" url="@ref environment_page"/>
+      <tab type="user" visible="yes" title="Shortcuts" url="@ref shortcuts_page"/>
       <tab type="user" visible="yes" title="Troubleshooting" url="@ref troubleshooting_page"/>
-      <tab type="user" visible="yes" title="Ream: Abstraction" url="@ref abstraction_page"/>
-      <tab type="user" visible="yes" title="Kay: Core Components" url="@ref core_components_page"/>
-      <tab type="user" visible="yes" title="Kay: Creating Components" url="@ref creating_components_page"/>
-      <tab type="user" visible="yes" title="Kay: Event System" url="@ref events_page"/>
+      <tab type="user" visible="yes" title="Creating an App" url="@ref marco_tutorial_page"/>
+      <tab type="user" visible="yes" title="Creating a Compositor" url="@ref tutorial_page"/>
+      <tab type="user" visible="yes" title="Ream Abstraction" url="@ref abstraction_page"/>
+      <tab type="user" visible="yes" title="Kay's Architecture" url="@ref kay_architecture_page"/>
     </tab>
   </navindex>
 

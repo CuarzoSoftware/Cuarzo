@@ -108,6 +108,8 @@ you customize it class by class. It handles the DRM and Wayland backends, input 
 libinput, buffer management, explicit synchronization, fractional scaling, multi-GPU setups and
 around forty Wayland protocols.
 
+If you are new to Louvre, start with @ref tutorial_page "Creating a Compositor", a small desktop made step by step, from an empty project.
+
 <h2 id="module_louvre_overview">Main Classes</h2>
 
 - @ref CZ::LCompositor "LCompositor" is the entry point; override its `createObjectRequest()` to return your own
@@ -145,7 +147,8 @@ Wayland clients (through @ref module_marco) or in compositors.
   (@ref CZ::AKKnob "AKKnob"), number fields with a stepper (@ref CZ::AKNumberField "AKNumberField"), audio meters
   (@ref CZ::AKLevelMeter "AKLevelMeter"), level meters
   (@ref CZ::AKLevelIndicator "AKLevelIndicator"), progress bars (@ref CZ::AKProgressBar "AKProgressBar"), text fields (@ref CZ::AKTextInput "AKTextInput", @ref CZ::AKSearchField "AKSearchField",
-  @ref CZ::AKCoreTextEditor "AKCoreTextEditor", also with styles and pictures), color swatches (@ref CZ::AKColorSwatch "AKColorSwatch"), settings forms (@ref CZ::AKFormSection "AKFormSection" with
+  @ref CZ::AKCoreTextEditor "AKCoreTextEditor", also with styles and pictures), an emoji picker (@ref CZ::AKEmojiPicker "AKEmojiPicker", shown in
+  any text field with Ctrl+Super+Space), color swatches (@ref CZ::AKColorSwatch "AKColorSwatch"), settings forms (@ref CZ::AKFormSection "AKFormSection" with
   @ref CZ::AKFormRow "AKFormRow" rows), inspectors (collapsible @ref CZ::AKDisclosureSection "AKDisclosureSection" sections with
   @ref CZ::AKInfoRow "AKInfoRow" label/value rows), sidebars (@ref CZ::AKSidebarList "AKSidebarList", @ref CZ::AKSidebarItem "AKSidebarItem"),
   icons (@ref CZ::AKFontIcon "AKFontIcon", @ref CZ::AKIconTile "AKIconTile", @ref CZ::AKWiFiIcon "AKWiFiIcon"),
@@ -160,7 +163,7 @@ Wayland clients (through @ref module_marco) or in compositors.
   <tt>cz-kay-webview</tt>, so Kay itself doesn't depend on WebKit.
 - @ref CZ::AKDesktopBackground "AKDesktopBackground" is the desktop background the user chose, for what shows it too.
 
-Guides: @ref core_components_page, @ref creating_components_page and @ref events_page.
+To know how it works, see @ref kay_architecture_page. To learn it by making an app, follow @ref marco_tutorial_page.
 */
 
 /**
@@ -176,6 +179,8 @@ Guides: @ref core_components_page, @ref creating_components_page and @ref events
 
 Marco connects to the Wayland compositor, creates the Ream context and gives each surface a Kay
 scene, so windows, popups and panels are built with Kay nodes.
+
+If you are new to Marco, start with @ref marco_tutorial_page "Creating an App", a complete app made step by step, from an empty project.
 
 <h2 id="module_marco_overview">Main Classes</h2>
 
