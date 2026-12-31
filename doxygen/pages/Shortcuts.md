@@ -103,7 +103,8 @@ The shortcuts of the other apps are next to each item of their menus, in the top
 ## For Development
 
 Crystals also has these, inherited from Louvre. **Careful with the first one: it ends the session right away**, without
-asking the apps to save anything.
+asking the apps to save anything. They can be turned off in **System Settings › Accessibility › Debug shortcuts**: apps
+then get those keys.
 
 | Shortcut | What it does |
 |---|---|

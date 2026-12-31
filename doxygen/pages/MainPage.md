@@ -21,12 +21,12 @@
 <div class="cz-card cz-purple"><div class="cz-card-title">@ref module_srm</div><div class="cz-card-text">DRM/KMS display output with multi-GPU support.</div><span class="cz-pkg">cz-srm</span></div>
 <div class="cz-card cz-red"><div class="cz-card-title">@ref module_louvre</div><div class="cz-card-text">Library for building Wayland compositors.</div><span class="cz-pkg">cz-louvre</span></div>
 <div class="cz-card cz-orange"><div class="cz-card-title">@ref module_kay</div><div class="cz-card-text">GPU-accelerated GUI toolkit: a scene of nodes laid out with Yoga and drawn with Skia or Ream.</div><span class="cz-pkg">cz-kay</span></div>
-<div class="cz-card cz-green"><div class="cz-card-title">@ref module_marco</div><div class="cz-card-text">Library for building Wayland applications with Kay.</div><span class="cz-pkg">cz-marco</span></div>
-<div class="cz-card cz-blue"><div class="cz-card-title">@ref module_xdgkit</div><div class="cz-card-text">XDG specifications: icon themes, desktop entries, MIME types and the trash.</div><span class="cz-pkg">cz-xdgkit</span></div>
-<div class="cz-card cz-orange"><div class="cz-card-title">@ref module_services</div><div class="cz-card-text">Clients of the system services a desktop needs: Wi-Fi, audio, battery, media players and notifications.</div><span class="cz-pkg">cz-services</span></div>
-<div class="cz-card cz-purple"><div class="cz-card-title">@ref module_heaven</div><div class="cz-card-text">Global menus for Wayland sessions over D-Bus.</div><span class="cz-pkg">cz-heaven-*</span></div>
-<div class="cz-card cz-red"><div class="cz-card-title">@ref module_asset_broker</div><div class="cz-card-text">Icon and image loading shared between apps as DMA-bufs.</div><span class="cz-pkg">cz-asset-broker</span></div>
-<div class="cz-card cz-green"><div class="cz-card-title">@ref module_taskd</div><div class="cz-card-text">Background tasks of apps, run by the cz-taskd daemon even while the apps are closed.</div><span class="cz-pkg">cz-taskd</span></div>
+<div class="cz-card cz-pink"><div class="cz-card-title">@ref module_marco</div><div class="cz-card-text">Library for building Wayland applications with Kay.</div><span class="cz-pkg">cz-marco</span></div>
+<div class="cz-card cz-teal"><div class="cz-card-title">@ref module_xdgkit</div><div class="cz-card-text">XDG specifications: icon themes, desktop entries, MIME types and the trash.</div><span class="cz-pkg">cz-xdgkit</span></div>
+<div class="cz-card cz-brown"><div class="cz-card-title">@ref module_services</div><div class="cz-card-text">Clients of the system services a desktop needs: Wi-Fi, audio, battery, media players and notifications.</div><span class="cz-pkg">cz-services</span></div>
+<div class="cz-card cz-indigo"><div class="cz-card-title">@ref module_heaven</div><div class="cz-card-text">Global menus for Wayland sessions over D-Bus.</div><span class="cz-pkg">cz-heaven-*</span></div>
+<div class="cz-card cz-lime"><div class="cz-card-title">@ref module_asset_broker</div><div class="cz-card-text">Icon and image loading shared between apps as DMA-bufs.</div><span class="cz-pkg">cz-asset-broker</span></div>
+<div class="cz-card cz-slate"><div class="cz-card-title">@ref module_taskd</div><div class="cz-card-text">Background tasks of apps, run by the cz-taskd daemon even while the apps are closed.</div><span class="cz-pkg">cz-taskd</span></div>
 </div>
 
 ## Using the libraries

@@ -630,6 +630,12 @@ html.dark-mode .cz-hero .cz-buttons a.cz-primary {
 .cz-card.cz-purple { --cz-card-color: var(--cz-logo-purple); }
 .cz-card.cz-red    { --cz-card-color: var(--cz-logo-red); }
 .cz-card.cz-orange { --cz-card-color: var(--cz-logo-orange); }
+.cz-card.cz-pink   { --cz-card-color: #ec4899; }
+.cz-card.cz-teal   { --cz-card-color: #14b8a6; }
+.cz-card.cz-brown  { --cz-card-color: #a0673c; }
+.cz-card.cz-indigo { --cz-card-color: #4f5bef; }
+.cz-card.cz-lime   { --cz-card-color: #a3cc16; }
+.cz-card.cz-slate  { --cz-card-color: #7587a0; }
 
 /* ------------------------------------------------------------------------ */
 /* Tables in text (Markdown and HTML)                                        */
