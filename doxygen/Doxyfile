@@ -112,7 +112,6 @@ INPUT                  = pages \
                          ../subprojects/cz-heaven/src/CZ/Heaven \
                          ../subprojects/cz-asset-broker/src/CZ/AssetBroker \
                          ../subprojects/cz-taskd/src/CZ/Taskd \
-                         ../subprojects/cz-core/doxygen/md \
                          ../subprojects/cz-louvre/doxygen/md/tutorial \
                          ../subprojects/cz-marco/doxygen/md/tutorial \
                          ../subprojects/cz-kay/doxygen/md/doc \
