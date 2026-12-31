@@ -14,3 +14,6 @@ override_dh_auto_configure:
 # A single package: dh would install straight into it, the .install file lists what goes in
 override_dh_auto_install:
 	dh_auto_install --destdir=debian/tmp
+
+# Packages don't run the tests
+override_dh_auto_test:

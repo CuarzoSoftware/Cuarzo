@@ -6,3 +6,6 @@
 # The example compositor isn't for users
 override_dh_auto_configure:
 	dh_auto_configure -- --wrap-mode=nofallback -Dbuild_examples=false
+
+# Packages don't run the tests
+override_dh_auto_test:

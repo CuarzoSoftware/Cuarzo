@@ -78,6 +78,9 @@ Locally: `packaging/obs-release.py --dry-run` writes the files to `packaging/out
     can't download (cz-webkit: librice and its Rust crates).
   - `_constraints` (only if needed): the machines OBS may build it on (cz-webkit: enough memory and disk).
 
+The tests of the projects aren't run while building the packages, in any distro: Debian's tools would do
+it by themselves, so each `debian/rules` turns it off (`override_dh_auto_test:`).
+
 Libraries are split the way each distro expects: `cz-foo` + `cz-foo-devel` (Fedora),
 `libcz-foo<soname>` + `libcz-foo-dev` (Debian), a single `cz-foo` (Arch). The builds use
 `--wrap-mode=nofallback`: dependencies come from the distro (or earlier Cuarzo packages), never

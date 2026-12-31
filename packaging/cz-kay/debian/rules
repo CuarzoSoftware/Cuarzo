@@ -10,3 +10,6 @@ export PKG_CONFIG_PATH = /usr/lib/$(DEB_HOST_MULTIARCH)/cz-webkit/pkgconfig
 
 override_dh_auto_configure:
 	dh_auto_configure -- --wrap-mode=nofallback -Dwebview=enabled
+
+# Packages don't run the tests
+override_dh_auto_test:

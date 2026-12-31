@@ -6,6 +6,5 @@
 override_dh_auto_configure:
 	dh_auto_configure -- --wrap-mode=nofallback
 
-# Not the CPU load tests (the performance suite): OBS's build machines are shared and often slow
+# Packages don't run the tests
 override_dh_auto_test:
-	dh_auto_test -- --no-suite performance

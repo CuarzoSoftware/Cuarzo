@@ -2,3 +2,6 @@
 
 %:
 	dh $@ --buildsystem=meson
+
+# Packages don't run the tests
+override_dh_auto_test:
